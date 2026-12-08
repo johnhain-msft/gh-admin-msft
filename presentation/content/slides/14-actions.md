@@ -69,7 +69,7 @@ day: 2
 2026-07-15 | Immutable OIDC `sub` for new, renamed, transferred repos | done
 2026-07-28 | Malicious runs held for approval (public repos) | done
 2026-09-17 | Execution protections GA · Evaluate · Policy insights | done
-2026-11-02 | `pull_request_target` blocked by default, public repos | soon
+2026-12-02 | `pull_request_target` blocked by default, public repos | done
 :::
 :::
 

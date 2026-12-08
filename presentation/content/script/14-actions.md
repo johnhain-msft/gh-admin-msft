@@ -6,9 +6,9 @@ SHOW: Section slide with five chips.
 
 Second block of the hour: Actions from the administrator's side, then automation, then the Marketplace.
 
-Five topics. Runners: hosted, self-hosted and the Actions Runner Controller. The Actions policies, including the supply-chain controls that arrived this year, one of them with a deadline four days from now. How to share workflows and actions inside the enterprise. The gh CLI patterns you will use in Lab 13. And the Marketplace, which has changed shape since most people last looked.
+Five topics. Runners: hosted, self-hosted and the Actions Runner Controller. The Actions policies, including the supply-chain controls that arrived this year, one of them now enforced on public repositories. How to share workflows and actions inside the enterprise. The gh CLI patterns you will use in Lab 13. And the Marketplace, which has changed shape since most people last looked.
 
-Take away three things. Which runner to recommend and what it costs. Which policy settings to check in every organization you inherit. And what to do about pull_request_target before November 2.
+Take away three things. Which runner to recommend and what it costs. Which policy settings to check in every organization you inherit. And what to do about pull_request_target now that its default block is enforced.
 
 > Runners first, because that is where the money and the deadlines are.
 
@@ -62,9 +62,9 @@ The right column is the Policies section and this year's supply-chain controls, 
 
 April 10: fifty reruns per workflow, so retry bots hit a ceiling. June 18: actions/checkout version 7 refuses the common pwn-request checkout. June 26: a read-only cache for untrusted triggers, and since September 10 a cache-mode key for least privilege. July 15: repositories created, renamed or transferred after that date get an immutable OIDC subject claim, so an Azure federated credential that matched the old name-only subject must be updated. July 28: potentially malicious runs in public repositories are held for approval. September 17: workflow execution protections went GA. Allowlists of who and which events may start a workflow, per workflow file, with Evaluate mode and a Policy insights page that shows what would be blocked before you enforce. Doc 30 explains them and Lab 18 builds one.
 
-And the orange row. Public repositories without an event policy got a default rule that blocks pull_request_target, in Evaluate mode since September 17. On November 2, four days from now, GitHub enforces it. Open Policy insights this week. For each flagged workflow, move it to pull_request, or allow pull_request_target explicitly for that one file.
+And the last row. Public repositories without an event policy got a default rule that blocks pull_request_target, in Evaluate mode since September 17. GitHub moved enforcement from November 2 to December 2, and it is now enforced. Open Policy insights this week. For each flagged workflow, move it to pull_request, or allow pull_request_target explicitly for that one file.
 
-CHECK: The 2026-11-02 enforcement of the default pull_request_target policy is upcoming. Confirm it landed as announced before you present.
+CHECK: The default pull_request_target policy has been enforced since 2026-12-02 (first announced for 2026-11-02). Confirm the current status in the Actions policies documentation before you present.
 
 > Policies restrict. The next slide is how you share the good workflows.
 

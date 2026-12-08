@@ -84,7 +84,7 @@ References:
    | Characteristic | GitHub App | OAuth App |
    |---|---|---|
    | **Permission model** | Fine-grained, per-resource permissions (e.g., Issues: read-only, Contents: read-write) | Coarse OAuth scopes (e.g., `repo`, `admin:org`) |
-   | **Token lifetime** | Short-lived installation tokens (1-hour expiry), automatically rotated | Long-lived unless the app uses expiring tokens (since 2026-08-14: 8-hour access token plus refresh token; on by default for new OAuth apps) |
+   | **Token lifetime** | Short-lived installation tokens (1-hour expiry), automatically rotated | Long-lived unless the app uses expiring tokens (since 2026-08-14: 8-hour access token plus refresh token; on by default for new OAuth apps, and from 2027-01-05 the only option for newly registered GitHub Apps and OAuth apps) |
    | **Seat consumption** | Does **not** consume a GHEC seat (acts as a bot identity) | Machine-user accounts **do** consume a GHEC seat |
    | **Rate limits** | Scales with the number of repositories and organization members (up to 12,500 requests/hour) | Fixed at 5,000 requests per hour per authenticated user |
    | **Acting identity** | Can act as itself (bot) or on behalf of a user (user-to-server tokens) | Always acts on behalf of the authorizing user |
@@ -98,7 +98,7 @@ References:
    - Map OAuth scopes to the equivalent fine-grained GitHub App permissions.
    - Plan a phased migration: install the GitHub App alongside the OAuth App, validate functionality, then revoke the OAuth App.
 5. Consider the security implications:
-   - OAuth Apps that don't use expiring tokens hold tokens that stay valid until revoked, a larger blast radius if one is compromised. OAuth apps created since 2026-08-14 get 8-hour access tokens with 6-month refresh tokens by default; check whether older apps you rely on have opted in.
+   - OAuth Apps that don't use expiring tokens hold tokens that stay valid until revoked, a larger blast radius if one is compromised. OAuth apps created since 2026-08-14 get 8-hour access tokens with 6-month refresh tokens by default, and from 2027-01-05 newly registered GitHub Apps and OAuth apps can no longer opt out of expiring user tokens; existing apps keep their setting, so check whether older apps you rely on have opted in.
    - GitHub Apps with 1-hour token expiry and fine-grained permissions provide a significantly smaller attack surface.
    - Review the callback (redirect) URLs of apps your organization owns. OAuth apps can register up to 10 since 2026-08-14, and wildcard matching is a per-URL setting that sends authorization codes to any subdomain or subpath; it is on for apps that had a single callback URL before 2026-08-03, so turn it off unless the app needs it.
    - Enterprise admins should audit all OAuth App authorizations regularly via the **Third-party access** settings.

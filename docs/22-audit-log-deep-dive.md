@@ -460,7 +460,7 @@ GitHub supports streaming audit and Git events to six endpoint types, plus Micro
 
 | Provider | Authentication | Regional Support | Notes |
 |---|---|---|---|
-| **Amazon S3** | Access keys or OIDC | All AWS regions | Supports CloudTrail Lake integration; OIDC avoids long-lived credentials |
+| **Amazon S3** | Access keys or OIDC | All AWS regions | Supports CloudTrail Lake integration; OIDC avoids long-lived credentials and also works on GHE.com since 2026-11-19 (trust-policy `sub` is `https://SUBDOMAIN.ghe.com`, lowercase subdomain) |
 | **Azure Blob Storage** | SAS token | Most Azure regions | Not supported in Azure Government |
 | **Azure Event Hubs** | Shared access policy / Connection string | Most Azure regions | Not supported in Azure Government; ideal for Microsoft Sentinel |
 | **Splunk** | HEC token (HTTP Event Collector) | N/A (self-hosted or cloud) | Validates via `<domain>:port/services/collector` |

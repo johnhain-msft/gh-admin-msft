@@ -89,7 +89,7 @@ GitHub Copilot is not available for Server. Release 3.22 adds only a technical p
 
 Operating it. You keep it upgraded, and since August 18 GitHub refuses support bundles from appliances below the listed patch levels, so an old appliance also loses support tooling. The current release is 3.22, GA September 8, and it does bring enterprise teams.
 
-Migration paths, if that is where you are headed. Enterprise Live Migrations from Server to GHE.com. GitHub Enterprise Importer with GitHub-owned blob storage, GA since November 2025, which removes the "bring your own storage bucket" step. And the Importer from GitLab, GA August 3.
+Migration paths, if that is where you are headed. Enterprise Live Migrations to GHE.com, from Server and, since November 19, from Azure DevOps Services. GitHub Enterprise Importer with GitHub-owned blob storage, GA since November 2025, which removes the "bring your own storage bucket" step. And the Importer from GitLab, GA August 3.
 
 When is Server still the right answer? Regulatory isolation that data residency cannot meet, or an air-gapped network. Otherwise the cloud is where the roadmap goes first.
 

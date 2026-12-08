@@ -414,6 +414,8 @@ GitHub provides dedicated billing manager roles that do not consume licenses:
 
 > **Important:** Billing managers cannot access code, repositories, or organization settings beyond billing. This makes the role ideal for finance team members who need cost visibility without code access.
 
+**Billing contacts and verification:** Billing contacts receive payment, budget-threshold and included-usage emails. Enterprise owners and billing managers add them under the enterprise's **Billing** → **Billing contacts**; organization owners and billing managers use **Billing** → **Additional billing details** → "Email recipients". An address that matches a verified email of an owner is verified automatically; any other address, such as a shared finance mailbox, shows **Unverified** until someone with access to the mailbox, signed in as a member or billing manager, follows the emailed link and clicks **Verify billing email**. Verification applies to that one organization or enterprise only. See [Managing your payment and billing information](https://docs.github.com/en/enterprise-cloud@latest/billing/how-tos/set-up-payment/manage-payment-info#managing-billing-contacts).
+
 ### Spending Limits and Controls
 
 Enterprise administrators can set spending limits to control metered usage costs:
@@ -1020,6 +1022,8 @@ The GitHub REST API provides comprehensive billing usage data at user, organizat
 | `/enterprises/{enterprise}/settings/billing/reports` | POST | Create a CSV usage report export (generally available since 2026-06-04) |
 | `/enterprises/{enterprise}/settings/billing/reports` | GET | List usage report exports |
 | `/enterprises/{enterprise}/settings/billing/reports/{report_id}` | GET | Get an export's status and download URLs |
+
+The `usage/summary` and `ai_credit/usage` endpoints, and the older endpoints below, return only data from the past 24 months (limit announced 2026-12-02). For longer retention, export the reports regularly and keep them in your own storage.
 
 The `premium_request/usage` endpoints at the same levels are still documented. They report premium-request usage, which for Copilot Business and Enterprise means usage before 2026-06-01.
 

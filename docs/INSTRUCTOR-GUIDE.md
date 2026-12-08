@@ -188,7 +188,7 @@ Refer to the [AGENDA.md](AGENDA.md) for the complete schedule with start times.
 
 **Key Talking Points:**
 
-- **Org settings walkthrough** — member privileges, default permissions, repository creation policies, Actions permissions. Actions settings also have a separate **Policies** section: workflow execution protections (generally available since 2026-09-17) control who and which events can start workflows, and from 2026-11-02 a default policy blocks `pull_request_target` in public repositories that have no event policy of their own
+- **Org settings walkthrough** — member privileges, default permissions, repository creation policies, Actions permissions. Actions settings also have a separate **Policies** section: workflow execution protections (generally available since 2026-09-17) control who and which events can start workflows, and from 2026-12-02 a default policy blocks `pull_request_target` in public repositories that have no event policy of their own
 - **Team management** — creating teams, nested teams, team sync with IdP, team maintainers. Enterprise teams (generally available since 2026-06-04) are defined once at the enterprise and assigned to many organizations, with IdP-synced membership under EMU; keep organization teams for CODEOWNERS and nesting
 - **User administration** — inviting members, managing roles (member, admin, billing manager), removing users
 - **Outside collaborators** — when and how to grant access to external users, security implications
