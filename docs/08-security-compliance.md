@@ -245,6 +245,10 @@ Dependabot is configured via a `dependabot.yml` file in each repository's `.gith
 
 **Assigning Alerts to Agents** (GA 2026-04-07): Users with write access can assign a Dependabot alert to Copilot or, where enabled in the repository, to third-party agents such as Claude or Codex. Each agent opens its own draft pull request, which can include the code changes a breaking upgrade needs. This requires Code Security and a Copilot plan with cloud agent access. Review every agent pull request before merging.
 
+**Delegated Alert Dismissal for Dependabot**: Delegated alert dismissal, already available for code scanning and secret scanning, also covers Dependabot alerts. Turn on **Prevent direct alert dismissals** in the "Dependency scanning" section of a custom security configuration (organization or enterprise), or for one repository under **Settings** → **Advanced Security** → "Dependabot". Users with write access must then request a dismissal, which organization owners, security managers or a custom role with **Review Dependabot alert dismissal requests** (or **Bypass Dependabot alert dismissal requests**) approve or deny. Requests expire after one year. See [Enabling delegated alert dismissal for Dependabot](https://docs.github.com/en/enterprise-cloud@latest/code-security/how-tos/manage-security-alerts/manage-dependabot-alerts/enable-delegated-alert-dismissal).
+
+**Copilot Code Review Dependency Scans** (public preview): Copilot code review can also comment on vulnerable dependencies and, against a built-in list of commonly allowed licenses, on license compliance in changed manifests. The scans are off by default and use AI Credits; they don't apply your enterprise license policy, so keep dependency review as the merge gate. See [About Copilot code review](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/code-review) and [Copilot Governance](12-github-copilot-governance.md#copilot-code-review-controls).
+
 ### Dependency Review and Governance
 
 Dependency review gates pull request merging based on vulnerability criteria:
@@ -413,6 +417,8 @@ Advisories provide:
 - Dependabot integration for automatic update PR creation
 - Export to security databases and vulnerability management systems
 - Public searchability for vulnerability intelligence gathering
+
+**Who can manage repository advisories**: Besides repository administrators, a custom role can carry the repository permissions **View security advisories**, **Create, edit, and manage security advisories**, **Accept private vulnerability reports and close or reopen security advisories** and **Publish security advisories and request CVEs**, so a product security team can triage and publish advisories without admin access. See [Permissions of custom organization roles](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-peoples-access-to-your-organization-with-roles/permissions-of-custom-organization-roles#security).
 
 **Innersource advisories** (GA 2026-07-08): Enterprises with Code Security can publish advisories, through the REST API, that are visible only inside the enterprise and can cover internal or open source components. Dependabot then alerts affected repositories in the enterprise (the alerts carry an "Innersource" label) and can open upgrade pull requests. Each advisory applies to the whole enterprise, and an enterprise can have up to 2,000 active advisories.
 

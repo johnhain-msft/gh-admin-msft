@@ -163,7 +163,7 @@ Each seat includes a monthly allowance, pooled across the enterprise. Usage beyo
 :::card Actions
 GitHub-hosted runners, standard and larger, beyond included minutes. Prices cut up to 39% on 2026-01-01. Cache beyond 10 GB per repository is billed.
 :::card Copilot
-GitHub AI Credits beyond the included allowance. Code review on private repositories uses Actions minutes. Reviews for unlicensed contributors bill the organization.
+GitHub AI Credits beyond the included allowance. Code review on private repositories uses Actions minutes. Reviews for unlicensed contributors bill the organization; so do licensed members' reviews unless owners select Member.
 :::card Packages and Codespaces
 Packages storage and transfer. Codespaces compute while active and storage while it exists; prebuilds use Actions minutes. No free quota for organizations.
 :::card Marketplace, LFS, Sponsors

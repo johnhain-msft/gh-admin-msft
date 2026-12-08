@@ -285,7 +285,7 @@ Key billing rules for Copilot in enterprise environments:
 | Cloud agent usage | Consumes both Actions minutes AND AI Credits |
 | Copilot cloud agent sessions started from Microsoft Teams (public preview since 2026-08-21) | Consume AI Credits under the organization's usage-based billing budgets; the cloud sandbox the session runs in is billed separately |
 | Cloud sandboxes (public preview; for example `copilot --cloud`) | Billed separately from AI Credits as the `sandbox` product (compute, memory and snapshot storage meters) to the account that owns the sandbox: the repository owner when started in a repository. Control spend with a product-level or SKU-level budget, because Bundled AI credits budgets don't cover sandboxes. Local sandboxing is included in the Copilot seat. See [Billing for cloud and local sandboxes](https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes) for meter prices |
-| Copilot code review (since 2026-06-01) | Consumes AI Credits AND, on private repositories, Actions minutes from the plan's included minutes (overage at standard Actions rates; public repositories stay free). Runs on a standard GitHub-hosted runner unless an organization admin sets a default runner |
+| Copilot code review (since 2026-06-01) | Consumes AI Credits AND, on private repositories, Actions minutes from the plan's included minutes (overage at standard Actions rates; public repositories stay free). Runs on a standard GitHub-hosted runner unless an organization admin sets a default runner. For paid-licensed members, owners choose whether reviews are billed to the member's entitlement (**Member**) or to the organization that owns the repository; until a choice is saved they are billed to the organization (needs AI credits paid usage). See [About Copilot code review](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/code-review) |
 | Seats paid by credit card or PayPal | Pay before access, then an upfront seat charge at the start of each billing cycle (existing customers from 2026-10-01); see [Mid-Cycle Change Behavior](#mid-cycle-change-behavior) |
 
 ### Copilot Seat Management
@@ -1155,8 +1155,10 @@ Three report types are available from the GitHub web UI, two on the **Metered us
 | Report | Max Period | Key Fields |
 |--------|-----------|------------|
 | **Summarized usage** | 1 year | date, sku, repository, cost_center_name, quantity, gross_amount, discount_amount, net_amount |
-| **Detailed usage** | 31 days | Adds username, workflow_path |
-| **AI usage** | 31 days | date, model, username, quantity (AI Credits), gross_amount, discount_amount, net_amount, plus per-model input, output, cache_read and cache_write tokens |
+| **Detailed usage** | 31 days | Adds username, user_id, workflow_path |
+| **AI usage** | 31 days | date, model, username, user_id, quantity (AI Credits), gross_amount, discount_amount, net_amount, plus per-model input, output, cache_read and cache_write tokens |
+
+> **Tip:** `user_id` is the numeric ID of the user or bot account. It stays the same when someone changes their username and is kept for deleted accounts, whose `username` is empty. Join usage rows to the audit log on the event's `actor_id` or `user_id` field rather than on login names. The summarized report doesn't include it. See [Usage reports](https://docs.github.com/en/enterprise-cloud@latest/billing/reference/usage-reports).
 
 > **Note:** Since 2026-06-04, enterprise admins and billing managers (or a GitHub App with read access to enterprise billing) can also create these CSV reports through the usage report export API, including the detailed report with `username` and `workflow_path`; the JSON `/usage` endpoints still return only summarized data. Create an export with a `report_type` of `detailed`, `summarized` or `ai_credit` (or `premium_request` for premium-request usage, which for Copilot Business and Enterprise means usage before 2026-06-01) and a `start_date` (`end_date` defaults to today, UTC). Then poll the export until its `status` is `completed` and download the files from `download_urls`. Completed and failed exports are kept for 31 days.
 

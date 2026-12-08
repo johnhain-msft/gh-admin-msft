@@ -55,6 +55,7 @@ Since 2026-08-07, enterprise owners can install GitHub Apps, including public th
 - Managing enterprise custom repository properties
 - Enterprise billing: usage reports, budgets and cost centers (enterprise billing permission, since 2026-08-26)
 - Authorizing personal access tokens (classic) and SSH keys for SSO in selected organizations
+- Copilot APIs: usage metrics reports (**Enterprise Copilot metrics**), seat and license management (**Enterprise Copilot license management**) and Copilot usage records (**Copilot usage records**) accept installation access tokens, and organization metrics reports accept them through **Organization Copilot metrics**. A scheduled Copilot reporting job can run as a GitHub App instead of an enterprise owner's personal access token
 
 An OAuth App (or a personal access token with appropriate scopes) is still required for enterprise APIs that don't support GitHub Apps yet; for example, the docs list doesn't include the enterprise audit log API. Check [Permissions required for GitHub Apps](https://docs.github.com/en/enterprise-cloud@latest/rest/authentication/permissions-required-for-github-apps) and [Installing a GitHub App on your enterprise](https://docs.github.com/en/enterprise-cloud@latest/apps/using-github-apps/installing-a-github-app-on-your-enterprise) before you choose.
 
