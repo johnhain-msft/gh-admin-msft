@@ -494,7 +494,7 @@ Custom patterns let you detect organization-specific secrets (internal API keys,
 5. Click **Save and dry run** on up to 10 selected repositories, or all of them, to validate matches before publishing
 6. Click **Publish pattern** once validated
 
-**Automation:** Since 2026-07-13 the REST API can list, create, update and delete custom patterns at repository, organization and enterprise level, so you can keep patterns in code and apply them to many organizations. Dry runs and publishing still happen in the UI.
+**Automation:** Since 2026-07-13 the REST API can list, create, update and delete custom patterns at repository, organization and enterprise level, so you can keep patterns in code and apply them to many organizations. Since 2026-12-08 the REST API can also start a bulk dry run of up to 100 unpublished patterns (`POST .../secret-scanning/custom-patterns/dry-runs`), read its status and match counts (`GET .../dry-runs/{dry_run_id}`) and cancel it (`DELETE`). An enterprise dry run needs 1 to 10 selected repositories; an organization dry run takes 1 to 10 or defaults to all repositories. Publishing a pattern still happens in the UI. See [REST API endpoints for secret scanning custom patterns](https://docs.github.com/en/enterprise-cloud@latest/rest/secret-scanning/custom-patterns).
 
 **Best practices:**
 - Start with high-confidence patterns (e.g., known internal token prefixes)
