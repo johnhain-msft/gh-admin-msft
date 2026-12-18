@@ -221,7 +221,7 @@ Audit Log Streaming to Azure Event Hubs enables integration with Azure Monitor a
 | **Enterprise Rulesets** | Centrally enforced policies with 180-day change history and rollback |
 | **Rule Insights** | Analytics dashboards tracking violations, bypass requests, and developer impact |
 | **SAML/SCIM/Entra ID** | Enterprise identity integration with automatic provisioning/deprovisioning |
-| **Data Residency** | GitHub Enterprise Cloud with Data Residency available in EU, Australia, US (more coming) |
+| **Data Residency** | GitHub Enterprise Cloud with Data Residency available in EU, Australia, US, Japan, India and Brazil |
 | **IP Allow Lists** | Network-level access control for enterprise environments |
 | **Bypass Controls** | Auditable emergency bypass with full traceability |
 

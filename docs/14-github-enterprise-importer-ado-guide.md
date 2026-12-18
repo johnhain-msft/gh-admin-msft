@@ -287,6 +287,7 @@ Trial migrations help determine:
 
 - Halt work during production migrations to prevent data loss
 - Configure IP allow lists if applicable
+  - From 2027-01-15, GEI also connects from six new ranges: `9.234.106.48/28`, `9.234.98.160/28`, `9.234.98.176/28`, `9.234.105.0/28`, `172.170.1.32/28` and `40.78.161.32/28`. Add them to your ADO, storage and GitHub IP allow lists alongside the existing ranges, and keep the existing ranges. The `github_enterprise_importer` key of the [meta API](https://docs.github.com/en/enterprise-cloud@latest/rest/meta/meta#get-github-enterprise-cloud-meta-information) returns the current list ([changelog, 2026-12-16](https://github.blog/changelog/2026-12-16-adding-new-github-enterprise-importer-gei-ip-ranges-to-support-gc-cus-02-traffic/))
 - Run migrations using ADO2GH extension of GitHub CLI
 
 ---

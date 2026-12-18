@@ -35,12 +35,12 @@ day: 1
 - 50,000 Actions minutes a month included
 :::card [purple] GHE.com · data residency
 **SUBDOMAIN.ghe.com** · the same cloud, in your region.
-- EU (incl. Norway and Switzerland), Australia, US, Japan
+- EU (incl. Norway and Switzerland), Australia, US, Japan, India, Brazil
 - Always EMU. No public repositories
 - Codespaces and Copilot data residency available
 :::card [muted] GitHub Enterprise Server
 **Self-hosted** · your network, your upgrades, HA capable.
-- Current release 3.22 (GA 2026-09-08)
+- Current release 3.23 (GA 2026-12-15)
 - No Copilot, Code Quality or workflow holds
 - GitHub Connect bridges selected features
 :::
