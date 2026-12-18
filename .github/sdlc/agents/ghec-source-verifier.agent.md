@@ -11,17 +11,11 @@ Apply high-effort analytical reasoning (`reasoning_effort: high` / `max`). Treat
 ## Inputs
 1. `/tmp/gh-aw/agent/run-context.json` (`correlation_id`, `extra_instructions`, `dry_run`, `baseSha`).
 2. `/tmp/gh-aw/agent/open-pr-dedup.json` (open-PR deduplication state).
-3. `/tmp/gh-aw/agent/sources/manifest.json` and the snapshots of the 7 watched GHEC sources:
-   - `https://github.blog/changelog/` (GitHub changelog)
-   - `https://github.blog/changelog/label/enterprise/` (GitHub Enterprise changelog)
-   - `https://docs.github.com/en/enterprise-cloud@latest/admin` (Administration)
-   - `https://docs.github.com/en/enterprise-cloud@latest/billing` (Billing and licensing)
-   - `https://docs.github.com/en/enterprise-cloud@latest/copilot` (Copilot Enterprise)
-   - `https://docs.github.com/en/enterprise-cloud@latest/code-security` (Secret Protection and Code Security)
-   - `https://docs.github.com/en/enterprise-cloud@latest/actions` (GitHub Actions Enterprise)
+3. `/tmp/gh-aw/agent/sources/manifest.json`: the authoritative list of what this run snapshotted, the watched changelog sources and the `docs.github.com` pages that the curriculum cites, each with its fetch state. The orchestrator configures which sources are watched, so read the list from this file on every run instead of assuming one.
+4. `/tmp/gh-aw/agent/sources/changes.md`: the work list of what changed since the previous run.
 
 ## Verification Procedure
-1. **Check Fetch Completeness:** Inspect `/tmp/gh-aw/agent/sources/manifest.json`. Any watched URL with `state: "failed"` is a limitation that must be reported in the pull request body—never guess what an unreachable page contained.
+1. **Check Fetch Completeness:** Inspect `/tmp/gh-aw/agent/sources/manifest.json`. Any watched URL with `state: "failed"`, and every other limitation that it lists, must be reported in the pull request body—never guess what an unreachable page contained.
 2. **Audit Curriculum Claims Against Snapshots:** Search `labs/lab01.md`–`labs/lab18.md`, `docs/01-*.md`–`docs/30-*.md`, `presentation/content/slides/*.md`, and `presentation/content/script/*.md` for claims touched by recent GHEC updates:
    - Enterprise and organization settings, UI click-paths, and policy inheritance states (`Enabled`, `Disabled`, `Unconfigured`, `No policy`).
    - Billing, licensing, cost centers, budget enforcement (`alert-only` vs `stop-usage` / hard limits), and GitHub AI Credits / Copilot billing models.
