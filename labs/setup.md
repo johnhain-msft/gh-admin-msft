@@ -97,7 +97,7 @@ git version 2.x.x
 | Issue | Solution |
 |-------|----------|
 | `gh: command not found` | Install the GitHub CLI from [cli.github.com](https://cli.github.com/). On macOS use `brew install gh`, on Windows use `winget install --id GitHub.cli`. |
-| `gh auth status` shows not logged in | Run `gh auth login`, select `GitHub.com`, and follow the browser-based authentication prompts. |
+| `gh auth status` shows not logged in | Run `gh auth login`, select `GitHub.com`, and follow the browser-based authentication prompts. Since GitHub CLI 2.108, this browser sign-in issues an expiring OAuth token that `gh` refreshes automatically. If you clone or push over HTTPS, run `gh auth setup-git` so Git uses `gh` as its credential helper (Git 2.46 or later recommended). |
 | Cannot clone or push to repositories | Verify your organization membership. Contact the instructor to confirm your invitation was accepted. |
 | API calls fail or time out behind a corporate network | Check with your IT team whether proxies or firewalls block `github.com` or `api.github.com`. You may need to configure proxy settings: `git config --global http.proxy http://proxy:port`. |
 

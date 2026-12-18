@@ -72,6 +72,8 @@ export GH_HOST="github.example.com"
 gh auth status
 ```
 
+> **Expiring tokens (GitHub CLI 2.108+):** A browser sign-in with `gh auth login` now issues a short-lived OAuth token that `gh` refreshes automatically, on github.com, ghe.com and GitHub Enterprise Server 3.23 or later (earlier GHES versions fall back to a non-expiring token). Existing sign-ins don't change until you run `gh auth logout` and `gh auth login` again. Run `gh auth setup-git` so Git over HTTPS uses the refreshed token (Git 2.46 or later recommended), and have scripts call `gh auth token` when they need the token instead of caching a copy. Tokens you supply yourself (`--with-token`, `GH_TOKEN`) aren't affected. To keep a non-expiring token, use `gh auth login --no-expiring` or set `expiring_credentials` to `disabled` in the GitHub CLI configuration; the `--expiring` flag is deprecated. See the [changelog](https://github.blog/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/).
+
 Environment variables for scripting:
 
 | Variable | Purpose |

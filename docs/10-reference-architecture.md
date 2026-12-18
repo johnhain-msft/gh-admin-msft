@@ -855,7 +855,8 @@ graph TD
 # GitHub CLI (gh) - Essential Commands
 
 # Authentication
-gh auth login
+gh auth login          # Since gh 2.108: expiring OAuth token, refreshed automatically
+gh auth setup-git      # Let Git over HTTPS use gh's refreshed token (Git 2.46+ recommended)
 gh auth status
 
 # Repository Management

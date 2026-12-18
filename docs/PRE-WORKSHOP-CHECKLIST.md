@@ -15,7 +15,7 @@ This checklist ensures all participants and instructors are prepared for the Git
 
 - [ ] Modern web browser (Chrome, Firefox, or Edge recommended)
 - [ ] GitHub CLI (`gh`) installed — [installation guide](https://cli.github.com/)
-- [ ] `gh` authenticated: run `gh auth login` and verify with `gh auth status`
+- [ ] `gh` authenticated: run `gh auth login` and verify with `gh auth status` (since GitHub CLI 2.108 the browser sign-in issues an expiring token that `gh` refreshes; run `gh auth setup-git` if you use Git over HTTPS)
 - [ ] Git installed and configured with name/email
 - [ ] Terminal/command line access (Terminal, PowerShell, or WSL)
 - [ ] Text editor (VS Code recommended)
