@@ -74,9 +74,11 @@ Agentic autofix, preview since July 10. Where Copilot cloud agent is available, 
 
 And a small one that matters for audits: since August 20 an alert can be dismissed as Mitigated, meaning the code is still vulnerable but a firewall or network policy covers it. Map it into your risk-acceptance process; it is not Won't fix.
 
-Right column, Dependabot. Alerts, security updates that open a fix pull request when an advisory lands, and version updates on a schedule from dependabot dot yml. Since July 14, version updates wait three days after a release reaches its registry, a default cooldown you can change; security updates are never delayed. Malware alerts flag dependencies that match known malicious packages, and since July 28 the Advisory Database ingests OpenSSF malicious-packages advisories, so coverage reaches PyPI and beyond npm. Since April 7 an alert can be assigned to an agent, Copilot or a third party, which opens its own draft pull request; it needs Code Security and a Copilot plan with cloud agent access. And since September 25, Dependabot alerts closed two or more years ago live in a CSV archive, not the API, so compliance scripts that read old closed alerts need the archive.
+CodeQL only covers the languages it supports. AI Scan for repositories, a preview, scans the default branch in every language; findings land in code scanning. The AI Scan enterprise policy defaults to Not allowed. Owners can start it on twenty repositories at once, and since December 16 a repository can opt in to a weekly scan. Code Security AI credits plus Actions minutes; no Copilot license.
 
-CHECK: Agentic autofix is a preview. Confirm its status and billing before delivery.
+Right column, Dependabot. Alerts, security updates that open a fix pull request when an advisory lands, and version updates on a schedule from dependabot dot yml, which since December 15 you can also trigger by REST API. Since July 14, version updates wait three days after a release reaches its registry, a default cooldown you can change; security updates are never delayed. Reachability analysis, a preview, tells you for JavaScript and TypeScript whether your code calls the vulnerable function. It sorts the work and never closes an alert. Malware alerts flag dependencies that match known malicious packages, and since July 28 the Advisory Database ingests OpenSSF malicious-packages advisories, so coverage reaches PyPI and beyond npm. Since April 7 an alert can be assigned to an agent, Copilot or a third party, which opens its own draft pull request; it needs Code Security and a Copilot plan with cloud agent access. And since September 25, Dependabot alerts closed two or more years ago live in a CSV archive, not the API, so compliance scripts that read old closed alerts need the archive. Since December 8, a repository idle for a year has its Dependabot alerts turned off and archived; enforce alerts with a security configuration to keep them.
+
+CHECK: Agentic autofix, reachability analysis and AI Scan for repositories are previews. Confirm their status and billing before delivery.
 
 > All of that is turned on with one object: a security configuration.
 
@@ -91,6 +93,13 @@ https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-de
 https://github.blog/changelog/2026-07-28-dependabot-alerts-on-malicious-packages-across-more-ecosystems
 https://github.blog/changelog/2026-04-07-dependabot-alerts-are-now-assignable-to-ai-agents-for-remediation
 https://github.blog/changelog/2026-06-30-cloud-data-retention-policy-for-closed-security-alerts
+https://docs.github.com/en/code-security/concepts/code-scanning/ai-scan-for-repositories
+https://github.blog/changelog/2026-11-16-bulk-start-ai-scan-for-repositories
+https://github.blog/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview
+https://docs.github.com/en/code-security/concepts/supply-chain-security/about-reachability-analysis-for-dependabot-alerts
+https://github.blog/changelog/2026-10-28-prioritize-dependabot-alerts-with-reachability-analysis
+https://github.blog/changelog/2026-12-15-trigger-version-updates-from-the-dependabot-api-ga
+https://github.blog/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga
 
 ## [security-configurations] Security configurations
 

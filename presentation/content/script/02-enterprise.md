@@ -18,7 +18,7 @@ GitHub Enterprise comes in two offerings, and the cloud offering comes in two fl
 
 Cloud first. Software as a service, minimal configuration, private but on the internet. This is where every new capability lands first, and sometimes only. The hierarchy is enterprise, organization, team, repository. Accounts belong to the person, except with Enterprise Managed Users, which we will get to in two slides.
 
-The second card is the same cloud, in your region. GitHub Enterprise Cloud with data residency, called GHE.com, is generally available in four regions. The EU, which since May 1 this year also includes Azure regions in Norway and Switzerland. Australia. The US. And Japan, GA since December 18 last year. Each enterprise gets a dedicated subdomain on ghe.com. It always uses Enterprise Managed Users, and there are no public repositories. If someone asks about moving from Server to GHE.com, the answer is Enterprise Live Migrations, GA since September 1.
+The second card is the same cloud, in your region. GitHub Enterprise Cloud with data residency, called GHE.com, is generally available in six regions. The EU, which since May 1 this year also includes Azure regions in Norway and Switzerland. Australia. The US. Japan, GA since December 18 last year. And since December 15, India and Brazil; Codespaces is not in Brazil yet, and Copilot in-region processing is not in either yet. Each enterprise gets a dedicated subdomain on ghe.com. It always uses Enterprise Managed Users, and there are no public repositories. If someone asks about moving from Server to GHE.com, the answer is Enterprise Live Migrations, GA since September 1.
 
 The third card is Server. On your network, self-managed, self-maintained, high-availability capable. Actions, Packages and Advanced Security all run on it.
 
@@ -33,6 +33,7 @@ ASK: Show of hands in chat: who is on Cloud, who on Server, and does anyone run 
 SOURCE: https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency
 https://github.blog/changelog/2026-03-31-eu-data-residency-region-expanding-to-include-efta-countries
 https://github.blog/changelog/2025-12-18-github-enterprise-cloud-data-residency-in-japan-is-generally-available
+https://github.blog/changelog/2026-12-15-github-enterprise-cloud-with-data-residency-in-brazil-is-generally-available
 https://github.blog/changelog/2026-09-01-enterprise-live-migrations-from-ghes-to-ghe-com-generally-available
 https://github.blog/changelog/2026-09-30-x25519-only-tls-ends-for-ghe-com-on-september-15
 
@@ -87,7 +88,7 @@ Server is self-hosted infrastructure on your network, with isolated accounts, an
 
 GitHub Copilot is not available for Server. Release 3.22 adds only a technical preview of Copilot CLI with a self-configured model provider for air-gapped sites. GitHub Code Quality is not on Server. The Security and quality navigation is not on Server. And Server does not hold potentially malicious workflows for approval the way the cloud does.
 
-Operating it. You keep it upgraded, and since August 18 GitHub refuses support bundles from appliances below the listed patch levels, so an old appliance also loses support tooling. The current release is 3.22, GA September 8, and it does bring enterprise teams.
+Operating it. You keep it upgraded, and since August 18 GitHub refuses support bundles from appliances below the listed patch levels, so an old appliance also loses support tooling. The current release is 3.23, GA December 15; enterprise teams arrived with 3.22.
 
 Migration paths, if that is where you are headed. Enterprise Live Migrations from Server to GHE.com. GitHub Enterprise Importer with GitHub-owned blob storage, GA since November 2025, which removes the "bring your own storage bucket" step. And the Importer from GitLab, GA August 3.
 
@@ -96,6 +97,7 @@ When is Server still the right answer? Regulatory isolation that data residency 
 > That is the platform decision. Now, what do you actually buy.
 
 SOURCE: https://docs.github.com/en/copilot/get-started/plans
+https://github.blog/changelog/2026-12-15-github-enterprise-server-3-23-ga
 https://github.blog/changelog/2026-09-08-github-enterprise-server-3-22-is-now-generally-available
 https://github.blog/changelog/2026-07-22-upcoming-ghes-change-impacting-uploading-support-bundles
 https://github.blog/changelog/2025-11-17-migrating-repositories-with-github-owned-blob-storage-is-now-generally-available

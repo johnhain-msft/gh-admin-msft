@@ -11,7 +11,7 @@ day: 2
 
 :::cards 3
 :::card Privacy and data residency
-- GHE.com regions: **EU, Australia, US, Japan** · always EMU, no public repositories
+- GHE.com regions: **EU, Australia, US, Japan, India, Brazil** · always EMU, no public repositories
 - Copilot stays in-region only with the *data residency compliant models* policy (US, EU)
 - Users control profile, private contribution counts, `noreply` email; IP disclosure is an enterprise choice
 :::card [warn] Who consumes a seat
