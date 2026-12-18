@@ -61,6 +61,8 @@ With GitHub Enterprise, users are entitled to both GitHub Enterprise Cloud and G
 
 License synchronization between GHES and GHEC environments prevents double-counting. This is particularly important for hybrid deployments where developers may access both cloud and on-premises instances.
 
+**Downloading the GHES license with the REST API (GA since 2026-12-16):** For enterprises on metered GHES licensing, `GET /enterprises/{enterprise}/server-licenses/download` downloads the file of the newest GitHub Enterprise Server license, so you can automate license retrieval for GHES upgrades or renewals without visiting the website. It downloads an existing license; it doesn't create or renew one. Enterprise owners, billing managers and users with the custom enterprise `billing-read` or `billing-write` permission can call it on github.com and ghe.com; a personal access token (classic) needs `manage_billing:enterprise` or `admin:enterprise`, and fine-grained personal access tokens aren't supported. See [REST API endpoints for licensing](https://docs.github.com/en/enterprise-cloud@latest/rest/enterprise-admin/licensing).
+
 | Scenario | Licenses Consumed |
 |----------|-------------------|
 | User in 1 GHEC org | 1 |
