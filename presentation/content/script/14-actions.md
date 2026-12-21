@@ -84,9 +84,9 @@ https://docs.github.com/en/actions/concepts/security/github_token
 
 Left column, inside the enterprise. Workflow templates live in the organization's dot github repository, under workflow-templates. Since September 18, 2025, that repository no longer has to be public: an internal dot github serves internal and private repositories, a private one serves private repositories only. YAML anchors are supported since the same day. Reusable workflows use workflow_call. And a private or internal repository can share its actions and reusable workflows natively: Settings, Actions, General, Access, with the organization or with the entire enterprise.
 
-Right column. You need an app token only to reach a repository outside the enterprise, and actions/create-github-app-token is the action for that. Then Agentic Workflows: Markdown automations compiled to ordinary Actions YAML, running under your existing runner groups and policies, in public preview since June 11. Decide whether you allow them before a team finds them.
+Right column. You need an app token only to reach a repository outside the enterprise, and actions/create-github-app-token is the action for that. New since December 18, in preview: a private organization app can trust one workflow's OIDC token, so the workflow gets an app token without a stored private key. Then Agentic Workflows: Markdown automations compiled to ordinary Actions YAML, running under your existing runner groups and policies, in public preview since June 11. Decide whether you allow them before a team finds them.
 
-CHECK: Agentic Workflows is a public preview. Confirm its status.
+CHECK: Agentic Workflows and GitHub App workload federation are public previews. Confirm their status.
 
 > Policies and sharing are the governance. gh is how you script it.
 
@@ -94,6 +94,7 @@ SOURCE: https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/reuse
 https://github.blog/changelog/2025-09-18-actions-yaml-anchors-and-non-public-workflow-templates
 https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/reuse-automations/share-with-your-enterprise
 https://github.com/actions/create-github-app-token
+https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps
 https://github.blog/changelog/2026-06-11-github-agentic-workflows-is-now-in-public-preview
 
 ## [gh-cli-automation] Scripting administration with gh

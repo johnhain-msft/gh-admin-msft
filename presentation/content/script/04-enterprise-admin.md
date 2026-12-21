@@ -59,11 +59,13 @@ August 26: the global model policy went GA. Models you did not configure follow 
 
 September 28: the Default effort for Copilot code review now means Balanced.
 
-The unified Copilot experience was announced for no earlier than September 28. Copilot Chat on github.com, Chat in GitHub Mobile and Copilot cloud agent become one experience under one policy, enabled by default, and chat data on github.com is then kept for the life of the account. Check whether it has landed in your enterprise before you present.
+October 28: Copilot in the cloud. Copilot Chat on github.com, Chat in GitHub Mobile and Copilot cloud agent became one experience under one policy, which you can enable for selected organizations. Organization owners then pick Repository access.
+
+December 18: Copilot in GitHub Mobile is now a child policy, GA. It starts enabled, and turning it off blocks only the mobile app.
 
 And October 22, one week ago. The Default policy for new features took effect. GA features that were left Unconfigured now follow it, and it ships Enabled. If your intention was "unconfigured means off", that intention stopped being true on the 22nd. The next slide is what to do about it.
 
-CHECK: Unified Copilot experience: confirm whether it is live. MCP allowlist and enterprise-team model targeting are previews: confirm status.
+CHECK: MCP allowlist and enterprise-team model targeting are previews: confirm status.
 
 > Decide the defaults first, then the features.
 
@@ -72,6 +74,8 @@ https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-co
 https://github.blog/changelog/2026-08-26-global-model-policy-generally-available
 https://github.blog/changelog/2026-07-01-enterprise-managed-settings-json-is-generally-available
 https://github.blog/changelog/2026-08-28-upcoming-changes-to-github-copilot-policies-and-billing
+https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud
+https://github.blog/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga
 https://github.blog/changelog/2026-09-24-default-enablement-of-copilot-features-for-copilot-business-and-enterprise
 https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/enterprise/default-availability
 https://github.blog/changelog/2025-11-03-delegate-ai-controls-management-to-members-of-your-enterprise

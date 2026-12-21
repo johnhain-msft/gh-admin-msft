@@ -463,6 +463,34 @@ Follow these practices to harden OIDC-based deployments:
 | Pin cloud login actions to commit SHAs | Prevents supply-chain attacks via compromised action tags |
 | Audit OIDC token exchanges in cloud provider logs | Maintains end-to-end deployment audit trail |
 
+### GitHub App Workload Federation (Public Preview)
+
+Since 2026-12-18, a GitHub App can trust a GitHub Actions workflow's OIDC token as a **federated credential**, so the workflow gets an installation access token without storing the app's private key in Actions secrets. The preview supports only private apps owned by an organization (installable **Only on this account**) and workflows in that same organization; GitHub Actions is the only supported issuer.
+
+1. An organization owner or app manager creates a **workload federation policy** on the app with the trusted repository, workflow file, branch and event types. An app can have up to **10 policies**, each trusting one workflow file in one repository on one branch. The workflow file is matched against `workflow_ref`, so each caller of a reusable workflow needs its own policy. While policies exist, the app can't be made public or transferred.
+2. The workflow uses `actions/create-github-app-token` v3.5.0 or later with `client-id` (not `app-id`), omits `private-key`, and grants `id-token: write`:
+
+```yaml
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+      - run: gh api /orgs/${{ github.repository_owner }}/repos --jq '.[].name'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+```
+
+3. After every workflow that used the key has moved, delete the private key secret.
+
+A trusted workflow can use any of the app's installation permissions, so protect the trusted branch with a ruleset (required reviews, no force pushes) and trust as few workflows as possible. See [Configuring workload federation for GitHub Apps](https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps) and [Creating a workload federation policy for a GitHub App](https://docs.github.com/en/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app).
+
 ## Custom Deployment Gates
 
 Custom deployment gates extend the built-in protection rules by integrating third-party systems through GitHub Apps. They enable automated, policy-driven deployment decisions based on external data sources.
@@ -838,4 +866,6 @@ jobs:
 18. [Actions retention now covers checks, runs, and statuses (changelog, 2026-10-01)](https://github.blog/changelog/2026-10-01-actions-retention-now-covers-checks-runs-and-statuses)
 19. [Control the concurrency of workflows and jobs](https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)
 20. [REST API endpoints for deployment statuses (data retention)](https://docs.github.com/en/enterprise-cloud@latest/rest/deployments/statuses)
+21. [Configuring workload federation for GitHub Apps](https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps)
+22. [GitHub Apps now trust Actions workflows as credentials (changelog, 2026-12-18)](https://github.blog/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials)
 21. [Finding and customizing actions (self-repository references)](https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions)
