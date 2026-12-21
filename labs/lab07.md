@@ -121,6 +121,8 @@ Code scanning with CodeQL is part of **GitHub Code Security** ($30/active commit
 9. Look for a fix on applicable alerts. Copilot Autofix (included with GitHub Code Security, no GitHub AI Credits used) generates a fix as a code suggestion that you can commit directly or open as a pull request. If Copilot cloud agent is available in the repository, you'll see **Assign to Copilot** instead: since 2026-07-10 (public preview), agentic autofix explores the codebase, re-runs CodeQL to validate its fix and opens a draft pull request, and each session uses AI Credits and Actions minutes
 10. _(Optional)_ Dismiss a false-positive alert with a reason to train the system for your repository. If the vulnerability is real but an external control, such as a web application firewall or network policy, reduces the risk, choose **Mitigated** (available since 2026-08-20) rather than **Won't fix**, so the dismissal matches your risk-acceptance records
 
+> **AI Scan cryptography alerts (public preview since 2026-12-18):** Where an organization has enabled **AI Scan for repositories** (allowed by the enterprise **AI Scan** policy), the code scanning alerts list can also show **cryptographic strength and post-quantum cryptography (PQC) migration alerts**. Filter the list by the AI Scan tool to see them. They flag weak cryptography and classical cryptography to review before a move to PQC, and are a starting point rather than a complete inventory. Each scan uses Code Security AI credits and Actions minutes, so this lab doesn't enable it.
+
 ## 7.4 Review Dependabot alerts
 
 Dependabot alerts notify you when your repository depends on a package with a known security vulnerability. The dependency graph (enabled by default) powers this feature.

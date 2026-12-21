@@ -74,9 +74,12 @@ Agentic autofix, preview since July 10. Where Copilot cloud agent is available, 
 
 And a small one that matters for audits: since August 20 an alert can be dismissed as Mitigated, meaning the code is still vulnerable but a firewall or network policy covers it. Map it into your risk-acceptance process; it is not Won't fix.
 
+New since December 18, in preview: AI Scan for repositories, which scans the default branch in any language, now raises cryptography alerts. They flag weak cryptography and the classical algorithms to review before a move to post-quantum cryptography. They are on by default wherever AI Scan for repositories is on, show up in the code scanning alerts list under the AI Scan tool, and are billed as Code Security AI credits plus Actions minutes. No Copilot license is needed. Use them to start a cryptography inventory, not as a compliance assessment.
+
 Right column, Dependabot. Alerts, security updates that open a fix pull request when an advisory lands, and version updates on a schedule from dependabot dot yml. Since July 14, version updates wait three days after a release reaches its registry, a default cooldown you can change; security updates are never delayed. Malware alerts flag dependencies that match known malicious packages, and since July 28 the Advisory Database ingests OpenSSF malicious-packages advisories, so coverage reaches PyPI and beyond npm. Since April 7 an alert can be assigned to an agent, Copilot or a third party, which opens its own draft pull request; it needs Code Security and a Copilot plan with cloud agent access. And since September 25, Dependabot alerts closed two or more years ago live in a CSV archive, not the API, so compliance scripts that read old closed alerts need the archive.
 
 CHECK: Agentic autofix is a preview. Confirm its status and billing before delivery.
+CHECK: AI Scan cryptography and PQC migration alerts are a preview (2026-12-18). Confirm their status before delivery.
 
 > All of that is turned on with one object: a security configuration.
 

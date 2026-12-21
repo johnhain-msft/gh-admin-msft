@@ -163,7 +163,7 @@ GitHub Copilot policies are organized into three categories:
 
 From 2026-10-22, eligible generally available features left **Unconfigured**, including **Copilot code review** and **MCP servers in Copilot**, follow the **Default policy for new features** (Enabled by default). See [Feature and Model Configuration](#feature-and-model-configuration).
 
-> **Announced, not launched by 2026-10-01:** On 2026-08-28, GitHub announced that Copilot Chat on GitHub.com, Copilot Chat in GitHub Mobile and Copilot cloud agent will become one Copilot experience with a single policy, enabled by default, no earlier than 2026-09-28. Opting out of it removes Copilot from GitHub.com and GitHub Mobile.
+> **Copilot in the cloud (launched 2026-10-28):** Announced on 2026-08-28, Copilot Chat on GitHub.com, Copilot Chat in GitHub Mobile and Copilot cloud agent are now one Copilot experience. The **Copilot in the cloud** policy controls access on GitHub.com; on GitHub Mobile, its **Copilot in GitHub Mobile** child policy must also allow access. Opting out of it removes Copilot from GitHub.com and GitHub Mobile.
 
 **Privacy Policies**: Control data handling and sensitive operations
 - Suggestions matching public code
@@ -178,8 +178,9 @@ From 2026-10-22, eligible generally available features left **Unconfigured**, in
 - Enterprise teams mode: grant models to enterprise teams instead of organizations (opt-in public preview since 2026-07-31)
 - Custom models (enterprise BYOK, public preview) and the **Enable custom models** policy
 - The base model (GPT-5.3-Codex since 2026-05-17), used when no other model is enabled
-- Open-weight models (**Kimi K2.7 Code** since 2026-07-07, **Kimi K3** since 2026-08-06): off by default for Business and Enterprise, and outside default availability
-- Deprecations: GitHub announces each one on the changelog with a suggested alternative. Under default availability, the alternative is enabled automatically unless the default policy is off or the model is explicitly disabled (stated in the 2026-09-18 notice of six deprecations on 2026-10-19)
+- Open-weight models (**Kimi K3.1 Pro**): off by default for Business and Enterprise, and outside default availability. Kimi K2.7 Code was retired on 2026-10-02 and Kimi K3 on 2026-12-18
+- Deprecations: GitHub announces each one on the changelog with a suggested alternative. Under default availability, the alternative is enabled automatically unless the default policy is off or the model is explicitly disabled (stated in the 2026-09-18 notice of six deprecations on 2026-10-19). The 2026-12-18 deprecations: **Kimi K3** → Kimi K3.1 Pro and **MAI-Code-1.1-Flash** → MAI Code 2 Flash
+- New models: newly GA models, such as **Gemini Helium** (GA 2026-12-18, usage-based billing only), follow **Default availability for released models** unless you turn it off. This guide does not list every model; see [Supported AI models in GitHub Copilot](https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/ai-models/supported-models) for the current list and the model retirement history
 
 ### Policy Enforcement Options
 
@@ -265,7 +266,7 @@ For enterprise deployments following security-by-default principles, the followi
 | Enterprise teams mode | **Off** until enterprise teams exist for every audience (opt-in public preview since 2026-07-31) | When on, organization model settings stop applying and delegated models are granted per enterprise team; a user gets a model if any of their teams has it. See [Enterprise Teams](28-enterprise-teams.md) | [Managing availability of models in your enterprise](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-availability-of-default-models) |
 | Models that require provider data retention (Claude Fable 5, Claude Fable 5.1) | **Disabled** unless the retention has been accepted, or the enterprise has a zero data retention exemption | Off by default and outside default availability. Enabling the policy acknowledges that Anthropic retains prompts and outputs; eligible enterprises can use zero data retention through the end of 2026 | [Plans for GitHub Copilot](https://docs.github.com/en/enterprise-cloud@latest/copilot/get-started/plans) |
 | Custom models (enterprise BYOK) | Add vetted provider keys centrally; leave **Enable custom models** off unless organizations need their own keys | Public preview. Keys are added under **AI controls** → **Copilot** → **Configure custom models** | [Enabling custom models](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-enterprise/enable-custom-models) |
-| Open-weight models (**Kimi K2.7 Code**, **Kimi K3**) | **Disabled** (the default) until reviewed | Off by default for Business and Enterprise and outside default availability. GitHub hosts Kimi K2.7 Code on Azure AI Foundry and Kimi K3 on Fireworks AI under zero data retention agreements, and recommends reviewing open-weight models against your security, compliance and data-governance requirements before enabling them | [Hosting of models for GitHub Copilot](https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/ai-models/model-hosting) |
+| Open-weight models (**Kimi K3.1 Pro**) | **Disabled** (the default) until reviewed | Off by default for Business and Enterprise and outside default availability. GitHub hosts Kimi K3.1 Pro on Fireworks AI (Kimi K2.7 Code was retired on 2026-10-02 and Kimi K3 on 2026-12-18), and recommends reviewing open-weight models against your security, compliance and data-governance requirements before enabling them | [Hosting of models for GitHub Copilot](https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/ai-models/model-hosting) |
 | Default model for new conversations (`model` in enterprise managed settings) | Auto, or a model that passed review | Since 2026-07-01 the default can be Auto model selection, and since 2026-09-02 any model, with per-team defaults through overridable settings. Users can still pick another model for a conversation | [Enterprise Managed Settings](29-enterprise-managed-settings.md#default-model) |
 
 ### Configuring Policies Step-by-Step
@@ -969,7 +970,7 @@ The audit log doesn't include client session data, such as prompts sent from loc
 - Since 2026-07-01, image and PDF attachments (Copilot vision) are retained for about 24 hours
 - Since 2026-07-02 (public preview, Enterprise Managed Users only), enterprise owners can export agent session data (prompts, responses and tool calls) through audit log streaming or the Copilot usage records API
 - Claude Fable 5 and Claude Fable 5.1 require Anthropic data retention by default; eligible enterprises can use zero data retention under a time-bound exemption through the end of 2026
-- When the unified Copilot experience on GitHub.com launches (announced for no earlier than 2026-09-28), chat data is retained for the life of the account instead of 28 days
+- Since Copilot in the cloud launched (2026-10-28), data from cloud sandbox sessions is retained for the life of the account, and data from GitHub Actions-based sessions for 28 days ([Copilot on GitHub](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/copilot-surfaces/copilot-on-github))
 - Since 2026-06-02, local Copilot sessions can sync to each user's GitHub account where the **Store local sessions in the Cloud** policy allows it. Administrators control the policy but can't read synced sessions
 - Copilot Memory (public preview, off by default) stores repository-level facts and user-level preferences, and deletes entries that go unused for 28 days
 - Telemetry can be disabled through privacy policies

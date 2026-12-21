@@ -59,7 +59,7 @@ August 26: the global model policy went GA. Models you did not configure follow 
 
 September 28: the Default effort for Copilot code review now means Balanced.
 
-The unified Copilot experience was announced for no earlier than September 28. Copilot Chat on github.com, Chat in GitHub Mobile and Copilot cloud agent become one experience under one policy, enabled by default, and chat data on github.com is then kept for the life of the account. Check whether it has landed in your enterprise before you present.
+Copilot in the cloud launched on October 28. Copilot Chat on github.com, Chat in GitHub Mobile and Copilot cloud agent are one experience, controlled by the Copilot in the cloud policy, with a GitHub Mobile child policy. Data from cloud sandbox sessions is kept for the life of the account; data from GitHub Actions-based sessions is kept for 28 days.
 
 And October 22, one week ago. The Default policy for new features took effect. GA features that were left Unconfigured now follow it, and it ships Enabled. If your intention was "unconfigured means off", that intention stopped being true on the 22nd. The next slide is what to do about it.
 

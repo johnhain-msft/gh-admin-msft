@@ -66,6 +66,7 @@ Dependency graph, alerts, security updates, version updates, malware alerts. Eve
 - Customize without a workflow: the **`github-codeql-config-file`** property, with an organization default (2026-08-04)
 - **Agentic autofix** (preview since 2026-07-10): *Assign to Copilot* opens a draft pull request; AI Credits plus Actions minutes
 - New dismissal reason **Mitigated** (2026-08-20)
+- **AI Scan** crypto and **PQC migration** alerts (preview, 2026-12-18)
 :::col Dependabot
 - Alerts, security updates, version updates from `dependabot.yml`
 - Version updates wait **3 days** after a release (cooldown, 2026-07-14); security updates do not
