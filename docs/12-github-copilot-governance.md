@@ -118,7 +118,7 @@ GitHub Copilot policies follow the standard GitHub Enterprise Cloud policy inher
 **Enterprise Level**: Enterprise owners define policies that apply across all organizations within the enterprise. Enterprise policies can:
 - **Enforce** a setting everywhere (**Enabled everywhere** or **Disabled everywhere**), preventing organizations from changing it
 - **Let organizations decide**, delegating the decision to organization owners (some GitHub docs pages still call this "No policy")
-- Limit a feature to **selected organizations**, where a policy offers it: Copilot cloud agent (**Enabled for selected organizations**, since 2026-04-15) and Copilot code review approvals (**Enable for selected organizations**, public preview since 2026-09-01)
+- Limit a feature to **selected organizations**, where a policy offers it: **Copilot in the cloud** and Copilot code review approvals (**Enable for selected organizations**, public preview since 2026-09-01)
 - **Configure defaults** for enterprise-assigned users, and for features and models nobody has configured (**Default policy for new features**, **Default availability for released models**)
 
 **Organization Level**: Organization owners configure policies for their organization, subject to enterprise-level constraints:
@@ -154,7 +154,7 @@ GitHub Copilot policies are organized into three categories:
 - Copilot CLI, with **Allow use of Copilot CLI billed to the organization**. It is on by default wherever Copilot CLI is enabled and lets agentic workflows (since 2026-06-11) and Copilot CLI (since 2026-07-02) in GitHub Actions bill AI Credits to the organization with `GITHUB_TOKEN`; user-level budgets don't apply to that usage
 - GitHub Copilot app (its own policy since 2026-07-27, separate from Copilot CLI; **Enabled everywhere** by default)
 - Copilot code review, including whether Copilot approvals count toward required approvals (public preview since 2026-09-01), and **Allow members without a Copilot license to use Copilot code review in GitHub.com** (off by default)
-- Copilot cloud agent. Cloud sandboxes, which host Copilot CLI and Copilot app sessions in GitHub-hosted environments and run cloud agent sessions started from Microsoft Teams, need the **Cloud Sandbox access** policy (off by default), which shares Copilot cloud agent's policy configuration
+- Cloud sandboxes, which host Copilot CLI and Copilot app sessions in GitHub-hosted environments and run cloud agent sessions started from Microsoft Teams, need the **Cloud Sandbox access** policy (off by default), which shares Copilot in the cloud's policy configuration
 - Third-party agents (public preview): **Anthropic Claude** and **OpenAI Codex**, which work in the same repositories as Copilot cloud agent
 - Copilot Agent Mode in IDE Chat
 - MCP servers in Copilot
@@ -190,7 +190,7 @@ For feature policies at the enterprise level:
 | **Enabled everywhere** | Feature is available to all users; organizations cannot disable |
 | **Disabled everywhere** | Feature is blocked for all users; organizations cannot enable |
 | **Let organizations decide** | Organization owners decide whether to enable or disable |
-| **Enabled for selected organizations** (Copilot cloud agent) or **Enable for selected organizations** (Copilot code review approvals) | Only where a policy offers it: the feature is available only in the organizations you select |
+| **Enabled for selected organizations** (Copilot in the cloud) or **Enable for selected organizations** (Copilot code review approvals) | Only where a policy offers it: the feature is available only in the organizations you select |
 | **Unconfigured** | Nobody has chosen a setting. From 2026-10-22, eligible generally available features follow the **Default policy for new features** |
 
 For organization-level policies:
@@ -212,7 +212,7 @@ Enterprise owners, and users with the **Manage enterprise AI controls** custom r
 1. Navigate to your enterprise (for example, from the **Enterprises** page on GitHub.com)
 2. Click **AI controls** at the top of the page
 3. Use the sidebar to navigate between:
-   - **Agents**: Policies for the agents under "Available agents", including Copilot cloud agent and Copilot code review, and third-party agents. This page also holds the source and validator for enterprise managed settings (see [Enterprise Managed Settings](29-enterprise-managed-settings.md))
+   - **Agents**: Agent-specific settings, including the Copilot cloud agent firewall and runner, and policies for third-party agents. This page also holds the source and validator for enterprise managed settings (see [Enterprise Managed Settings](29-enterprise-managed-settings.md))
    - **Copilot**: Administration, privacy, model, billing and usage policies, including **Default policy for new features**, **Configure models** and **Configure custom models**. Under "Features & clients", click **Configure features & clients** for feature and client policies such as Copilot CLI and the GitHub Copilot app
    - **MCP**: The **MCP servers in Copilot** policy and the MCP registry policies
 4. The top of the AI controls page lists recent agent sessions, and the bottom links to the audit log
@@ -238,7 +238,6 @@ For enterprise deployments following security-by-default principles, the followi
 | Copilot code review | **Enabled** | Improves code quality and security. Since 2026-06-01, each review uses AI Credits and, on private repositories, GitHub Actions minutes | [Configuring Copilot code review](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review) |
 | Allow Copilot to approve pull requests | **Disabled everywhere** (the default) | When enabled, Copilot approvals can count toward required approvals (public preview since 2026-09-01). Keep merges gated on human review | [Configuring Copilot code review](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review) |
 | Allow members without a Copilot license to use Copilot code review in GitHub.com | **Disabled** (the default) unless the organization budgets for it | Bills reviews for members without a license to the organization as paid usage, and since 2026-08-27 also covers automatically requested reviews of bot-authored pull requests. It needs **AI credits paid usage**, and the most restrictive setting applies across organizations | [About Copilot code review](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/code-review) |
-| Copilot cloud agent | **Disabled**, or **Enabled for selected organizations** for a pilot | Requires careful evaluation; allows autonomous code changes. Since 2026-04-15 you can enable it for selected organizations: by name in the UI, or by organization custom property through the REST API (evaluated once, when you save) | [Enabling Copilot cloud agent](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/enable-copilot-cloud-agent) |
 | Third-party agents (**Anthropic Claude**, **OpenAI Codex**) | **Disabled** until reviewed like Copilot cloud agent | Public preview. They work in the repositories where Copilot cloud agent is enabled, consume Actions minutes and AI Credits, and install a GitHub App for each agent that an organization allows (**Copilot** → **Cloud agent** → "Partner agents") | [About third-party agents](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/about-third-party-coding-agents) |
 | Cloud Sandbox access | **Disabled** (the default) until cloud sandbox use is approved | Runs Copilot CLI and Copilot app sessions, and cloud agent sessions started from Microsoft Teams (public preview since 2026-08-21), in GitHub-hosted sandboxes. Sandbox usage is billed separately from AI Credits, so give it a budget | [About cloud and local sandboxes](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) |
 | Copilot Agent Mode in IDE Chat | **Let organizations decide** | Let organizations decide based on security posture | [GitHub Copilot policies](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/enterprise/policies) |
@@ -1029,7 +1028,6 @@ GitHub provides guidance on responsible use of Copilot features:
 | **Critical** | Privacy Policies | Block suggestions matching public code, block prompt/suggestion collection |
 | **Critical** | Content Exclusions | Configure enterprise-wide exclusions for secrets, credentials, PII, and regulated data |
 | **Critical** | Default Policies | Decide the **Default policy for new features** (in effect since 2026-10-22) and the **Default availability for released models** |
-| **Critical** | Copilot Cloud Agent | Disable, or enable for selected organizations; enable the agent firewall, lock runners, and require rulesets and human approval for agent PRs |
 | **High** | Feature Policies | Enable core features (IDE, Chat, Code Review); carefully evaluate autonomous features |
 | **High** | Enterprise Managed Settings | Block bypass mode and restrict plugins, MCP servers and agent operations in `copilot/managed-settings.json` |
 | **High** | Network Security | Configure firewall allowlist (including `copilot-reports.github.com`), SSL certificates for corporate proxies |

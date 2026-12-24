@@ -467,8 +467,9 @@ Follow these practices to harden OIDC-based deployments:
 
 Since 2026-12-18, a GitHub App can trust a GitHub Actions workflow's OIDC token as a **federated credential**, so the workflow gets an installation access token without storing the app's private key in Actions secrets. The preview supports only private apps owned by an organization (installable **Only on this account**) and workflows in that same organization; GitHub Actions is the only supported issuer.
 
-1. An organization owner or app manager creates a **workload federation policy** on the app with the trusted repository, workflow file, branch and event types. An app can have up to **10 policies**, each trusting one workflow file in one repository on one branch. The workflow file is matched against `workflow_ref`, so each caller of a reusable workflow needs its own policy. While policies exist, the app can't be made public or transferred.
-2. The workflow uses `actions/create-github-app-token` v3.5.0 or later with `client-id` (not `app-id`), omits `private-key`, and grants `id-token: write`:
+1. Install the GitHub App on the repository containing the workflow, with the permissions the workflow needs. A federation policy does not install the app; the token action targets the current repository by default.
+2. An organization owner or app manager creates a **workload federation policy** on the app with the trusted repository, workflow file, branch and event types. An app can have up to **10 policies**, each trusting one workflow file in one repository on one branch. The workflow file is matched against `workflow_ref`, so each caller of a reusable workflow needs its own policy. While policies exist, the app can't be made public or transferred.
+3. The workflow uses `actions/create-github-app-token` v3.5.0 or later with `client-id` (not `app-id`), omits `private-key`, and grants `id-token: write`:
 
 ```yaml
 jobs:
@@ -487,7 +488,7 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
 ```
 
-3. After every workflow that used the key has moved, delete the private key secret.
+4. After every workflow that used the key has moved, delete the private key secret.
 
 A trusted workflow can use any of the app's installation permissions, so protect the trusted branch with a ruleset (required reviews, no force pushes) and trust as few workflows as possible. See [Configuring workload federation for GitHub Apps](https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps) and [Creating a workload federation policy for a GitHub App](https://docs.github.com/en/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app).
 
