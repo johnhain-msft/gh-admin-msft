@@ -602,6 +602,7 @@ To find which cost center a user, organization, repository or enterprise team be
 ```bash
 gh api \
   -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
   "/enterprises/{enterprise}/settings/billing/cost-centers/memberships?resource_type=organization&name=octo-web"
 ```
 
