@@ -180,7 +180,7 @@ From 2026-10-22, eligible generally available features left **Unconfigured**, in
 - The base model (GPT-5.3-Codex since 2026-05-17), used when no other model is enabled
 - Open-weight models (**Kimi K3.1 Pro**): off by default for Business and Enterprise, and outside default availability. Kimi K2.7 Code was retired on 2026-10-02 and Kimi K3 on 2026-12-18
 - Deprecations: GitHub announces each one on the changelog with a suggested alternative. Under default availability, the alternative is enabled automatically unless the default policy is off or the model is explicitly disabled (stated in the 2026-09-18 notice of six deprecations on 2026-10-19). The 2026-12-18 deprecations: **Kimi K3** → Kimi K3.1 Pro and **MAI-Code-1.1-Flash** → MAI Code 2 Flash
-- New models: newly GA models, such as **Gemini Helium** (GA 2026-12-18, usage-based billing only), follow **Default availability for released models** unless you turn it off. This guide does not list every model; see [Supported AI models in GitHub Copilot](https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/ai-models/supported-models) for the current list and the model retirement history
+- New models: eligible, unconfigured newly GA models, such as **Gemini Helium** (GA 2026-12-18, usage-based billing only), follow **Default availability for released models**. Open-weight models and models outside GitHub's data retention agreement are excluded, and explicit per-model settings take precedence. This guide does not list every model; see [Supported AI models in GitHub Copilot](https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/ai-models/supported-models) for the current list and the model retirement history
 
 ### Policy Enforcement Options
 
