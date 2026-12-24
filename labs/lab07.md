@@ -151,7 +151,7 @@ Dependabot alerts notify you when your repository depends on a package with a kn
      -f package_ecosystem=npm -f directory=/
    ```
 
-   A `201` response means a new job started. A `202` returns a job that is still running, and a `200` returns one that finished in the last minute, so a repeated call doesn't start a second job. Calls are rate limited per account and per repository
+   A `201` response means a new job started. A `202` returns a job that is queued or still running, and a `200` returns a completed job that started within the last minute, so a repeated call within that window doesn't start a second job. Calls are rate limited per account and per repository
 
 > **Inactive repositories:** Since 2026-12-08, GitHub turns off Dependabot alerts on most repositories with no activity for a year. Activity means a push to any branch or tag, creating the repository, or enabling Dependabot alerts. Existing alerts are archived, not deleted. A push, or turning alerts back on in **Settings**, restores them. This doesn't apply where an enforced security configuration enables Dependabot alerts, or where the enterprise policy doesn't let repository admins change Dependabot alerts.
 
