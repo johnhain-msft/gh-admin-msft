@@ -5,7 +5,7 @@
 
 ## Overview
 
-GitHub Enterprise Cloud provides a comprehensive set of privacy controls, data residency options, and compliance certifications designed for organizations with strict regulatory requirements. Since the launch of GitHub Enterprise Cloud with data residency, enterprises can now choose where their code and metadata are stored — with the EU, Australia, US, and Japan available as hosting regions.
+GitHub Enterprise Cloud provides a comprehensive set of privacy controls, data residency options, and compliance certifications designed for organizations with strict regulatory requirements. Since the launch of GitHub Enterprise Cloud with data residency, enterprises can now choose where their code and metadata are stored — with the EU, Australia, US, Japan, India, and Brazil available as hosting regions.
 
 GitHub's privacy architecture operates at three distinct tiers:
 
@@ -54,7 +54,7 @@ GitHub Enterprise Cloud with data residency allows enterprises to control the ge
 
 ### Available Regions
 
-GitHub Enterprise Cloud with data residency is currently available in four regions:
+GitHub Enterprise Cloud with data residency is currently available in six regions:
 
 | Region | Location | Regulatory Drivers |
 |--------|----------|-------------------|
@@ -62,8 +62,10 @@ GitHub Enterprise Cloud with data residency is currently available in four regio
 | **Australia** | Australia | Australian Privacy Act, IRAP, state-level requirements |
 | **US** | United States | FedRAMP, HIPAA, state privacy laws (CCPA/CPRA) |
 | **Japan** | Japan | APPI (Act on Protection of Personal Information) |
+| **India** | India | Digital Personal Data Protection Act (DPDP) |
+| **Brazil** | Brazil | LGPD (Lei Geral de Proteção de Dados) |
 
-GitHub plans to offer data residency in additional regions in the future.
+India and Brazil became generally available on 2026-12-15. At launch, GitHub Codespaces isn't available in Brazil yet, and Copilot with in-region processing isn't available in Brazil or India yet ([changelog](https://github.blog/changelog/2026-12-15-github-enterprise-cloud-with-data-residency-in-brazil-is-generally-available/), [About GitHub Enterprise Cloud with data residency](https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency)).
 
 ### GHE.com Subdomain Model
 
@@ -124,7 +126,8 @@ Enterprises using data residency on GHE.com should be aware of the following con
 - **API endpoint changes** — all API requests must target `api.<enterprise>.ghe.com`, not `api.github.com`
 - **TLS key agreement** — from 2026-10-07, GHE.com rejects TLS connections from clients that offer only X25519 for key agreement. The endpoints keep supporting the FIPS-approved P-256 (`secp256r1`) and P-384 (`secp384r1`) groups; make sure clients offer P-256. Current browsers, operating systems, GitHub CLI releases and common TLS libraries already support P-256; check proxies, security appliances and libraries explicitly configured for X25519 only. SSH is not affected
 - **Copilot region coverage** — Copilot data residency covers the US and EU regions only, and model choice is limited to the models available in your region (see [Copilot with Data Residency](#copilot-with-data-residency))
-- **Codespaces ownership** — GitHub Codespaces has been generally available on GHE.com in every data residency region (Australia, EU, Japan and US) since 2026-04-01, but only for organization- or enterprise-owned codespaces; user-owned codespaces aren't supported. To use VS Code desktop, users set its `Github-enterprise: Uri` and `Github > Codespaces: Auth Provider` settings
+- **Codespaces availability** — GitHub Codespaces has been generally available on GHE.com in the Australia, EU, Japan and US data residency regions since 2026-04-01 and is available in India. It is not yet available in Brazil ([feature overview](https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/feature-overview-for-github-enterprise-cloud-with-data-residency#github-codespaces)).
+- **Codespaces ownership** — Only organization- or enterprise-owned codespaces are supported in regions where Codespaces is available; user-owned codespaces are not supported ([managed user restrictions](https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts#github-codespaces)). To use VS Code desktop, users set its `Github-enterprise: Uri` and `Github > Codespaces: Auth Provider` settings.
 - **Enterprise isolation** — managed user accounts cannot interact with resources outside their enterprise
 - **No cross-enterprise collaboration** — users cannot contribute to public open-source projects on GitHub.com
 - **Migration complexity** — moving from GitHub.com to GHE.com requires a full migration, not a simple toggle. From GitHub Enterprise Server, Enterprise Live Migrations (generally available since 2026-09-01) migrates repositories to GHE.com with near-zero downtime: it syncs continuously while developers keep working, and cutover only drains the remaining in-flight changes. It runs on the GHES appliance through the `gh elm` CLI extension, supports GHES 3.17.18+, 3.18.12+, 3.19.9+, 3.20.3+, 3.21.3+ and 3.22.0+, migrates one repository per migration (organization settings and teams are reconfigured manually), and complements GitHub Enterprise Importer

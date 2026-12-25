@@ -580,7 +580,7 @@ Copilot governance operates at three levels with a cascading policy model:
 - Control: code completions, chat, CLI, pull request summaries, agent mode
 - Agents and sessions: Copilot cloud agent, third-party agents (Anthropic Claude and OpenAI Codex, public preview), Copilot Memory (public preview, off by default) and **Store local sessions in the Cloud** (Unconfigured allows neither session sync nor remote control)
 - Privacy: telemetry opt-out, prompt/suggestion retention
-- Models: per-model availability, **Default availability for released models** (enforced 2026-08-26 to 2026-09-01) and bring-your-own-key policies; open-weight models such as Kimi K2.7 Code and Kimi K3 are off by default
+- Models: per-model availability, **Default availability for released models** (enforced 2026-08-26 to 2026-09-01) and bring-your-own-key policies; open-weight models such as Kimi K2.7 Code and Kimi K3.1 Pro are off by default (Kimi K3 was deprecated on 2026-12-18)
 - **Default policy for new features**: from 2026-10-22, generally available features left Unconfigured follow it; it ships Enabled, and previews stay opt-in
 
 **Organization level** → Can further restrict (never expand beyond enterprise):

@@ -36,7 +36,7 @@ References:
    | Copilot | Copilot Business licenses could be assigned to the team directly |
    | Cost center | The cost center that pays for this group's usage |
 
-3. Check the plan against the limits: 2,500 enterprise teams per enterprise, 5,000 members per team and 1,000 organizations per team.
+3. Check the plan against the limits: 2,500 enterprise teams per enterprise, 15,000 members per team (raised from 5,000 on 2026-12-16) and 1,000 organizations per team.
 4. Check it against what enterprise teams don't support: CODEOWNERS, nested teams, secret teams, team maintainers, project boards, and team synchronization for enterprises with personal accounts. If the group needs one of these, plan an organization team instead.
 5. Discuss with your table: **"Which teams do we recreate in several organizations today, and which of them could become one enterprise team?"**
 
