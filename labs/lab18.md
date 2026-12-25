@@ -19,7 +19,7 @@ References:
 
 - Create an organization-level Actions policy with an event rule in **Evaluate** mode
 - Use **Policy insights** to find the workflow runs a policy would block
-- Choose between enforcing a policy and allowing an event, and plan for the default `pull_request_target` policy that GitHub enforces from 2026-11-02
+- Choose between enforcing a policy and allowing an event, and plan for the default `pull_request_target` policy that GitHub enforces from 2026-12-02
 
 ## 18.1 Add a test workflow
 
@@ -166,7 +166,7 @@ The policy you created in the UI corresponds to a body like the following. A pla
 
 ## 18.6 Plan for the default pull_request_target policy
 
-Since 2026-09-17, there is a default event policy that blocks `pull_request_target` in **public** repositories that don't already have an applicable Actions event policy. It doesn't apply to private or internal repositories, and it is still in evaluate mode. **From 2026-11-02, GitHub enforces it** for affected repositories that were using the default `pull_request_target` policy before general availability.
+Since 2026-09-17, there is a default event policy that blocks `pull_request_target` in **public** repositories that don't already have an applicable Actions event policy. It doesn't apply to private or internal repositories, and it started in evaluate mode. **From 2026-12-02, GitHub enforces it** (the date was first announced as 2026-11-02) for affected repositories that were using the default `pull_request_target` policy before general availability.
 
 1. Ask your instructor whether your organization has public repositories with workflows that use `pull_request_target`.
 2. If it does, review Policy insights for runs of those workflows that would be blocked.
@@ -191,4 +191,4 @@ Use this checklist to confirm you have completed the lab:
 4. Be ready to explain:
     - [ ] The difference between the **General** and **Policies** sections of the Actions settings
     - [ ] Why evaluate mode comes before **Active**, and what Policy insights shows in each mode
-    - [ ] What happens on 2026-11-02 to public repositories that use `pull_request_target`
+    - [ ] What happens from 2026-12-02 to public repositories that use `pull_request_target`

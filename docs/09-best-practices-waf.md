@@ -801,7 +801,7 @@ jobs:
 **Platform changes that affect these templates:**
 
 - **`actions/checkout`:** v7 has been generally available since 2026-06-18. It refuses to check out fork pull request code in `pull_request_target` workflows, and in `workflow_run` workflows triggered by a pull request event, unless the step sets `allow-unsafe-pr-checkout`. Since 2026-07-20 the protection is backported to every supported major version except v1, so floating tags such as the `@v6` used here pick it up; workflows pinned to a commit SHA, minor or patch version must upgrade to get it.
-- **Who and what can start these workflows:** workflow execution protections (generally available since 2026-09-17) restrict which actors and events can trigger them. From 2026-11-02, a default policy blocks `pull_request_target` in public repositories that have no event policy of their own. See [Workflow Execution Protections and Runner Governance](30-actions-workflow-execution-protections.md) and [Lab 18](../labs/lab18.md).
+- **Who and what can start these workflows:** workflow execution protections (generally available since 2026-09-17) restrict which actors and events can trigger them. From 2026-12-02, a default policy blocks `pull_request_target` in public repositories that have no event policy of their own. See [Workflow Execution Protections and Runner Governance](30-actions-workflow-execution-protections.md) and [Lab 18](../labs/lab18.md).
 - **`ubuntu-latest`:** the label moves from Ubuntu 24.04 to Ubuntu 26.04 gradually between 2026-10-19 and 2026-11-19, and some preinstalled tools change or are removed. Test workflows with `ubuntu-26.04`, and pin `ubuntu-24.04` where a workflow isn't ready to move.
 
 ### Required Status Checks Configuration

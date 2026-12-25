@@ -69,7 +69,7 @@ Personal use only. Policy: restrict classic, approve fine-grained, cap lifetime 
 :::card [muted] OAuth App
 `gho_` access token
 
-Acts as the user. 8-hour tokens with 6-month refresh since 2026-08-14. Prefer a GitHub App.
+Acts as the user. 8-hour tokens with 6-month refresh; required for new apps from 2027-01-05. Prefer a GitHub App.
 :::card [good] GitHub App
 `ghu_` user · `ghr_` refresh · `ghs_` installation
 
