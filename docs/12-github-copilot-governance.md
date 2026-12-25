@@ -179,7 +179,7 @@ From 2026-10-22, eligible generally available features left **Unconfigured**, in
 - Custom models (enterprise BYOK, public preview) and the **Enable custom models** policy
 - The base model (GPT-5.3-Codex since 2026-05-17), used when no other model is enabled
 - Open-weight models (**Kimi K2.7 Code** since 2026-07-07, **Kimi K3** since 2026-08-06): off by default for Business and Enterprise, and outside default availability
-- Deprecations: GitHub announces each one on the changelog with a suggested alternative. Under default availability, the alternative is enabled automatically unless the default policy is off or the model is explicitly disabled (stated in the 2026-09-18 notice of six deprecations on 2026-10-19)
+- Deprecations: GitHub announces each one on the changelog with a suggested alternative. An eligible alternative follows default availability only when it has not been explicitly configured; open-weight models and models outside GitHub's data retention agreement remain off by default
 
 ### Policy Enforcement Options
 
