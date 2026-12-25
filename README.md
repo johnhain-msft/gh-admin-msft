@@ -98,4 +98,4 @@ Content currency is enforced, not hoped for: `tests/validate-freshness.js` fails
 
 ## Lineage and license
 
-The labs and reference documents descend from the GitHub ABCs admin training by GitHub Professional Services, used under the MIT License, and were extended and refreshed through October 2026. The deck, script, build tooling and tests are new. See [LICENSE](LICENSE).
+The labs and reference documents descend from the GitHub ABCs admin training by GitHub Professional Services, used under the MIT License — original notice preserved in [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) — and were extended and refreshed through October 2026. The deck, script, build tooling and tests are new, licensed [Apache-2.0](LICENSE).
