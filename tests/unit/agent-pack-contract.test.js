@@ -31,3 +31,20 @@ for (const file of [harness, verifier]) {
     assert.ok(text.includes('skipped'), 'skipped state missing');
   });
 }
+
+test('snapshot instructions address the nested factory paths, and do not guess or use only metadata', () => {
+  const orchestratorInstructions = read(harness);
+  const verifierInstructions = read(verifier);
+  for (const text of [orchestratorInstructions, verifierInstructions]) {
+    assert.match(text, /`watchUrls\[\]\.olderPages\[\]\.snapshot`/);
+    assert.match(text, /`packageManifests\[\]\.files\[\]\.snapshot`/);
+  }
+  assert.match(orchestratorInstructions, /`watchUrls\[\]\.snapshot`/);
+  assert.match(orchestratorInstructions, /`citedPages\.pages\[\]\.snapshot`/);
+  for (const selector of ['watchUrls[]', 'citedPages.pages[]']) {
+    assert.ok(verifierInstructions.includes(`\`${selector}\` entry with \`state: "ok"\` at its \`snapshot\``),
+      `${selector} must read only successful snapshot paths`);
+  }
+  assert.match(verifierInstructions, /do not invent a filename or substitute `changes\.md` for the source contents/i);
+  assert.match(verifierInstructions, /Report unavailable snapshot content as a gap even if the manifest says it was fetched/i);
+});
