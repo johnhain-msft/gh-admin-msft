@@ -194,7 +194,7 @@ Enterprise (Copilot policies)
 | Default policy for new features | Enterprise / Org | From 2026-10-22, GA features left Unconfigured follow it; ships Enabled |
 | Agents | Enterprise / Org | Copilot cloud agent; third-party agents (Anthropic Claude, OpenAI Codex) in public preview |
 | Copilot Memory, session sync | Enterprise / Org | Copilot Memory (public preview) is off by default; **Store local sessions in the Cloud** left Unconfigured allows neither sync nor remote control |
-| Open-weight models | Enterprise / Org | Kimi K2.7 Code and Kimi K3.1 Pro are off by default for Business and Enterprise (Kimi K3 deprecated 2026-12-18) |
+| Open-weight models | Enterprise / Org | Kimi K3.1 Pro is off by default for Business and Enterprise (Kimi K2.7 Code was retired on 2026-10-02; Kimi K3 was deprecated on 2026-12-18) |
 
 > Policies decide who gets a feature. How Copilot clients behave (bypass mode, MCP server allowlists) is set in enterprise managed settings: see [Enterprise Managed Settings](29-enterprise-managed-settings.md) and self-paced [Lab 17](../labs/lab17.md).
 

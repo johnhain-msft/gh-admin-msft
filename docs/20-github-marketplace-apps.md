@@ -738,7 +738,7 @@ GitHub Apps receive a **single, centralized webhook** for all repositories in an
 | **Pull Request** | `pull_request`, `pull_request_review`, `pull_request_review_comment` | Code review automation, merge checks |
 | **Issues** | `issues`, `issue_comment`, `label` | Triage bots, SLA tracking |
 | **CI/CD** | `check_run`, `check_suite`, `workflow_run`, `deployment` | Status reporting, deployment gates |
-| **Security** | `code_scanning_alert`, `dependabot_alert`, `secret_scanning_alert` | Security automation, alerting. Since 2026-07-15, `secret_scanning_alert` payloads include `secret_category` (`default` for provider and custom patterns, `generic` for generic patterns and AI-detected secrets) for routing |
+| **Security** | `code_scanning_alert`, `code_scanning_analysis`, `dependabot_alert`, `secret_scanning_alert` | Security automation, alerting. Since 2026-07-15, `secret_scanning_alert` payloads include `secret_category` (`default` for provider and custom patterns, `generic` for generic patterns and AI-detected secrets) for routing. Since 2026-12-21 (public preview), `code_scanning_analysis` sends `completed` when SARIF processing ends, with the analyses API URL on success or sanitized errors on failure; an app needs read on **Code scanning alerts** |
 | **Organization** | `membership`, `team`, `organization` | User provisioning, team sync |
 
 ### Webhook Payload Verification
