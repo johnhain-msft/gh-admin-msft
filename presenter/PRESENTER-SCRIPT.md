@@ -593,11 +593,13 @@ August 26: the global model policy went GA. Models you did not configure follow 
 
 September 28: the Default effort for Copilot code review now means Balanced.
 
-The unified Copilot experience was announced for no earlier than September 28. Copilot Chat on github.com, Chat in GitHub Mobile and Copilot cloud agent become one experience under one policy, enabled by default, and chat data on github.com is then kept for the life of the account. Check whether it has landed in your enterprise before you present.
+October 22: The Default policy for new features took effect. GA features that were left Unconfigured now follow it, and it ships Enabled. If your intention was "unconfigured means off", that intention stopped being true on the 22nd.
 
-And October 22, one week ago. The Default policy for new features took effect. GA features that were left Unconfigured now follow it, and it ships Enabled. If your intention was "unconfigured means off", that intention stopped being true on the 22nd. The next slide is what to do about it.
+October 28: Copilot in the cloud launched. Copilot Chat on GitHub.com, Chat in GitHub Mobile and Copilot cloud agent are one experience under one policy, which you can enable for selected organizations. Organization owners then choose Repository access. Data from cloud sandbox sessions is kept for the life of the account; data from GitHub Actions-based sessions is kept for 28 days.
 
-> 🔎 **CHECK** Unified Copilot experience: confirm whether it is live. MCP allowlist and enterprise-team model targeting are previews: confirm status.
+December 18: Copilot in GitHub Mobile is a child policy, GA. It starts enabled, and turning it off blocks only the mobile app. The next slide is what to do about the defaults.
+
+> 🔎 **CHECK** MCP allowlist and enterprise-team model targeting are previews: confirm status.
 
 > ➜ Decide the defaults first, then the features.
 
@@ -608,6 +610,9 @@ And October 22, one week ago. The Default policy for new features took effect. G
 - https://github.blog/changelog/2026-08-26-global-model-policy-generally-available
 - https://github.blog/changelog/2026-07-01-enterprise-managed-settings-json-is-generally-available
 - https://github.blog/changelog/2026-08-28-upcoming-changes-to-github-copilot-policies-and-billing
+- https://docs.github.com/en/enterprise-cloud@latest/copilot/get-started/whats-changing-with-copilot-in-the-cloud
+- https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud
+- https://github.blog/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga
 - https://github.blog/changelog/2026-09-24-default-enablement-of-copilot-features-for-copilot-business-and-enterprise
 - https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/enterprise/default-availability
 - https://github.blog/changelog/2025-11-03-delegate-ai-controls-management-to-members-of-your-enterprise
@@ -620,7 +625,7 @@ And October 22, one week ago. The Default policy for new features took effect. G
 
 Two defaults now govern everything you did not configure.
 
-The first is Default availability for released models, on since August 26. Newly GA models, and any model you never touched, follow it. Open-weight models like Kimi, and models outside GitHub's data retention agreement, are excluded regardless.
+The first is Default availability for released models, on since August 26. Eligible, unconfigured newly GA models, and eligible existing models you never touched, follow it. Explicit per-model settings take precedence. Open-weight models like Kimi, and models outside GitHub's data retention agreement, are excluded regardless.
 
 The second is the Default policy for new features, in effect since October 22. Eligible GA features left Unconfigured follow it, including Copilot code review and MCP servers, and the policy ships Enabled. If "unconfigured" must mean off in your enterprise, set this policy to Disabled, or configure each feature explicitly. Preview features stay opt-in.
 
@@ -2063,9 +2068,9 @@ And the orange row. Public repositories without an event policy got a default ru
 
 Left column, inside the enterprise. Workflow templates live in the organization's dot github repository, under workflow-templates. Since September 18, 2025, that repository no longer has to be public: an internal dot github serves internal and private repositories, a private one serves private repositories only. YAML anchors are supported since the same day. Reusable workflows use workflow_call. And a private or internal repository can share its actions and reusable workflows natively: Settings, Actions, General, Access, with the organization or with the entire enterprise.
 
-Right column. You need an app token only to reach a repository outside the enterprise, and actions/create-github-app-token is the action for that. Then Agentic Workflows: Markdown automations compiled to ordinary Actions YAML, running under your existing runner groups and policies, in public preview since June 11. Decide whether you allow them before a team finds them.
+Right column. You need an app token only to reach a repository outside the enterprise, and actions/create-github-app-token is the action for that. New since December 18, in preview: a private organization app can trust one workflow's OIDC token, so the workflow gets an app token without a stored private key. Then Agentic Workflows: Markdown automations compiled to ordinary Actions YAML, running under your existing runner groups and policies, in public preview since June 11. Decide whether you allow them before a team finds them.
 
-> 🔎 **CHECK** Agentic Workflows is a public preview. Confirm its status.
+> 🔎 **CHECK** Agentic Workflows and GitHub App workload federation are public previews. Confirm their status.
 
 > ➜ Policies and sharing are the governance. gh is how you script it.
 
@@ -2075,6 +2080,7 @@ Right column. You need an app token only to reach a repository outside the enter
 - https://github.blog/changelog/2025-09-18-actions-yaml-anchors-and-non-public-workflow-templates
 - https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/reuse-automations/share-with-your-enterprise
 - https://github.com/actions/create-github-app-token
+- https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps
 - https://github.blog/changelog/2026-06-11-github-agentic-workflows-is-now-in-public-preview
 
 </details>
