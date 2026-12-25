@@ -59,11 +59,11 @@ August 26: the global model policy went GA. Models you did not configure follow 
 
 September 28: the Default effort for Copilot code review now means Balanced.
 
-October 28: Copilot in the cloud. Copilot Chat on github.com, Chat in GitHub Mobile and Copilot cloud agent became one experience under one policy, which you can enable for selected organizations. Organization owners then pick Repository access.
+October 22: The Default policy for new features took effect. GA features that were left Unconfigured now follow it, and it ships Enabled. If your intention was "unconfigured means off", that intention stopped being true on the 22nd.
 
-December 18: Copilot in GitHub Mobile is now a child policy, GA. It starts enabled, and turning it off blocks only the mobile app.
+October 28: Copilot in the cloud launched. Copilot Chat on GitHub.com, Chat in GitHub Mobile and Copilot cloud agent are one experience under one policy, which you can enable for selected organizations. Organization owners then choose Repository access. Data from cloud sandbox sessions is kept for the life of the account; data from GitHub Actions-based sessions is kept for 28 days.
 
-And October 22, one week ago. The Default policy for new features took effect. GA features that were left Unconfigured now follow it, and it ships Enabled. If your intention was "unconfigured means off", that intention stopped being true on the 22nd. The next slide is what to do about it.
+December 18: Copilot in GitHub Mobile is a child policy, GA. It starts enabled, and turning it off blocks only the mobile app. The next slide is what to do about the defaults.
 
 CHECK: MCP allowlist and enterprise-team model targeting are previews: confirm status.
 
@@ -74,6 +74,7 @@ https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-co
 https://github.blog/changelog/2026-08-26-global-model-policy-generally-available
 https://github.blog/changelog/2026-07-01-enterprise-managed-settings-json-is-generally-available
 https://github.blog/changelog/2026-08-28-upcoming-changes-to-github-copilot-policies-and-billing
+https://docs.github.com/en/enterprise-cloud@latest/copilot/get-started/whats-changing-with-copilot-in-the-cloud
 https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud
 https://github.blog/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga
 https://github.blog/changelog/2026-09-24-default-enablement-of-copilot-features-for-copilot-business-and-enterprise
@@ -84,7 +85,7 @@ https://github.blog/changelog/2025-11-03-delegate-ai-controls-management-to-memb
 
 Two defaults now govern everything you did not configure.
 
-The first is Default availability for released models, on since August 26. Newly GA models, and any model you never touched, follow it. Open-weight models like Kimi, and models outside GitHub's data retention agreement, are excluded regardless.
+The first is Default availability for released models, on since August 26. Eligible, unconfigured newly GA models, and eligible existing models you never touched, follow it. Explicit per-model settings take precedence. Open-weight models like Kimi, and models outside GitHub's data retention agreement, are excluded regardless.
 
 The second is the Default policy for new features, in effect since October 22. Eligible GA features left Unconfigured follow it, including Copilot code review and MCP servers, and the policy ships Enabled. If "unconfigured" must mean off in your enterprise, set this policy to Disabled, or configure each feature explicitly. Preview features stay opt-in.
 

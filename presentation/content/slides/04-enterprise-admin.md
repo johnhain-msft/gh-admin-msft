@@ -72,9 +72,9 @@ We start where you have concerns, then walk every tab. Nothing is changed during
 :::timeline
 2026-08-26 | Global model policy GA: unconfigured models follow the default, which is **on** | done
 2026-09-28 | Copilot code review "Default" effort means Balanced | done
-2026-10-28 | **Copilot in the cloud**: chat on github.com and Mobile plus cloud agent under one policy | done
-2026-12-18 | **Copilot in GitHub Mobile** child policy (GA): block the mobile app only | done
 2026-10-22 | **Default policy for new features** took effect: GA features left Unconfigured follow it, and it ships Enabled | done
+2026-10-28 | **Copilot in the cloud** launched: chat on GitHub.com and Mobile plus cloud agent under one policy | done
+2026-12-18 | **Copilot in GitHub Mobile** child policy (GA): block the mobile app only | done
 :::
 :::
 
@@ -88,7 +88,7 @@ We start where you have concerns, then walk every tab. Nothing is changed during
 
 :::cols 1fr 1fr
 :::col Two defaults now govern what you did not configure
-- **Default availability for released models** · on since 2026-08-26. Excludes open-weight models and models outside GitHub's retention agreement
+- **Default availability for released models** · on since 2026-08-26 for eligible unconfigured GA models. Excludes open-weight models and models outside GitHub's retention agreement
 - **Default policy for new features** · in effect since 2026-10-22. Set it to Disabled, or configure each feature explicitly, if "unconfigured" must mean off
 - Base model for organizations that approved nothing: **GPT-5.3-Codex**, LTS through 2027-02-04
 :::col Review before you enable
