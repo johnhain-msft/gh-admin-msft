@@ -467,7 +467,7 @@ Follow these practices to harden OIDC-based deployments:
 
 Since 2026-12-18, a GitHub App can trust a GitHub Actions workflow's OIDC token as a **federated credential**, so the workflow gets an installation access token without storing the app's private key in Actions secrets. The preview supports only private apps owned by an organization (installable **Only on this account**) and workflows in that same organization; GitHub Actions is the only supported issuer.
 
-1. Install the GitHub App on the repository containing the workflow, with the permissions the workflow needs. A federation policy does not install the app; the token action targets the current repository by default.
+1. Install the GitHub App on the repository containing the workflow, with the permissions the workflow needs. A federation policy does not install the app; the token action targets the current repository by default. See [workload federation prerequisites](https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps#updating-your-workflows).
 2. An organization owner or app manager creates a **workload federation policy** on the app with the trusted repository, workflow file, branch and event types. An app can have up to **10 policies**, each trusting one workflow file in one repository on one branch. The workflow file is matched against `workflow_ref`, so each caller of a reusable workflow needs its own policy. While policies exist, the app can't be made public or transferred.
 3. The workflow uses `actions/create-github-app-token` v3.5.0 or later with `client-id` (not `app-id`), omits `private-key`, and grants `id-token: write`:
 
