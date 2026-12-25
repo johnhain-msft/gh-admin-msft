@@ -18,6 +18,8 @@ Execute every `drift-gh-admin-msft` run through these three specialist roles in 
 
 1. **`.github/sdlc/agents/ghec-source-verifier.agent.md` (`ghec-source-verifier`)**
    - Reads `/tmp/gh-aw/agent/sources/manifest.json`, the authoritative list of what this run snapshotted (the watched changelog sources and the `docs.github.com` pages that the curriculum cites, each with its fetch state), and the work list in `/tmp/gh-aw/agent/sources/changes.md`. The orchestrator's manifest decides which sources are watched; never assume a fixed list.
+   - Opens and reads each successfully fetched snapshot before the audit: `watchUrls[].snapshot`, `watchUrls[].olderPages[].snapshot` when present, and `citedPages.pages[].snapshot`. Resolve each `snapshot` from `/tmp/gh-aw/agent/`, not from `sources/`: values already start with `sources/` (for example `sources/cited/`). Also read matched package manifest copies at `packageManifests[].files[].snapshot` (`sources/manifests/`) when present.
+   - Treats each entry in the manifest's top-level `limitations` array as a gap to report, not only `state: "failed"` fetches; include `state: "skipped"` entries and older-page or package-manifest limitations, never guessing at missing content.
    - Corroborates every candidate change via `microsoft-learn`, `context7`, and `curl` against `https://docs.github.com/en/enterprise-cloud@latest/*`.
    - Produces an explicit evidence table mapping each corroborated change to the exact files in `labs/`, `docs/`, and `presentation/content/` that require updates.
 2. **`.github/sdlc/agents/ghec-curriculum-updater.agent.md` (`ghec-curriculum-updater`)**
