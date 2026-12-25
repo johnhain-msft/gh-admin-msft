@@ -68,7 +68,7 @@ day: 1
 - Membership from the IdP through SCIM (EMU)
 - Mention as `@org/ent:slug`
 :::card Limits and gaps
-- 2,500 teams an enterprise, 5,000 members a team, 1,000 organizations a team
+- 2,500 teams an enterprise, 15,000 members a team (since 2026-12-16), 1,000 organizations a team
 - No CODEOWNERS, nesting, secret teams, team maintainers or project boards
 - Keep organization teams for those
 :::card Enterprise roles

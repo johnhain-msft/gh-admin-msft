@@ -11,6 +11,9 @@ References:
 - [About push protection - GitHub Docs](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection)
 - [About code scanning with CodeQL - GitHub Docs](https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql)
 - [About Dependabot alerts - GitHub Docs](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts)
+- [About reachability analysis for Dependabot alerts - GitHub Docs](https://docs.github.com/en/code-security/concepts/supply-chain-security/about-reachability-analysis-for-dependabot-alerts)
+- [REST API endpoints for Dependabot updates - GitHub Docs](https://docs.github.com/en/rest/dependabot/updates)
+- [AI Scan for repositories - GitHub Docs](https://docs.github.com/en/code-security/concepts/code-scanning/ai-scan-for-repositories)
 - [About security configurations - GitHub Docs](https://docs.github.com/en/code-security/concepts/security-at-scale/about-security-configurations)
 - [About delegated bypass for push protection - GitHub Docs](https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/delegated-bypass-for-push-protection/about-delegated-bypass-for-push-protection)
 - [Configuring auto-triage rules for Dependabot - GitHub Docs](https://docs.github.com/en/code-security/dependabot/dependabot-auto-triage-rules/about-dependabot-auto-triage-rules)
@@ -120,6 +123,9 @@ Code scanning with CodeQL is part of **GitHub Code Security** ($30/active commit
    - Click into an alert to see the data-flow path from source to sink
 9. Look for a fix on applicable alerts. Copilot Autofix (included with GitHub Code Security, no GitHub AI Credits used) generates a fix as a code suggestion that you can commit directly or open as a pull request. If Copilot cloud agent is available in the repository, you'll see **Assign to Copilot** instead: since 2026-07-10 (public preview), agentic autofix explores the codebase, re-runs CodeQL to validate its fix and opens a draft pull request, and each session uses AI Credits and Actions minutes
 10. _(Optional)_ Dismiss a false-positive alert with a reason to train the system for your repository. If the vulnerability is real but an external control, such as a web application firewall or network policy, reduces the risk, choose **Mitigated** (available since 2026-08-20) rather than **Won't fix**, so the dismissal matches your risk-acceptance records
+11. _(Optional, public preview)_ CodeQL only analyzes supported languages. **AI Scan for repositories** scans the existing code on the default branch in every language and puts its findings in code scanning next to CodeQL. It is a different feature from AI Scan for pull requests, which checks only the changes in a pull request. If your organization has turned it on, start a scan from the repository's **Code scanning** alerts page. Organization owners and security managers can start it for up to 20 repositories at once (since 2026-11-16). Since 2026-12-16, repository admins can also opt in to a weekly scan in the repository settings; it is off by default. Each scan uses Code Security AI credits plus Actions minutes on GitHub-hosted runners, and it needs no Copilot license
+
+> **AI Scan cryptography alerts (public preview since 2026-12-18):** Where an organization has enabled **AI Scan for repositories** (allowed by the enterprise **AI Scan** policy), the code scanning alerts list can also show **cryptographic strength and post-quantum cryptography (PQC) migration alerts**. Filter the list by the AI Scan tool to see them. They flag weak cryptography and classical cryptography to review before a move to PQC, and are a starting point rather than a complete inventory. Each scan uses Code Security AI credits and Actions minutes, so this lab doesn't enable it.
 
 ## 7.4 Review Dependabot alerts
 
@@ -139,6 +145,17 @@ Dependabot alerts notify you when your repository depends on a package with a kn
    - **Dependabot security updates** — automatically open PRs to fix _vulnerable_ dependencies; triggered by new advisories
    - **Dependabot version updates** — automatically open PRs to keep dependencies up to date based on a schedule you define in `.github/dependabot.yml`; these are proactive, not reactive to vulnerabilities. Since 2026-07-14, version updates wait until a release has been on its registry for at least three days (a default cooldown you can change with the `cooldown` option); security updates still open immediately
 5. _(Optional)_ Navigate to **Insights** → **Dependency graph** to see the full dependency tree for your repository — this is the data source that powers Dependabot alerts
+6. _(Optional, public preview since 2026-10-28)_ Turn on **reachability analysis** under **Settings** → **Advanced Security**, in the **Dependabot** section. It needs Dependabot alerts on, it works for JavaScript and TypeScript projects with an npm, Yarn or pnpm lockfile, and it needs no GitHub Code Security license. Once a scan finishes, each alert shows one of four verdicts: **Reachable**, **Potentially reachable**, **Unreachable** or **Reachability unavailable**, with up to five sample call paths. Filter by **Reachable** first. A verdict only helps you order the work: it never closes or dismisses an alert
+7. _(Optional)_ Start a version update without waiting for the schedule. Since 2026-12-15 the REST API can do this. It needs a `.github/dependabot.yml` with an `npm` entry for `/`, and a token with **Contents: write** or the `repo` scope:
+
+   ```bash
+   gh api -X POST repos/<your-org>/<your-repo>/dependabot/updates \
+     -f package_ecosystem=npm -f directory=/
+   ```
+
+   A `201` response means a new job started. A `202` returns a queued or running job; a `200` returns a completed job. The one-minute reuse window is measured from when the job **started**, not when it finished: a repeat call within that window returns the existing job instead of starting another. Calls are rate limited per account and per repository. See [REST API endpoints for Dependabot updates](https://docs.github.com/en/rest/dependabot/updates).
+
+> **Inactive repositories:** Since 2026-12-08, GitHub turns off Dependabot alerts on most repositories with no activity for a year. Activity means a push to any branch or tag, creating the repository, or enabling Dependabot alerts. Existing alerts are archived, not deleted. A push, or turning alerts back on in **Settings**, restores them. This doesn't apply where an enforced security configuration enables Dependabot alerts, or where the enterprise policy doesn't let repository admins change Dependabot alerts.
 
 > **Governance perspective:** For organizations with hundreds of repositories, use the **Security overview** dashboard (**Organization** → **Security & quality** tab) to see aggregated Dependabot alert counts, mean time to remediate (MTTR), and trends across all repositories. This is essential for compliance reporting and executive visibility.
 

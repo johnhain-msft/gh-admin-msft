@@ -448,7 +448,7 @@ gh auth login --hostname octocorp.ghe.com
 gh api /enterprises/octocorp/audit-log?per_page=100
 ```
 
-> **Data Residency Regions:** EU, Australia, US, and Japan. All audit log features — streaming, API access, UI search — remain fully available on GHE.com.
+> **Data Residency Regions:** EU, Australia, US, Japan, and (since 2026-12-15) India and Brazil. All audit log features — streaming, API access, UI search — remain fully available on GHE.com.
 
 ## Audit Log Streaming
 
@@ -896,7 +896,7 @@ For enterprises subject to data sovereignty regulations (GDPR, Schrems II, etc.)
 
 | Consideration | Guidance |
 |---|---|
-| **Audit data location** | GHE.com data residency ensures data is stored in the chosen region (EU, Australia, US, Japan) |
+| **Audit data location** | GHE.com data residency ensures data is stored in the chosen region (EU, Australia, US, Japan, India, Brazil) |
 | **Streaming destination** | Choose streaming endpoints in the same region as your data residency (e.g., Azure Event Hubs in EU West for EU data residency) |
 | **IP address logging** | Review local privacy regulations before enabling IP disclosure |
 | **Cross-border data transfer** | Ensure streaming to non-local endpoints complies with applicable data transfer regulations |

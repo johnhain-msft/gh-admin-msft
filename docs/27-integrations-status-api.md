@@ -730,6 +730,8 @@ gh api repos/OWNER/REPO/code-scanning/sarifs \
     category: custom-scanner
 ```
 
+**Knowing when processing finishes** (public preview since 2026-12-21): instead of polling the SARIF upload status, subscribe a repository, organization or GitHub App webhook to the `code_scanning_analysis` event. It sends a `completed` action when SARIF processing ends, whether it succeeded or failed. A successful payload includes the API URL of the resulting analyses, a failed one includes sanitized error messages, and uploads from GitHub Actions include the workflow run details. A GitHub App needs read access to the **Code scanning alerts** permission. See [Webhook events and payloads](https://docs.github.com/en/enterprise-cloud@latest/webhooks/webhook-events-and-payloads#code_scanning_analysis).
+
 ### Third-Party SAST Tool Integration
 
 Common third-party tools that produce SARIF output for GitHub Code Scanning:
@@ -936,6 +938,7 @@ The following events are most relevant for CI/CD and status integrations:
 | `push` | Commits pushed to a branch | N/A |
 | `pull_request` | Pull request opened, synchronized, or updated | `opened`, `synchronize`, `reopened`, `closed` |
 | `workflow_run` | GitHub Actions workflow requested or completed | `requested`, `completed`, `in_progress` |
+| `code_scanning_analysis` | SARIF processing for a code scanning analysis finished, successfully or not (public preview since 2026-12-21) | `completed` |
 
 ### Payload Structure
 

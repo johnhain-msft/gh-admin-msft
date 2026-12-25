@@ -120,7 +120,7 @@ Before you connect a group:
 
 GitHub stores group data at the enterprise level and runs a reconciliation job daily, whenever a Group SCIM API call changes membership, and whenever a team is linked to or unlinked from a group. Each Group SCIM API call writes an `external_group.scim_api_success` or `external_group.scim_api_failure` event to the enterprise audit log.
 
-> **Important:** If an IdP group grows past 5,000 users, the team limit, the team stops syncing and keeps its last membership. Syncing resumes when the group is back at or under 5,000 users.
+> **Important:** If an IdP group grows past 15,000 users, the team limit since 2026-12-16 (it was 5,000), the team stops syncing and keeps its last membership. Syncing resumes when the group is back at or under 15,000 users.
 
 Enterprises with personal accounts can't sync enterprise teams with an IdP. They can keep using team synchronization for organization teams; see [05-teams-permissions.md](05-teams-permissions.md#team-synchronization-with-identity-provider).
 
@@ -291,7 +291,7 @@ Enterprise team events carry the `enterprise_team` and `enterprise_team_id` fiel
 | Limit | Value |
 |-------|-------|
 | Enterprise teams per enterprise | 2,500 |
-| Users per enterprise team | 5,000 |
+| Users per enterprise team | 15,000 (raised from 5,000 on 2026-12-16) |
 | Organizations per enterprise team | 1,000 |
 
 GitHub validates the team limits across the enterprise's organizations.
@@ -329,7 +329,7 @@ As documented on 2026-10-02, enterprise teams don't support:
 |---------|--------------|------------|
 | You can't connect an IdP group to the team | The enterprise uses personal accounts, or the team still has manually added members | IdP sync for enterprise teams needs EMU; remove manual members first |
 | An Entra ID group can't be connected | It is a Microsoft 365 group, or it isn't assigned to the EMU application | Use a security group assigned to the GitHub EMU application |
-| Team membership stopped changing | The IdP group has more than 5,000 users | Reduce the group to 5,000 users or fewer; syncing resumes |
+| Team membership stopped changing | The IdP group has more than 15,000 users | Reduce the group to 15,000 users or fewer; syncing resumes |
 | An organization admin can't remove a team permission | The permission was granted by an enterprise administrator | Change it at the enterprise level |
 | License count rose after assigning a team | Outside collaborators or unaffiliated users in the team became enterprise members | Review team membership before widening organization access |
 | A user lost Copilot | They left the team that holds the license assignment | Check `enterprise_team.remove_member` events and the IdP group |

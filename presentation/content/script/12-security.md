@@ -74,9 +74,11 @@ Agentic autofix, preview since July 10. Where Copilot cloud agent is available, 
 
 And a small one that matters for audits: since August 20 an alert can be dismissed as Mitigated, meaning the code is still vulnerable but a firewall or network policy covers it. Map it into your risk-acceptance process; it is not Won't fix.
 
-Right column, Dependabot. Alerts, security updates that open a fix pull request when an advisory lands, and version updates on a schedule from dependabot dot yml. Since July 14, version updates wait three days after a release reaches its registry, a default cooldown you can change; security updates are never delayed. Malware alerts flag dependencies that match known malicious packages, and since July 28 the Advisory Database ingests OpenSSF malicious-packages advisories, so coverage reaches PyPI and beyond npm. Since April 7 an alert can be assigned to an agent, Copilot or a third party, which opens its own draft pull request; it needs Code Security and a Copilot plan with cloud agent access. And since September 25, Dependabot alerts closed two or more years ago live in a CSV archive, not the API, so compliance scripts that read old closed alerts need the archive.
+CodeQL only covers the languages it supports. AI Scan for repositories, a preview, scans the default branch in every language; findings land in code scanning. The AI Scan enterprise policy defaults to Not allowed. Owners can start it on twenty repositories at once, and since December 16 a repository can opt in to a weekly scan. Since December 18 it also flags weak cryptography and the classical algorithms to review before a move to post-quantum cryptography. Those alerts are on by default wherever repository scans are enabled and appear under the AI Scan tool. Use them to start a cryptography inventory, not as a compliance assessment. Code Security AI credits plus Actions minutes; no Copilot license.
 
-CHECK: Agentic autofix is a preview. Confirm its status and billing before delivery.
+Right column, Dependabot. Alerts, security updates that open a fix pull request when an advisory lands, and version updates on a schedule from dependabot dot yml, which since December 15 you can also trigger by REST API. Since July 14, version updates wait three days after a release reaches its registry, a default cooldown you can change; security updates are never delayed. Reachability analysis, a preview, tells you for JavaScript and TypeScript whether your code calls the vulnerable function. It sorts the work and never closes an alert. Malware alerts flag dependencies that match known malicious packages, and since July 28 the Advisory Database ingests OpenSSF malicious-packages advisories, so coverage reaches PyPI and beyond npm. Since April 7 an alert can be assigned to an agent, Copilot or a third party, which opens its own draft pull request; it needs Code Security and a Copilot plan with cloud agent access. And since September 25, Dependabot alerts closed two or more years ago live in a CSV archive, not the API, so compliance scripts that read old closed alerts need the archive. Since December 8, a repository idle for a year has its Dependabot alerts turned off and archived; enforce alerts with a security configuration to keep them.
+
+CHECK: Agentic autofix, reachability analysis and AI Scan for repositories, including cryptography and PQC migration alerts, are previews. Confirm their status and billing before delivery.
 
 > All of that is turned on with one object: a security configuration.
 
@@ -91,6 +93,13 @@ https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-de
 https://github.blog/changelog/2026-07-28-dependabot-alerts-on-malicious-packages-across-more-ecosystems
 https://github.blog/changelog/2026-04-07-dependabot-alerts-are-now-assignable-to-ai-agents-for-remediation
 https://github.blog/changelog/2026-06-30-cloud-data-retention-policy-for-closed-security-alerts
+https://docs.github.com/en/code-security/concepts/code-scanning/ai-scan-for-repositories
+https://github.blog/changelog/2026-11-16-bulk-start-ai-scan-for-repositories
+https://github.blog/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview
+https://docs.github.com/en/code-security/concepts/supply-chain-security/about-reachability-analysis-for-dependabot-alerts
+https://github.blog/changelog/2026-10-28-prioritize-dependabot-alerts-with-reachability-analysis
+https://github.blog/changelog/2026-12-15-trigger-version-updates-from-the-dependabot-api-ga
+https://github.blog/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga
 
 ## [security-configurations] Security configurations
 
@@ -121,7 +130,7 @@ Left column, who counts. Once, however many repositories they touch: a developer
 
 Right column, how to spend less on purpose. Tier the estate. Tier 1, critical and regulated: both products. Tier 2, standard: Secret Protection only, because leaked credentials hurt every repository. Tier 3, low risk: Dependabot, which is free. For a hundred developers that is the difference between about fifty-nine thousand dollars a year for everything and about thirty-four thousand tiered; at five thousand developers the gap is over a million.
 
-Before buying, run the free risk assessments: the secret risk assessment, and since April 8 the code security risk assessment, up to twenty repositories with CodeQL, both repeatable every ninety days. Since May 19 a trial, or the products themselves, can be started from the assessment page.
+Before buying, run the free risk assessments: the secret risk assessment, and since April 8 the code security risk assessment, up to twenty repositories with CodeQL, both repeatable every ninety days. Since December 17, enterprise owners, enterprise security managers and anyone allowed to manage enterprise security products also see in the secret risk assessment how many of the enterprise's secrets public monitoring found leaked in public. Only enterprises without data residency can preview that enterprise public leaks count before purchasing Secret Protection; enterprises with data residency cannot preview it before purchase. Since May 19 a trial, or the products themselves, can be started from the assessment page.
 
 Then a budget. Since May 28 an Advanced Security budget can be a hard limit in license count: when it is reached, the product cannot be enabled on more repositories until the budget rises or a cycle ends. Repositories that already have it keep working, and new committers there are still billed, so spend can still exceed the number. Alerts fire at seventy-five, ninety and one hundred percent either way. Set the budget before the rollout, not after the invoice.
 
@@ -132,6 +141,8 @@ ASK: Which tier would your busiest repository land in, and who would sign off on
 > Lab 7: turn it on, break it on purpose, read the result.
 
 SOURCE: https://docs.github.com/en/enterprise-cloud@latest/get-started/learning-about-github/about-github-advanced-security
+https://docs.github.com/en/enterprise-cloud@latest/code-security/tutorials/secure-your-organization/interpret-secret-risk-assessment
+https://github.blog/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks
 https://github.blog/changelog/2026-04-08-code-security-risk-assessment-available-for-organizations
 https://github.blog/changelog/2026-05-19-start-a-github-advanced-security-trial-from-a-risk-assessment
 https://github.blog/changelog/2026-05-28-hard-budget-limits-now-available-for-github-advanced-security

@@ -243,6 +243,7 @@ Access to organization-level resources:
 Access to manage an enterprise, used only when the app is installed on the enterprise account. Since 2026-08-07, any user or organization can create a GitHub App with enterprise permissions; to be installed on an enterprise, the app must be public or internal. Enterprise owners see and grant only the enterprise permissions the app requests. Examples:
 
 - The enterprise billing permission — read, or read and write, the enterprise billing REST API: usage, budgets and cost centers (since 2026-08-26)
+- **Enterprise Copilot license management** — lets an enterprise-installed app call the enterprise Copilot seat management APIs to assign seats to users and enterprise teams (since 2026-11-10)
 - **Enterprise credentials** — with write access, authorize existing personal access tokens (classic) and SSH keys for SSO across organizations (since 2026-09-16)
 - **Enterprise organization installations** and **Enterprise organization installation repositories** — manage app installations across the enterprise's organizations; apps that request these can only be installed on the enterprise that owns them
 
@@ -737,7 +738,7 @@ GitHub Apps receive a **single, centralized webhook** for all repositories in an
 | **Pull Request** | `pull_request`, `pull_request_review`, `pull_request_review_comment` | Code review automation, merge checks |
 | **Issues** | `issues`, `issue_comment`, `label` | Triage bots, SLA tracking |
 | **CI/CD** | `check_run`, `check_suite`, `workflow_run`, `deployment` | Status reporting, deployment gates |
-| **Security** | `code_scanning_alert`, `dependabot_alert`, `secret_scanning_alert` | Security automation, alerting. Since 2026-07-15, `secret_scanning_alert` payloads include `secret_category` (`default` for provider and custom patterns, `generic` for generic patterns and AI-detected secrets) for routing |
+| **Security** | `code_scanning_alert`, `code_scanning_analysis`, `dependabot_alert`, `secret_scanning_alert` | Security automation, alerting. Since 2026-07-15, `secret_scanning_alert` payloads include `secret_category` (`default` for provider and custom patterns, `generic` for generic patterns and AI-detected secrets) for routing. Since 2026-12-21 (public preview), `code_scanning_analysis` sends `completed` when SARIF processing ends, with the analyses API URL on success or sanitized errors on failure; an app needs read on **Code scanning alerts** |
 | **Organization** | `membership`, `team`, `organization` | User provisioning, team sync |
 
 ### Webhook Payload Verification

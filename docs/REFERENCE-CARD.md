@@ -190,11 +190,11 @@ Enterprise (Copilot policies)
 | Suggestion Matching | Enterprise / Org | Block suggestions matching public code |
 | Content Exclusions | Enterprise / Org | Exclude specific files/repos from Copilot context |
 | Editor Availability | Enterprise / Org | Control which editors can use Copilot |
-| Copilot in GitHub.com | Enterprise / Org | Copilot Chat on the web. Announced 2026-08-28 to merge with Chat in GitHub Mobile and Copilot cloud agent into one default-on policy; not launched by 2026-10-01 |
+| Copilot in the cloud | Enterprise / Org | Since 2026-10-28, one policy for chat on GitHub.com and GitHub Mobile and delegated work to Copilot cloud agent (replaced Copilot in GitHub.com). Child policy **Copilot in GitHub Mobile** (GA 2026-12-18) blocks the mobile app only |
 | Default policy for new features | Enterprise / Org | From 2026-10-22, GA features left Unconfigured follow it; ships Enabled |
 | Agents | Enterprise / Org | Copilot cloud agent; third-party agents (Anthropic Claude, OpenAI Codex) in public preview |
 | Copilot Memory, session sync | Enterprise / Org | Copilot Memory (public preview) is off by default; **Store local sessions in the Cloud** left Unconfigured allows neither sync nor remote control |
-| Open-weight models | Enterprise / Org | Kimi K2.7 Code and Kimi K3 are off by default for Business and Enterprise |
+| Open-weight models | Enterprise / Org | Kimi K3.1 Pro is off by default for Business and Enterprise (Kimi K2.7 Code was retired on 2026-10-02; Kimi K3 was deprecated on 2026-12-18) |
 
 > Policies decide who gets a feature. How Copilot clients behave (bypass mode, MCP server allowlists) is set in enterprise managed settings: see [Enterprise Managed Settings](29-enterprise-managed-settings.md) and self-paced [Lab 17](../labs/lab17.md).
 

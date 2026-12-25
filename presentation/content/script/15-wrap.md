@@ -4,7 +4,7 @@
 
 Three cards, five minutes, and each one has a lab or a doc behind it.
 
-Privacy and data residency first. GitHub Enterprise Cloud with data residency runs on your own subdomain of ghe.com, in four regions: the EU, Australia, the US and Japan. It is always managed users and there are no public repositories. Code, issues, Actions data and personal data stay in the region. Some data does not: billing, support cases and pseudonymized telemetry. And Copilot data stays in-region only when you enable the policy Restrict Copilot to data residency compliant models, which exists for the US and EU regions and costs ten percent more AI Credits. It is off by default. On the user side, people control their profile, whether private contribution counts show, and the noreply email address for commits. IP addresses appear in the audit log only when an enterprise owner enables disclosure. Doc 26 has the full data-boundary tables.
+Privacy and data residency first. GitHub Enterprise Cloud with data residency runs on your own subdomain of ghe.com, in six regions: the EU, Australia, the US, Japan, and since December 15 India and Brazil. It is always managed users and there are no public repositories. Code, issues, Actions data and personal data stay in the region. Some data does not: billing, support cases and pseudonymized telemetry. And Copilot data stays in-region only when you enable the policy Restrict Copilot to data residency compliant models, which exists for the US and EU regions and costs ten percent more AI Credits. It is off by default. On the user side, people control their profile, whether private contribution counts show, and the noreply email address for commits. IP addresses appear in the audit log only when an enterprise owner enables disclosure. Doc 26 has the full data-boundary tables.
 
 Seats, the orange card, because the invoice is where this topic becomes real. A license is consumed by every organization member, owners included. By every outside collaborator on a private or internal repository. By dormant users who are still members. And, outside EMU, by pending invitations. Not consumed: unaffiliated users, billing managers, suspended managed accounts, and guest collaborators who are in no organization. One person consumes one license across every organization and every Server instance in the enterprise. So the two levers are the dormant-user cleanup, Lab 10, and a hard look at who your outside collaborators are.
 
@@ -16,6 +16,7 @@ ASK: Which of the three cards is your pain point? That decides which self-paced 
 
 SOURCE: https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency
 https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-storage-of-your-data-with-data-residency
+https://github.blog/changelog/2026-12-15-github-enterprise-cloud-with-data-residency-in-brazil-is-generally-available
 https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/displaying-ip-addresses-in-the-audit-log-for-your-enterprise
 https://docs.github.com/en/enterprise-cloud@latest/billing/reference/github-license-users
 https://github.blog/changelog/2025-10-28-unaffiliated-users-for-ghec-accounts-now-generally-available

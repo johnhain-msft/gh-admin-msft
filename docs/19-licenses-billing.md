@@ -61,6 +61,8 @@ With GitHub Enterprise, users are entitled to both GitHub Enterprise Cloud and G
 
 License synchronization between GHES and GHEC environments prevents double-counting. This is particularly important for hybrid deployments where developers may access both cloud and on-premises instances.
 
+**Downloading the GHES license with the REST API (GA since 2026-12-16):** For enterprises on metered GHES licensing, `GET /enterprises/{enterprise}/server-licenses/download` downloads the file of the newest GitHub Enterprise Server license, so you can automate license retrieval for GHES upgrades or renewals without visiting the website. It downloads an existing license; it doesn't create or renew one. Enterprise owners, billing managers and users with the custom enterprise `billing-read` or `billing-write` permission can call it on github.com and ghe.com; a personal access token (classic) needs `manage_billing:enterprise` or `admin:enterprise`, and fine-grained personal access tokens aren't supported. See [REST API endpoints for licensing](https://docs.github.com/en/enterprise-cloud@latest/rest/enterprise-admin/licensing).
+
 | Scenario | Licenses Consumed |
 |----------|-------------------|
 | User in 1 GHEC org | 1 |
@@ -598,6 +600,15 @@ gh api \
 ```
 
 The request body takes arrays named `users`, `organizations`, `repositories` and `enterprise_teams`. A resource belongs to one cost center at a time, so adding it here moves it from any other cost center, and the response lists those moves in `reassigned_resources`. Use `DELETE` on the same path to remove resources.
+
+To find which cost center a user, organization, repository or enterprise team belongs to (since 2026-11-03), call the membership lookup instead of listing every cost center; an empty `memberships` array means the resource is in none. Enterprise owners, billing managers and GitHub Apps with read access to enterprise billing can look up any resource; organization owners see only what they can already see.
+
+```bash
+gh api \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  "/enterprises/{enterprise}/settings/billing/cost-centers/memberships?resource_type=organization&name=octo-web"
+```
 
 ### Design Patterns for Cost Center Hierarchies
 

@@ -64,7 +64,7 @@ https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/using-saml
 
 Enterprise teams went GA on June 4. You define a team once and assign it to organizations, to enterprise, organization and repository roles, to Copilot licenses, to cost centers, and to ruleset bypass lists. With managed users, the identity provider drives the membership through SCIM. You mention one as the organization name, slash, ent colon, the team slug, and you can request its review on a pull request in every organization it is assigned to.
 
-The limits: two thousand five hundred teams per enterprise, five thousand members per team, a thousand organizations per team. The gaps: no CODEOWNERS, no nesting, no secret teams, no team maintainers, no project boards. For those you keep organization teams. Lab 16 walks through planning one, and it has an organization-owner path.
+The limits: two thousand five hundred teams per enterprise, fifteen thousand members per team since December 16, up from five thousand, a thousand organizations per team. The gaps: no CODEOWNERS, no nesting, no secret teams, no team maintainers, no project boards. For those you keep organization teams. Lab 16 walks through planning one, and it has an organization-owner path.
 
 The roles card. Enterprise owner, billing manager, app manager. The enterprise security manager, in public preview since October 2025. Custom enterprise roles, which since November 2025 can carry View or Manage enterprise AI controls, so you delegate Copilot governance without making someone an enterprise owner. And enterprise-defined custom organization roles, GA February 23.
 
@@ -73,6 +73,7 @@ CHECK: The enterprise security manager role is still in preview. Confirm before 
 > Next, the setting that decides who sees a repository at all.
 
 SOURCE: https://github.blog/changelog/2026-06-04-enterprise-teams-is-now-generally-available
+https://github.blog/changelog/2026-12-16-enterprise-teams-now-support-up-to-15000-members
 https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise
 https://github.blog/changelog/2025-10-23-managing-roles-and-governance-via-enterprise-teams-is-in-public-preview
 https://github.blog/changelog/2025-11-03-delegate-ai-controls-management-to-members-of-your-enterprise

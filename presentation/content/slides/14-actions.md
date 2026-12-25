@@ -88,6 +88,7 @@ day: 2
 - **Private actions**: *Settings → Actions → General → Access*, shared with the organization or the enterprise
 :::col Outside, and what is new
 - Repositories outside the enterprise: `actions/create-github-app-token`
+- **GitHub App workload federation** (preview, 2026-12-18): a private org app trusts a workflow's OIDC token, so no stored private key
 - **Agentic Workflows** · Markdown compiled to Actions YAML, under your runner groups and policies · public preview since 2026-06-11
 :::
 
