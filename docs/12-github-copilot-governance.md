@@ -884,7 +884,7 @@ Third-party agents (Anthropic Claude and OpenAI Codex, public preview) can take 
 
 | Control | Recommendation | Rationale |
 |---------|----------------|----------|
-| **Enterprise Policy** | **Disabled**, or **Enabled for selected organizations** for a pilot | Lets chosen organizations evaluate readiness first (since 2026-04-15: select organizations by name, or by organization custom property through the REST API) |
+| **Enterprise Policy** | **Copilot in the cloud**: **Enabled for selected organizations** for a pilot, then **Enabled everywhere** after review | The unified policy governs delegated work and chat; don't configure a separate cloud-agent policy. Organization owners choose **Repository access** under **Copilot** → **Cloud**. See [Managing GitHub Copilot in the cloud](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud) |
 | **Firewall (Internet access)** | **Enabled** for all repositories with the recommended allowlist; add internal registries to the organization custom allowlist and turn off repository custom rules | Limits data exfiltration. Since 2026-04-03, organization owners set this for every repository under **Settings** → **Copilot** → **Internet access**. It covers only processes the agent starts through its Bash tool, not MCP servers or setup steps |
 | **Runner** | Set an organization default runner and turn off **Allow repositories to customize the runner type** | Since 2026-04-03, keeps agent sessions on runners you choose, such as self-hosted runners with internal network access. Sessions consume Actions minutes |
 | **Secrets and Variables** | Use **Agents** secrets and variables, scoped to selected repositories | Since 2026-05-08, organization-level Agents secrets can be shared with chosen repositories. The agent gets no Actions, Codespaces or Dependabot secrets, and values prefixed `COPILOT_MCP_` go only to MCP servers |
@@ -896,7 +896,7 @@ Third-party agents (Anthropic Claude and OpenAI Codex, public preview) can take 
 | **Required Reviews** | **Minimum 2 reviewers** | Human oversight for autonomous changes. Since 2026-09-01 (public preview), Copilot approvals can count toward required approvals once an admin allows it; keep **Allow Copilot to approve pull requests** at **Disabled everywhere** (the default) so agent changes still need human approval |
 | **Status Checks** | **Required** | Ensure CI/CD validation of agent changes |
 | **CODEOWNERS** | **Configured** | Domain experts must review changes |
-| **Repository Opt-out** | **Available** | Repository owners can disable cloud agent per-repo |
+| **Repository access** | Organization owners choose the repositories where Copilot in the cloud is available | Excluding a repository blocks chat about it and delegated work in it. See [Managing GitHub Copilot in the cloud for your organization](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories) |
 
 ### Copilot Code Review Controls
 
