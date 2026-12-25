@@ -121,7 +121,7 @@ Left column, who counts. Once, however many repositories they touch: a developer
 
 Right column, how to spend less on purpose. Tier the estate. Tier 1, critical and regulated: both products. Tier 2, standard: Secret Protection only, because leaked credentials hurt every repository. Tier 3, low risk: Dependabot, which is free. For a hundred developers that is the difference between about fifty-nine thousand dollars a year for everything and about thirty-four thousand tiered; at five thousand developers the gap is over a million.
 
-Before buying, run the free risk assessments: the secret risk assessment, and since April 8 the code security risk assessment, up to twenty repositories with CodeQL, both repeatable every ninety days. Since May 19 a trial, or the products themselves, can be started from the assessment page.
+Before buying, run the free risk assessments: the secret risk assessment, and since April 8 the code security risk assessment, up to twenty repositories with CodeQL, both repeatable every ninety days. Since December 17, enterprise admins also see in the secret risk assessment how many of the enterprise's secrets public monitoring found leaked in public. Only enterprises without data residency can preview that enterprise public leaks count before purchasing Secret Protection; enterprises with data residency cannot preview it before purchase. Since May 19 a trial, or the products themselves, can be started from the assessment page.
 
 Then a budget. Since May 28 an Advanced Security budget can be a hard limit in license count: when it is reached, the product cannot be enabled on more repositories until the budget rises or a cycle ends. Repositories that already have it keep working, and new committers there are still billed, so spend can still exceed the number. Alerts fire at seventy-five, ninety and one hundred percent either way. Set the budget before the rollout, not after the invoice.
 
@@ -132,6 +132,8 @@ ASK: Which tier would your busiest repository land in, and who would sign off on
 > Lab 7: turn it on, break it on purpose, read the result.
 
 SOURCE: https://docs.github.com/en/enterprise-cloud@latest/get-started/learning-about-github/about-github-advanced-security
+https://docs.github.com/en/enterprise-cloud@latest/code-security/tutorials/secure-your-organization/interpret-secret-risk-assessment
+https://github.blog/changelog/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks
 https://github.blog/changelog/2026-04-08-code-security-risk-assessment-available-for-organizations
 https://github.blog/changelog/2026-05-19-start-a-github-advanced-security-trial-from-a-risk-assessment
 https://github.blog/changelog/2026-05-28-hard-budget-limits-now-available-for-github-advanced-security
