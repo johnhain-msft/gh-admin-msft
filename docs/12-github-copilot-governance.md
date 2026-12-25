@@ -897,7 +897,7 @@ Third-party agents (Anthropic Claude and OpenAI Codex, public preview) can take 
 | **Required Reviews** | **Minimum 2 reviewers** | Human oversight for autonomous changes. Since 2026-09-01 (public preview), Copilot approvals can count toward required approvals once an admin allows it; keep **Allow Copilot to approve pull requests** at **Disabled everywhere** (the default) so agent changes still need human approval |
 | **Status Checks** | **Required** | Ensure CI/CD validation of agent changes |
 | **CODEOWNERS** | **Configured** | Domain experts must review changes |
-| **Repository access** | Organization owners choose the repositories where Copilot in the cloud is available | Excluding a repository blocks chat about it and delegated work in it. See [Managing GitHub Copilot in the cloud for your organization](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories) |
+| **Repository access** | Organization owners choose the repositories where Copilot in the cloud is available; repository owners and administrators can also disable Copilot for a particular repository | Excluding a repository blocks chat about it and delegated work in it; organization and enterprise policies still apply. See [Managing GitHub Copilot in the cloud for your organization](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories) and [Copilot on GitHub](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/copilot-surfaces/copilot-on-github) |
 
 ### Copilot Code Review Controls
 
