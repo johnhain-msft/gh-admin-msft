@@ -316,7 +316,9 @@ const FIXTURES = {
     severity: 'error',
     positive: [
       'Targeted model rules (public preview since 2026-05-26) allow specific models for selected organizations.',
-      '- Targeted model rules: allow specific models for selected organizations (public preview since 2026-05-26)'
+      '- Targeted model rules: allow specific models for selected organizations (public preview since 2026-05-26)',
+      // A later sentence on the same line about something else is no caveat
+      'Targeted model rules allow specific models for selected organizations. The old dashboard was removed on 2027-01-12.'
     ],
     negative: [
       // The caveat may sit in a later clause of the same line
@@ -329,7 +331,9 @@ const FIXTURES = {
     positive: [
       'Expiring tokens (since 2026-08-14: 8-hour access token plus a refresh token; on by default for new OAuth apps)',
       'OAuth apps can issue eight-hour access tokens; on by default for new apps, opt-in for existing ones.',
-      'OAuth tokens stay valid unless the app uses expiring tokens (on by default for OAuth apps created since 2026-08-14).'
+      'OAuth tokens stay valid unless the app uses expiring tokens (on by default for OAuth apps created since 2026-08-14).',
+      // An unrelated date further on in the line is no caveat
+      'Expiring tokens are on by default for new apps. Existing apps opt in. The next workshop is on 2027-01-05.'
     ],
     negative: [
       '8-hour access token plus a refresh token; on by default for new OAuth apps, required for apps registered from 2027-01-05',

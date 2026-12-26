@@ -43,6 +43,8 @@ const {
 const S = String.raw`(?:[^.\n;|]|\.(?=[^\s*_"'’”)\]]))`;
 // T: the same, but able to cross table cells, for "| key | value |" rows.
 const T = String.raw`(?:[^.\n;]|\.(?=[^\s*_"'’”)\]]))`;
+// SENTENCE: one character of the same sentence: S, but able to cross a semicolon.
+const SENTENCE = String.raw`(?:[^.\n|]|\.(?=[^\s*_"'’”)\]]))`;
 // NEG: the next word isn't negated ("not", "n't", "never", "no longer"), allowing bold markers in between.
 const NEG = String.raw`(?<!\bnot\s+(?:\*\*)?)(?<!n['’]t\s+(?:\*\*)?)(?<!\bnever\s+(?:\*\*)?)(?<!\bno\s+longer\s+(?:\*\*)?)`;
 // A window character that can't step onto one of `words` (or "n't").
@@ -372,15 +374,16 @@ const DEPRECATED_PATTERNS = [
   {
     id: 'targeted-model-rules-retiring',
     since: '2026-12-01',
-    // The caveat may sit in a later clause, so the lookahead reads the rest of the line
-    pattern: claim(String.raw`\btargeted\s+model\s+rules?\b(?![^\n|]*(?:\bclos(?:e|es|ing)\s+down\b|\bremov(?:ed|al)\b|\bretir|2027-01-12|\bJanuary\s+12\b))`),
+    // The caveat may sit in a later clause, so the lookahead reads the rest of the sentence
+    pattern: claim(String.raw`\btargeted\s+model\s+rules?\b(?!${SENTENCE}*(?:\bclos(?:e|es|ing)\s+down\b|\bremov(?:ed|al)\b|\bretir|2027-01-12|\bJanuary\s+12\b))`),
     message: 'Targeted model rules are closing down and are removed on 2027-01-12; point to enterprise teams',
     severity: 'error'
   },
   {
     id: 'expiring-tokens-only-default-for-new-apps',
     since: '2026-12-04',
-    pattern: claim(String.raw`\bon\s+by\s+default\s+for\s+(?:(?:new|newly\s+created)\s+(?:OAuth\s+)?apps|OAuth\s+apps\s+created)\b(?![^\n|]*(?:2027-01-05|\bJanuary\s+5\b))`),
+    // The caveat may be the next sentence ("From January 5, 2027, …"), so the lookahead reads this sentence and that one
+    pattern: claim(String.raw`\bon\s+by\s+default\s+for\s+(?:(?:new|newly\s+created)\s+(?:OAuth\s+)?apps|OAuth\s+apps\s+created)\b(?!${SENTENCE}*(?:\.\S*\s${SENTENCE}*)?(?:2027-01-05|\bJanuary\s+5\b))`),
     message: 'From 2027-01-05, newly registered GitHub Apps and OAuth apps only support expiring user tokens; "on by default" needs that date',
     severity: 'error'
   },
