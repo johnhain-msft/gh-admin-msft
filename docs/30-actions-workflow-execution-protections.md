@@ -1,6 +1,6 @@
 # GitHub Actions Workflow Execution Protections and Runner Governance
 
-This document explains how enterprise and organization administrators control who and what can start GitHub Actions workflows, how GitHub's safer defaults for untrusted triggers change workflow reviews, and how to keep self-hosted runners inside the supported version window. It covers workflow execution protections (generally available since 2026-09-17), the default `pull_request_target` policy that GitHub enforces from 2026-12-02 (first announced for 2026-11-02), workflow runs that wait for approval, and the self-hosted runner version enforcement that began on GitHub Enterprise Cloud on 2026-09-29.
+This document explains how enterprise and organization administrators control who and what can start GitHub Actions workflows, how GitHub's safer defaults for untrusted triggers change workflow reviews, and how to keep self-hosted runners inside the supported version window. It covers workflow execution protections (generally available since 2026-09-17), the default `pull_request_target` policy that GitHub enforces from 2026-12-02 (first announced for 2026-11-02), workflow runs that wait for approval, and the self-hosted runner version enforcement that began on 2026-07-31 for GHE.com and on 2026-09-29 for GitHub.com.
 
 > **Last Updated:** October 2, 2026
 
@@ -334,7 +334,7 @@ macOS runners can also join runner groups, which restricts them to selected orga
 
 For GitHub-hosted runners on Azure private networking, a network configuration can include a failover network — a secondary Azure subnet, optionally in another region — in public preview since 2026-04-02. Switching to the failover network is manual, so add it to your outage runbook.
 
-Standard labels also change underneath you: from 2026-10-19 to 2026-11-19, `ubuntu-latest` moves gradually from Ubuntu 24.04 to Ubuntu 26.04. Pin critical workflows to `ubuntu-24.04` to defer the move.
+Standard labels also change underneath you: from 2026-10-19 to 2026-11-19, `ubuntu-latest` moved gradually from Ubuntu 24.04 to Ubuntu 26.04. Pin a specific label such as `ubuntu-24.04` in critical workflows, so that you decide when they move.
 
 ## Retention Scope for Run Evidence
 
@@ -361,7 +361,7 @@ flowchart LR
 | 1. Inventory | Search workflows for `pull_request_target`, `workflow_run`, `issue_comment` and `workflow_dispatch`; search for `allow-unsafe-pr-checkout` and write-capable `cache-mode`; list self-hosted runner versions | An owner is known for every privileged trigger |
 | 2. Evaluate | Create enterprise policies for non-negotiable rules (for example, no `pull_request_target` in public repositories) and organization policies for team-specific rules, all in **Evaluate** | Policies cover the target repositories and workflow files |
 | 3. Review Policy insights | Classify each would-be-blocked run; adjust actor lists, allowed events and workflow targeting | No unexplained would-be-blocked runs for an agreed period |
-| 4. Communicate | Tell repository owners what will be blocked and when; for public repositories, the default policy is enforced from 2026-12-02 | Owners have acknowledged the date |
+| 4. Communicate | Tell repository owners what will be blocked and when; for affected public repositories, the default policy is enforced from 2026-12-02 | Owners have acknowledged the date |
 | 5. Enforce | Switch policies to **Active** one at a time; keep a support channel open | Failed-run volume back to its baseline |
 | 6. Operate | Keep policy JSON in version control and apply it with the REST API; review Policy insights on a schedule | Every policy change goes through review |
 

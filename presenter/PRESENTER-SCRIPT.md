@@ -280,9 +280,9 @@ The dated callout is the one that changes your budgeting. Since June 1, every Co
 
 Four cards, four meters.
 
-Actions. GitHub-hosted runners, standard and larger, beyond the included minutes, plus storage for custom images used with larger runners. Hosted-runner prices dropped by up to thirty-nine percent on January 1 this year. And since November 2025, Actions cache beyond ten gigabytes per repository is billed by usage.
+Actions. GitHub-hosted runners, standard and larger, beyond the included compute, plus storage for custom images used with larger runners. Hosted-runner prices dropped by up to thirty-nine percent on January 1 this year. And since November 2025, Actions cache beyond ten gigabytes per repository is billed by usage.
 
-Copilot. AI Credits beyond the included allowance, and Actions minutes for code review on private repositories, both since June 1. One more: code review on pull requests from contributors without a Copilot license is billed to the organization, since December 2025. That one surprises people when an open-source contributor's PR shows up on the invoice. And for licensed members, owners now choose who pays for code review: the member's entitlement or the organization that owns the repository. Until someone saves a choice, it's the organization, so select Member in the code review billing setting if you want reviews to draw on seat allowances.
+Copilot. AI Credits beyond the included allowance, and Actions compute for code review on private repositories, both since June 1. One more: since December 2025 you can let organization members without a Copilot license use code review. It is off by default, and once it is on, the organization pays for those reviews. That one surprises people when it shows up on the invoice. And for licensed members, owners now choose who pays for code review: the member's entitlement or the organization that owns the repository. From December 30, if nobody has saved a choice, it's the organization, so select Member in the code review billing setting if you want reviews to draw on seat allowances.
 
 Packages and Codespaces. Packages bills storage and transfer. Codespaces bills compute while a codespace is active and storage while it exists, and prebuilds use Actions minutes. Organization and enterprise plans do not include a free Codespaces quota.
 
@@ -1606,7 +1606,7 @@ What I want you to take away: you can say what Secret Protection, Code Security 
 
 Four cards. Three you pay for, one you do not.
 
-GitHub Secret Protection, nineteen dollars per active committer a month. Secret scanning with over two hundred partner patterns, push protection, custom patterns for your own token formats, validity checks, delegated bypass, and public monitoring, in preview since July 1, which watches public github.com for secrets attributed to your enterprise through membership or verified domains. And since December 8, secret scanning can also read the logs of new Actions workflow runs. It is opt-in: an enterprise policy, off by default, and it reports provider patterns only.
+GitHub Secret Protection, nineteen dollars per active committer a month. Secret scanning with over two hundred partner patterns, push protection, custom patterns for your own token formats, validity checks, delegated bypass, and public monitoring, GA since October 28, which watches public github.com for secrets attributed to your enterprise through membership or verified domains. On GHE.com, only the verified domains count. And since December 8, secret scanning can also read the logs of new Actions workflow runs. It is opt-in: an enterprise policy, off by default, and it reports provider patterns only.
 
 GitHub Code Security, thirty dollars. CodeQL code scanning, Copilot Autofix, which does not use AI Credits, dependency review on pull requests, security campaigns, and custom Dependabot auto-triage rules. Both products are sold separately, on GitHub Team and GitHub Enterprise, and there is no bundle discount: both together is forty-nine.
 
@@ -1618,7 +1618,7 @@ The dated callout is a vocabulary change you will hit in the UI. On July 10 GitH
 
 All of it is free on public repositories, which matters for the cost slide. And if you are sizing a purchase: self-serve trials of both products are open to enterprises with up to three hundred licenses since September 9, up from one hundred, and to GitHub Team since September 30.
 
-> 🔎 **CHECK** Public monitoring is a preview, and data residency was not supported at launch. Confirm before delivery.
+> 🔎 **CHECK** Public monitoring went GA 2026-10-28; on GHE.com it attributes by verified domain only. Confirm before delivery.
 
 > ➜ The feature that prevents rather than detects: push protection.
 
@@ -1871,7 +1871,7 @@ The prefix tells you what you are looking at, so let us read the cards left to r
 
 Personal access tokens. github underscore pat underscore for fine-grained, ghp underscore for classic. They are for personal use: scripts, local debugging, one-off calls. Never for a service the company depends on, because the token leaves with the person. Prefer fine-grained. Enterprise policy can restrict classic tokens, require approval for fine-grained ones, and cap the lifetime; the default maximum for fine-grained tokens is 366 days. Tokens unused for a year are revoked automatically.
 
-OAuth Apps, gho underscore. They act as the user who authorized them and share that user's five thousand an hour. They remain for identity-provider style sign-in and the few things a GitHub App cannot do. Since August 14, OAuth apps can issue eight-hour access tokens with six-month refresh tokens; on by default for new apps, opt-in for existing ones. From January 5, 2027, newly registered GitHub Apps and OAuth apps can no longer opt out: they only support expiring user tokens. Existing apps and their tokens are not affected. GitHub's own docs say it: in general, GitHub Apps are preferred over OAuth apps.
+OAuth Apps, gho underscore. They act as the user who authorized them and share that user's five thousand an hour, or fifteen thousand when your Enterprise Cloud organization owns or approved the app. They remain for identity-provider style sign-in and the few things a GitHub App cannot do. Since August 14, OAuth apps can issue eight-hour access tokens with six-month refresh tokens; on by default for new apps, opt-in for existing ones. From January 5, 2027, newly registered GitHub Apps and OAuth apps can no longer opt out: they only support expiring user tokens. Existing apps and their tokens are not affected. GitHub's own docs say it: in general, GitHub Apps are preferred over OAuth apps.
 
 GitHub Apps, the green card, and the recommended choice. Three prefixes. ghu underscore is a user access token, eight hours. ghr underscore is its refresh token, six months. ghs underscore is an installation token: one hour, its own identity, fine-grained permissions, no license consumed, fifteen thousand requests an hour on Enterprise Cloud. One change to know. Installation tokens are now stateless JWTs of about five hundred twenty characters, and the rollout finished on October 2. If an integration checked token length, or stored tokens in a forty-character column, it is already broken. Treat tokens as opaque strings.
 
@@ -1958,7 +1958,7 @@ You will edit the workflow use-github-apis.yml in your repository. In 5.1 you ex
 
 Done when the REST job created and closed an issue, the GraphQL job printed the labels, and both jobs are green.
 
-If a run fails on permissions, the workflow declares issues write explicitly; check that you kept that block. And if ubuntu-latest behaves oddly this month, it is mid-migration to 26.04: pin ubuntu-24.04 and compare.
+If a run fails on permissions, the workflow declares issues write explicitly; check that you kept that block. And if ubuntu-latest behaves oddly, remember that it means 26.04 since November: pin ubuntu-24.04 and compare.
 
 > 🖥 **DEMO** Open the workflow file on screen and paste the first snippet, so everyone sees where it goes.
 
@@ -1976,7 +1976,7 @@ If a run fails on permissions, the workflow declares issues write explicitly; ch
 
 Second block of the hour: Actions from the administrator's side, then automation, then the Marketplace.
 
-Five topics. Runners: hosted, self-hosted and the Actions Runner Controller. The Actions policies, including the supply-chain controls that arrived this year, one of them now enforced on public repositories. How to share workflows and actions inside the enterprise. The gh CLI patterns you will use in Lab 13. And the Marketplace, which has changed shape since most people last looked.
+Five topics. Runners: hosted, self-hosted and the Actions Runner Controller. The Actions policies, including the supply-chain controls that arrived this year, one of them now enforced on affected public repositories. How to share workflows and actions inside the enterprise. The gh CLI patterns you will use in Lab 13. And the Marketplace, which has changed shape since most people last looked.
 
 Take away three things. Which runner to recommend and what it costs. Which policy settings to check in every organization you inherit. And what to do about pull_request_target now that its default block is enforced.
 
@@ -1988,15 +1988,15 @@ Take away three things. Which runner to recommend and what it costs. Which polic
 
 Three cards, three ways to run a job.
 
-GitHub-hosted, the first card. GitHub owns the machine and the patching. Enterprise Cloud includes fifty thousand minutes a month, and hosted-runner prices dropped by up to thirty-nine percent on January 1. This year added options: ubuntu-slim, a one-vCPU container runner, GA January 22. arm64 standard runners in private repositories since January 29. Custom images for larger runners, GA March 26. Red Hat Enterprise Linux 9 and 10 images, public preview since June 25. The same day brought two admin controls: macOS runners can join runner groups, and you can disable the standard labels such as ubuntu-latest, which forces every job through a runner group you govern.
+GitHub-hosted, the first card. GitHub owns the machine and the patching. Enterprise Cloud includes three hundred dollars of compute a month, about fifty thousand minutes on a standard Linux runner, and hosted-runner prices dropped by up to thirty-nine percent on January 1. This year added options: ubuntu-slim, a one-vCPU container runner, GA January 22. arm64 standard runners in private repositories since January 29. Custom images for larger runners, GA March 26. Red Hat Enterprise Linux 9 and 10 images for larger runners, GA November 19. June 25 brought two admin controls: macOS runners can join runner groups, and you can disable the standard labels such as ubuntu-latest, which forces every job through a runner group you govern.
 
 Self-hosted, the orange card, for teams with their own infrastructure and no metered bill. Keeping them current is now mandatory. A runner needs version 2.329.0 to register, and must install each new release within thirty days or it stops receiving jobs. Enforced on Enterprise Cloud since September 29. Node 20 was removed on September 23, so JavaScript actions run on Node 24. The per-minute platform charge announced last December was postponed; self-hosted minutes are still free.
 
 The Actions Runner Controller, the purple card, scales self-hosted runners on Kubernetes and OpenShift. In runner-scale-set mode it is a GitHub product, supported within a defined scope: Helm installs, not your cluster or your network. Release 0.15.0 shipped on October 1.
 
-Two dates on the timeline. ubuntu-latest is moving from Ubuntu 24.04 to 26.04 between October 19 and November 19. That is in progress right now, so pin critical workflows to ubuntu-24.04. And the macOS 14 image retires on November 2.
+Two dates on the timeline, both behind us. The macOS 14 image retired on November 2. And ubuntu-latest moved from Ubuntu 24.04 to 26.04 between October 19 and November 19, so a workflow that still needs 24.04 has to name it.
 
-> 🔎 **CHECK** The ubuntu-latest migration is in progress and macOS 14 retires 2026-11-02; confirm both. RHEL images are a preview. Confirm the self-hosted per-minute charge is still postponed.
+> 🔎 **CHECK** Confirm the self-hosted per-minute charge is still postponed.
 
 > ➜ Now the settings that decide what those runners may run.
 
@@ -2040,7 +2040,7 @@ The right column is the Policies section and this year's supply-chain controls, 
 
 April 10: fifty reruns per workflow, so retry bots hit a ceiling. June 18: actions/checkout version 7 refuses the common pwn-request checkout. June 26: a read-only cache for untrusted triggers, and since September 10 a cache-mode key for least privilege. July 15: repositories created, renamed or transferred after that date get an immutable OIDC subject claim, so an Azure federated credential that matched the old name-only subject must be updated. July 28: potentially malicious runs in public repositories are held for approval. September 17: workflow execution protections went GA. Allowlists of who and which events may start a workflow, per workflow file, with Evaluate mode and a Policy insights page that shows what would be blocked before you enforce. Doc 30 explains them and Lab 18 builds one.
 
-And the last row. Public repositories without an event policy got a default rule that blocks pull_request_target, in Evaluate mode since September 17. GitHub moved enforcement from November 2 to December 2, and it is now enforced. Open Policy insights this week. For each flagged workflow, move it to pull_request, or allow pull_request_target explicitly for that one file.
+And the last row. Public repositories with no applicable event policy got a default rule that blocks pull_request_target, in Evaluate mode since September 17. GitHub moved enforcement from November 2 to December 2, and it is now enforced. Open Policy insights this week. For each flagged workflow, move it to pull_request, or allow pull_request_target explicitly for that one file.
 
 > 🔎 **CHECK** The default pull_request_target policy has been enforced since 2026-12-02 (first announced for 2026-11-02). Confirm the current status in the Actions policies documentation before you present.
 
@@ -2215,7 +2215,7 @@ Five. SCIM provisioning from your identity provider, so joiners and leavers stop
 
 Nine labs we did not run live, in the same repository, with the same conventions: YOUR-ORG, YOUR-HANDLE, and a done-when checklist in each.
 
-Labs 1 and 2 are short: webhooks through a smee channel, and the Actions settings of one repository. Labs 10, 11 and 12 take twenty to twenty-five minutes: the dormant user report, installing and reviewing a GitHub App, and deployment environments with approval gates. Lab 14 is the repository health diagnosis we just talked through. And 16, 17 and 18 are the three newest: enterprise teams, enterprise managed settings for Copilot, and workflow execution protections, which is the one to do before November 2.
+Labs 1 and 2 are short: webhooks through a smee channel, and the Actions settings of one repository. Labs 10, 11 and 12 take twenty to twenty-five minutes: the dormant user report, installing and reviewing a GitHub App, and deployment environments with approval gates. Lab 14 is the repository health diagnosis we just talked through. And 16, 17 and 18 are the three newest: enterprise teams, enterprise managed settings for Copilot, and workflow execution protections, which is the one to do first: the default block on pull_request_target is already enforced.
 
 Docs 20, 24, 25, 28, 29 and 30 are the background reading for them.
 

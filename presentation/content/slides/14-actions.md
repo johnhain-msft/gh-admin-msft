@@ -29,8 +29,8 @@ day: 2
 
 :::cards 3
 :::card GitHub-hosted
-- 50,000 minutes a month included; prices cut up to 39% on 2026-01-01
-- New this year: `ubuntu-slim`, arm64 in private repositories, custom images, RHEL 9 and 10 (preview)
+- $300 of compute a month included, about 50,000 Linux minutes; prices cut up to 39% on 2026-01-01
+- New this year: `ubuntu-slim`, arm64 in private repositories, custom images, RHEL 9 and 10 on larger runners
 - Since 2026-06-25: macOS runner groups; standard labels can be disabled
 :::card [warn] Self-hosted
 - Register with 2.329.0 or later; install each release within 30 days. Enforced on GHEC since 2026-09-29
@@ -43,8 +43,8 @@ day: 2
 :::
 
 :::timeline
-2026-10-19 | `ubuntu-latest` moves to Ubuntu 26.04 until 2026-11-19; pin `ubuntu-24.04` to defer | watch
-2026-11-02 | macOS 14 image retired | soon
+2026-11-02 | macOS 14 image retired | done
+2026-11-19 | `ubuntu-latest` means Ubuntu 26.04; pin `ubuntu-24.04` where a workflow needs it | done
 :::
 
 ---
@@ -69,7 +69,7 @@ day: 2
 2026-07-15 | Immutable OIDC `sub` for new, renamed, transferred repos | done
 2026-07-28 | Malicious runs held for approval (public repos) | done
 2026-09-17 | Execution protections GA · Evaluate · Policy insights | done
-2026-12-02 | `pull_request_target` blocked by default, public repos | done
+2026-12-02 | `pull_request_target` blocked by default, affected public repos | done
 :::
 :::
 

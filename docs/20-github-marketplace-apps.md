@@ -133,7 +133,7 @@ GitHub Apps benefit from dynamic rate limits that scale with installation size:
 | Personal account | 5,000 requests/hour | 5,000 requests/hour |
 | Organization (< 20 repos) | 5,000 requests/hour | 5,000 requests/hour |
 | Organization (20+ repos) | 5,000 + (50 × repos) | 5,000 requests/hour |
-| GitHub Enterprise Cloud org | Up to 12,500 requests/hour | 5,000 requests/hour |
+| GitHub Enterprise Cloud org | 15,000 requests/hour | 15,000 requests/hour for the organization's members, if it owns or approved the app |
 
 ## GitHub Marketplace
 

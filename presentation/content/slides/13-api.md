@@ -122,6 +122,6 @@ Inside Actions: `GITHUB_TOKEN` first. Deploy keys for pull-only deployments. Mac
 - Both jobs show a green check in the Actions tab
 :::
 
-:::callout tip `ubuntu-latest` is moving to 26.04 until 2026-11-19
+:::callout tip `ubuntu-latest` means 26.04 since 2026-11-19
 These jobs only call the API. If a run behaves oddly, pin `runs-on: ubuntu-24.04` and compare.
 :::

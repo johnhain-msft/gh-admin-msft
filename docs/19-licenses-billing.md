@@ -179,7 +179,7 @@ GitHub Enterprise Cloud includes generous free-tier allowances for metered produ
 
 | Product | Usage Type | GHEC Included Amount |
 |---------|-----------|----------------------|
-| GitHub Actions | Minutes/month | 50,000 |
+| GitHub Actions | Compute/month | $300 (about 50,000 minutes on a standard Linux runner) |
 | GitHub Actions | Storage | 50 GB (shared with Packages) |
 | GitHub Packages | Storage | 50 GB (shared with Actions) |
 | GitHub Packages | Data transfer/month | 100 GB |
@@ -287,7 +287,7 @@ Key billing rules for Copilot in enterprise environments:
 | Cloud agent usage | Consumes both Actions minutes AND AI Credits |
 | Copilot cloud agent sessions started from Microsoft Teams (public preview since 2026-08-21) | Consume AI Credits under the organization's usage-based billing budgets; the cloud sandbox the session runs in is billed separately |
 | Cloud sandboxes (public preview; for example `copilot --cloud`) | Billed separately from AI Credits as the `sandbox` product (compute, memory and snapshot storage meters) to the account that owns the sandbox: the repository owner when started in a repository. Control spend with a product-level or SKU-level budget, because Bundled AI credits budgets don't cover sandboxes. Local sandboxing is included in the Copilot seat. See [Billing for cloud and local sandboxes](https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes) for meter prices |
-| Copilot code review (since 2026-06-01) | Consumes AI Credits AND, on private repositories, Actions minutes from the plan's included minutes (overage at standard Actions rates; public repositories stay free). Runs on a standard GitHub-hosted runner unless an organization admin sets a default runner. For paid-licensed members, owners choose whether reviews are billed to the member's entitlement (**Member**) or to the organization that owns the repository; until a choice is saved they are billed to the organization (needs AI credits paid usage). See [About Copilot code review](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/code-review) |
+| Copilot code review (since 2026-06-01) | Consumes AI Credits AND, on private repositories, GitHub Actions compute from the plan's included compute usage (overage at standard Actions rates; on public repositories the Actions part is free on standard runners). Runs on a standard GitHub-hosted runner unless an organization admin sets a default runner. For paid-licensed members, owners choose whether reviews are billed to the member's entitlement (**Member**) or to the organization that owns the repository; from 2026-12-30, reviews with no saved choice are billed to the organization instead of the member (needs AI credits paid usage; accounts without it are set to **Member**). See [About Copilot code review](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/code-review) |
 | Seats paid by credit card or PayPal | Pay before access, then an upfront seat charge at the start of each billing cycle (existing customers from 2026-10-01); see [Mid-Cycle Change Behavior](#mid-cycle-change-behavior) |
 
 ### Copilot Seat Management
@@ -426,7 +426,7 @@ Enterprise administrators can set spending limits to control metered usage costs
 
 | Setting | Behavior |
 |---------|----------|
-| **$0 (default)** | Only included free minutes/storage used; workflows fail when exhausted |
+| **$0 (default)** | Only included compute and storage used; workflows fail when exhausted |
 | **Fixed amount** | Usage stops when spending limit is reached |
 | **Unlimited** | No cap on metered charges (requires Azure subscription or credit card) |
 
@@ -1036,7 +1036,7 @@ The GitHub REST API provides comprehensive billing usage data at user, organizat
 | `/enterprises/{enterprise}/settings/billing/reports` | GET | List usage report exports |
 | `/enterprises/{enterprise}/settings/billing/reports/{report_id}` | GET | Get an export's status and download URLs |
 
-The `usage/summary` and `ai_credit/usage` endpoints, and the older endpoints below, return only data from the past 24 months (limit announced 2026-12-02). For longer retention, export the reports regularly and keep them in your own storage.
+The `usage/summary` and `ai_credit/usage` endpoints, and the older endpoints below, return only data from the past 24 months. From 2027-01-01 the detailed `settings/billing/usage` endpoints do too, so export anything older before then. For longer retention, export the reports regularly and keep them in your own storage.
 
 The `premium_request/usage` endpoints at the same levels are still documented. They report premium-request usage, which for Copilot Business and Enterprise means usage before 2026-06-01.
 

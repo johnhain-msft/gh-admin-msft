@@ -111,7 +111,7 @@ jobs:
    - The `environment: production` key triggers **all protection rules** configured on the `production` environment (required reviewers, wait timer, branch policy).
    - The `environment: staging` key links the staging job to the `staging` environment, but since it has no protection rules, it runs immediately.
    - The `workflow_dispatch` trigger allows you to manually run this workflow from the **Actions** tab without pushing a commit.
-   - Both jobs use `runs-on: ubuntu-latest`. That label is moving gradually from Ubuntu 24.04 to Ubuntu 26.04 between 2026-10-19 and 2026-11-19, and some preinstalled tools change. This lab only runs `echo`, but for real deployment jobs, test on `ubuntu-26.04` or pin `ubuntu-24.04` until you have.
+   - Both jobs use `runs-on: ubuntu-latest`. That label moved from Ubuntu 24.04 to Ubuntu 26.04 between 2026-10-19 and 2026-11-19, and some preinstalled tools changed. This lab only runs `echo`, but for real deployment jobs, pin `ubuntu-24.04` until you have tested them on Ubuntu 26.04.
 6. Set the commit message to `Add deployment workflow` and commit directly to the `main` branch.
 7. Because the workflow triggers on `push` to `main`, committing this file will immediately start a workflow run.
 

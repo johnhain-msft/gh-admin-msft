@@ -147,7 +147,7 @@ GitHub's [Repository limits](https://docs.github.com/en/enterprise-cloud@latest/
 | Push rate | 6 pushes per minute per repository | |
 | Open pull requests against one branch | 1,000 | Slows mergeability checks |
 | Pull request merge rate | 1 merged pull request per minute | With a merge queue, consider turning off "require this branch to be up to date before merging" |
-| Repositories per organization or account | 100,000 | A banner appears above 50,000 |
+| Repositories per organization or account | 100,000 (hard limit) | A banner appears above 50,000 |
 
 ### Repository Health Assessment Flow
 

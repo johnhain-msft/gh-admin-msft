@@ -6,7 +6,7 @@ SHOW: Section slide with five chips.
 
 Second block of the hour: Actions from the administrator's side, then automation, then the Marketplace.
 
-Five topics. Runners: hosted, self-hosted and the Actions Runner Controller. The Actions policies, including the supply-chain controls that arrived this year, one of them now enforced on public repositories. How to share workflows and actions inside the enterprise. The gh CLI patterns you will use in Lab 13. And the Marketplace, which has changed shape since most people last looked.
+Five topics. Runners: hosted, self-hosted and the Actions Runner Controller. The Actions policies, including the supply-chain controls that arrived this year, one of them now enforced on affected public repositories. How to share workflows and actions inside the enterprise. The gh CLI patterns you will use in Lab 13. And the Marketplace, which has changed shape since most people last looked.
 
 Take away three things. Which runner to recommend and what it costs. Which policy settings to check in every organization you inherit. And what to do about pull_request_target now that its default block is enforced.
 
@@ -16,15 +16,15 @@ Take away three things. Which runner to recommend and what it costs. Which polic
 
 Three cards, three ways to run a job.
 
-GitHub-hosted, the first card. GitHub owns the machine and the patching. Enterprise Cloud includes fifty thousand minutes a month, and hosted-runner prices dropped by up to thirty-nine percent on January 1. This year added options: ubuntu-slim, a one-vCPU container runner, GA January 22. arm64 standard runners in private repositories since January 29. Custom images for larger runners, GA March 26. Red Hat Enterprise Linux 9 and 10 images, public preview since June 25. The same day brought two admin controls: macOS runners can join runner groups, and you can disable the standard labels such as ubuntu-latest, which forces every job through a runner group you govern.
+GitHub-hosted, the first card. GitHub owns the machine and the patching. Enterprise Cloud includes three hundred dollars of compute a month, about fifty thousand minutes on a standard Linux runner, and hosted-runner prices dropped by up to thirty-nine percent on January 1. This year added options: ubuntu-slim, a one-vCPU container runner, GA January 22. arm64 standard runners in private repositories since January 29. Custom images for larger runners, GA March 26. Red Hat Enterprise Linux 9 and 10 images for larger runners, GA November 19. June 25 brought two admin controls: macOS runners can join runner groups, and you can disable the standard labels such as ubuntu-latest, which forces every job through a runner group you govern.
 
 Self-hosted, the orange card, for teams with their own infrastructure and no metered bill. Keeping them current is now mandatory. A runner needs version 2.329.0 to register, and must install each new release within thirty days or it stops receiving jobs. Enforced on Enterprise Cloud since September 29. Node 20 was removed on September 23, so JavaScript actions run on Node 24. The per-minute platform charge announced last December was postponed; self-hosted minutes are still free.
 
 The Actions Runner Controller, the purple card, scales self-hosted runners on Kubernetes and OpenShift. In runner-scale-set mode it is a GitHub product, supported within a defined scope: Helm installs, not your cluster or your network. Release 0.15.0 shipped on October 1.
 
-Two dates on the timeline. ubuntu-latest is moving from Ubuntu 24.04 to 26.04 between October 19 and November 19. That is in progress right now, so pin critical workflows to ubuntu-24.04. And the macOS 14 image retires on November 2.
+Two dates on the timeline, both behind us. The macOS 14 image retired on November 2. And ubuntu-latest moved from Ubuntu 24.04 to 26.04 between October 19 and November 19, so a workflow that still needs 24.04 has to name it.
 
-CHECK: The ubuntu-latest migration is in progress and macOS 14 retires 2026-11-02; confirm both. RHEL images are a preview. Confirm the self-hosted per-minute charge is still postponed.
+CHECK: Confirm the self-hosted per-minute charge is still postponed.
 
 > Now the settings that decide what those runners may run.
 
@@ -62,7 +62,7 @@ The right column is the Policies section and this year's supply-chain controls, 
 
 April 10: fifty reruns per workflow, so retry bots hit a ceiling. June 18: actions/checkout version 7 refuses the common pwn-request checkout. June 26: a read-only cache for untrusted triggers, and since September 10 a cache-mode key for least privilege. July 15: repositories created, renamed or transferred after that date get an immutable OIDC subject claim, so an Azure federated credential that matched the old name-only subject must be updated. July 28: potentially malicious runs in public repositories are held for approval. September 17: workflow execution protections went GA. Allowlists of who and which events may start a workflow, per workflow file, with Evaluate mode and a Policy insights page that shows what would be blocked before you enforce. Doc 30 explains them and Lab 18 builds one.
 
-And the last row. Public repositories without an event policy got a default rule that blocks pull_request_target, in Evaluate mode since September 17. GitHub moved enforcement from November 2 to December 2, and it is now enforced. Open Policy insights this week. For each flagged workflow, move it to pull_request, or allow pull_request_target explicitly for that one file.
+And the last row. Public repositories with no applicable event policy got a default rule that blocks pull_request_target, in Evaluate mode since September 17. GitHub moved enforcement from November 2 to December 2, and it is now enforced. Open Policy insights this week. For each flagged workflow, move it to pull_request, or allow pull_request_target explicitly for that one file.
 
 CHECK: The default pull_request_target policy has been enforced since 2026-12-02 (first announced for 2026-11-02). Confirm the current status in the Actions policies documentation before you present.
 

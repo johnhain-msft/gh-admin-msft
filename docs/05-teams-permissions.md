@@ -571,7 +571,7 @@ Custom repository roles enable organizations to define precise permission sets b
    - Manage security settings
    - View, create and manage, accept private vulnerability reports for, and publish repository security advisories (four separate permissions)
 
-> **Note:** Delegated alert dismissal now covers Dependabot as well as code scanning and secret scanning. To let a team review dismissal requests without making them security managers, combine organization permissions such as **Review Dependabot alert dismissal requests** with the repository permissions to view and dismiss the alerts in a custom organization role (repository permissions in organization roles are public preview). See [Delegated alert dismissal](https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/security-at-scale/delegated-alert-dismissal).
+> **Note:** Delegated alert dismissal now covers Dependabot as well as code scanning and secret scanning. To let a team review dismissal requests without making them security managers, combine the organization permission **Review Dependabot alert dismissal requests** with the repository permissions **View Dependabot alerts** and **Dismiss or reopen Dependabot alerts** in a custom organization role (repository permissions in organization roles are public preview). See [Delegated alert dismissal](https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/security-at-scale/delegated-alert-dismissal).
 
 **Example Custom Role: "Security Reviewer"**
 
