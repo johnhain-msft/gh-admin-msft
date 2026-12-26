@@ -85,6 +85,8 @@ Instructor materials: [Instructor Guide](docs/INSTRUCTOR-GUIDE.md) · [Knowledge
 
 ## Maintaining the kit
 
+The build and test tools need Node.js 22 or later.
+
 ```bash
 npm install                      # once
 node presentation/build.mjs      # rebuild the deck and the presenter script

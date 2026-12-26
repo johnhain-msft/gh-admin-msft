@@ -69,6 +69,9 @@ MD029: false
 # Table column count — some tables use dynamic column structures
 MD056: false
 
+# Table column style — repo style uses compact |---| delimiter rows
+MD060: false
+
 # Files should end with newline — POSIX standard
 MD047: true
 
