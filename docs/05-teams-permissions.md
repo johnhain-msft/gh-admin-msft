@@ -402,7 +402,7 @@ graph TD
 - Read permission for all repositories in the organization
 - Manage security configurations and security alerts
 - Review and manage bypass requests for push protection
-- Review alert dismissal requests for code scanning and secret scanning
+- Review alert dismissal requests for code scanning, secret scanning and Dependabot
 
 **GitHub App Manager:**
 - Manage the settings of some or all GitHub App registrations owned by the organization
@@ -569,6 +569,9 @@ Custom repository roles enable organizations to define precise permission sets b
    - View vulnerability alerts
    - Dismiss/resolve security alerts
    - Manage security settings
+   - View, create and manage, accept private vulnerability reports for, and publish repository security advisories (four separate permissions)
+
+> **Note:** Delegated alert dismissal now covers Dependabot as well as code scanning and secret scanning. To let a team review dismissal requests without making them security managers, combine the organization permission **Review Dependabot alert dismissal requests** with the repository permissions **View Dependabot alerts** and **Dismiss or reopen Dependabot alerts** in a custom organization role (repository permissions in organization roles are public preview). See [Delegated alert dismissal](https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/security-at-scale/delegated-alert-dismissal).
 
 **Example Custom Role: "Security Reviewer"**
 

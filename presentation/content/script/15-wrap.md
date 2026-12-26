@@ -47,7 +47,7 @@ Five. SCIM provisioning from your identity provider, so joiners and leavers stop
 
 Nine labs we did not run live, in the same repository, with the same conventions: YOUR-ORG, YOUR-HANDLE, and a done-when checklist in each.
 
-Labs 1 and 2 are short: webhooks through a smee channel, and the Actions settings of one repository. Labs 10, 11 and 12 take twenty to twenty-five minutes: the dormant user report, installing and reviewing a GitHub App, and deployment environments with approval gates. Lab 14 is the repository health diagnosis we just talked through. And 16, 17 and 18 are the three newest: enterprise teams, enterprise managed settings for Copilot, and workflow execution protections, which is the one to do before November 2.
+Labs 1 and 2 are short: webhooks through a smee channel, and the Actions settings of one repository. Labs 10, 11 and 12 take twenty to twenty-five minutes: the dormant user report, installing and reviewing a GitHub App, and deployment environments with approval gates. Lab 14 is the repository health diagnosis we just talked through. And 16, 17 and 18 are the three newest: enterprise teams, enterprise managed settings for Copilot, and workflow execution protections, which is the one to do first: the default block on pull_request_target is already enforced.
 
 Docs 20, 24, 25, 28, 29 and 30 are the background reading for them.
 

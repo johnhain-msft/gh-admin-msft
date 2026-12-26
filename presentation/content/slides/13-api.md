@@ -69,7 +69,7 @@ Personal use only. Policy: restrict classic, approve fine-grained, cap lifetime 
 :::card [muted] OAuth App
 `gho_` access token
 
-Acts as the user. 8-hour tokens with 6-month refresh since 2026-08-14. Prefer a GitHub App.
+Acts as the user. 8-hour tokens with 6-month refresh; required for new apps from 2027-01-05. Prefer a GitHub App.
 :::card [good] GitHub App
 `ghu_` user · `ghr_` refresh · `ghs_` installation
 
@@ -122,6 +122,6 @@ Inside Actions: `GITHUB_TOKEN` first. Deploy keys for pull-only deployments. Mac
 - Both jobs show a green check in the Actions tab
 :::
 
-:::callout tip `ubuntu-latest` is moving to 26.04 until 2026-11-19
+:::callout tip `ubuntu-latest` means 26.04 since 2026-11-19
 These jobs only call the API. If a run behaves oddly, pin `runs-on: ubuntu-24.04` and compare.
 :::

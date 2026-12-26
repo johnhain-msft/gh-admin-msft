@@ -186,7 +186,7 @@ Token permission defaults are particularly important—setting enterprise-wide r
 
 **Workflow Execution Protections**
 
-The settings above govern what a workflow run can use, not who or what can start it. Since 2026-09-17 (public preview from 2026-06-18), workflow execution protections fill that gap: allowlists of who (actor rules) and which events (event rules) may trigger workflows, configured in the separate **Policies** section of the Actions settings at enterprise, organization and repository level. Like rulesets, they layer from the enterprise down, support **Evaluate** mode with **Policy insights**, and can be managed through the REST API. A default policy blocks `pull_request_target` in public repositories that have no applicable event policy; GitHub enforces it from 2026-11-02. See [GitHub Actions Workflow Execution Protections and Runner Governance](30-actions-workflow-execution-protections.md).
+The settings above govern what a workflow run can use, not who or what can start it. Since 2026-09-17 (public preview from 2026-06-18), workflow execution protections fill that gap: allowlists of who (actor rules) and which events (event rules) may trigger workflows, configured in the separate **Policies** section of the Actions settings at enterprise, organization and repository level. Like rulesets, they layer from the enterprise down, support **Evaluate** mode with **Policy insights**, and can be managed through the REST API. A default policy blocks `pull_request_target` in public repositories that have no applicable event policy; GitHub enforces it from 2026-12-02. See [GitHub Actions Workflow Execution Protections and Runner Governance](30-actions-workflow-execution-protections.md).
 
 **Actions and Reusable Workflows**
 

@@ -29,7 +29,7 @@ day: 2
 
 :::cards 4
 :::card [purple] GitHub Secret Protection · $19
-Per active committer a month. Secret scanning, **push protection**, custom patterns, validity checks, delegated bypass, public monitoring (preview).
+Per active committer a month. Secret scanning, **push protection**, custom patterns, validity checks, delegated bypass, public monitoring, Actions workflow logs (opt-in policy, GA 2026-12-08).
 :::card [purple] GitHub Code Security · $30
 Per active committer a month. **CodeQL** code scanning, Copilot Autofix, dependency review, security campaigns, custom Dependabot auto-triage rules.
 :::card GitHub Code Quality · $10

@@ -63,7 +63,7 @@ The prefix tells you what you are looking at, so let us read the cards left to r
 
 Personal access tokens. github underscore pat underscore for fine-grained, ghp underscore for classic. They are for personal use: scripts, local debugging, one-off calls. Never for a service the company depends on, because the token leaves with the person. Prefer fine-grained. Enterprise policy can restrict classic tokens, require approval for fine-grained ones, and cap the lifetime; the default maximum for fine-grained tokens is 366 days. Tokens unused for a year are revoked automatically.
 
-OAuth Apps, gho underscore. They act as the user who authorized them and share that user's five thousand an hour. They remain for identity-provider style sign-in and the few things a GitHub App cannot do. Since August 14, OAuth apps can issue eight-hour access tokens with six-month refresh tokens; on by default for new apps, opt-in for existing ones. GitHub's own docs say it: in general, GitHub Apps are preferred over OAuth apps.
+OAuth Apps, gho underscore. They act as the user who authorized them and share that user's five thousand an hour, or fifteen thousand when your Enterprise Cloud organization owns or approved the app. They remain for identity-provider style sign-in and the few things a GitHub App cannot do. Since August 14, OAuth apps can issue eight-hour access tokens with six-month refresh tokens; on by default for new apps, opt-in for existing ones. From January 5, 2027, newly registered GitHub Apps and OAuth apps can no longer opt out: they only support expiring user tokens. Existing apps and their tokens are not affected. GitHub's own docs say it: in general, GitHub Apps are preferred over OAuth apps.
 
 GitHub Apps, the green card, and the recommended choice. Three prefixes. ghu underscore is a user access token, eight hours. ghr underscore is its refresh token, six months. ghs underscore is an installation token: one hour, its own identity, fine-grained permissions, no license consumed, fifteen thousand requests an hour on Enterprise Cloud. One change to know. Installation tokens are now stateless JWTs of about five hundred twenty characters, and the rollout finished on October 2. If an integration checked token length, or stored tokens in a forty-character column, it is already broken. Treat tokens as opaque strings.
 
@@ -138,7 +138,7 @@ You will edit the workflow use-github-apis.yml in your repository. In 5.1 you ex
 
 Done when the REST job created and closed an issue, the GraphQL job printed the labels, and both jobs are green.
 
-If a run fails on permissions, the workflow declares issues write explicitly; check that you kept that block. And if ubuntu-latest behaves oddly this month, it is mid-migration to 26.04: pin ubuntu-24.04 and compare.
+If a run fails on permissions, the workflow declares issues write explicitly; check that you kept that block. And if ubuntu-latest behaves oddly, remember that it means 26.04 since November: pin ubuntu-24.04 and compare.
 
 DEMO: Open the workflow file on screen and paste the first snippet, so everyone sees where it goes.
 

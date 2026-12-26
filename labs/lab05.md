@@ -89,7 +89,7 @@ References:
             }
 ```
 
-> **Note:** The `ubuntu-latest` label is moving gradually from Ubuntu 24.04 to Ubuntu 26.04 between 2026-10-19 and 2026-11-19, and some preinstalled tools change. These jobs only call GitHub APIs through `actions/github-script`, but if a run behaves differently while the migration is in progress, pin `runs-on: ubuntu-24.04` to compare.
+> **Note:** The `ubuntu-latest` label moved from Ubuntu 24.04 to Ubuntu 26.04 between 2026-10-19 and 2026-11-19, and some preinstalled tools changed. These jobs only call GitHub APIs through `actions/github-script`, but if a run behaves differently than you expect, pin `runs-on: ubuntu-24.04` to compare.
 
 3. Commit the changes into the `main` branch
 4. Go to `Actions` and see the details of your running workflow

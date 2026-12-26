@@ -14,7 +14,7 @@ What I want you to take away: you can say what Secret Protection, Code Security 
 
 Four cards. Three you pay for, one you do not.
 
-GitHub Secret Protection, nineteen dollars per active committer a month. Secret scanning with over two hundred partner patterns, push protection, custom patterns for your own token formats, validity checks, delegated bypass, and public monitoring, in preview since July 1, which watches public github.com for secrets attributed to your enterprise through membership or verified domains.
+GitHub Secret Protection, nineteen dollars per active committer a month. Secret scanning with over two hundred partner patterns, push protection, custom patterns for your own token formats, validity checks, delegated bypass, and public monitoring, GA since October 28, which watches public github.com for secrets attributed to your enterprise through membership or verified domains. On GHE.com, only the verified domains count. And since December 8, secret scanning can also read the logs of new Actions workflow runs. It is opt-in: an enterprise policy, off by default, and it reports provider patterns only.
 
 GitHub Code Security, thirty dollars. CodeQL code scanning, Copilot Autofix, which does not use AI Credits, dependency review on pull requests, security campaigns, and custom Dependabot auto-triage rules. Both products are sold separately, on GitHub Team and GitHub Enterprise, and there is no bundle discount: both together is forty-nine.
 
@@ -26,7 +26,7 @@ The dated callout is a vocabulary change you will hit in the UI. On July 10 GitH
 
 All of it is free on public repositories, which matters for the cost slide. And if you are sizing a purchase: self-serve trials of both products are open to enterprises with up to three hundred licenses since September 9, up from one hundred, and to GitHub Team since September 30.
 
-CHECK: Public monitoring is a preview, and data residency was not supported at launch. Confirm before delivery.
+CHECK: Public monitoring went GA 2026-10-28; on GHE.com it attributes by verified domain only. Confirm before delivery.
 
 > The feature that prevents rather than detects: push protection.
 

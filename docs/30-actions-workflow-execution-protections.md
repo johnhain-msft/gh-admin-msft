@@ -1,6 +1,6 @@
 # GitHub Actions Workflow Execution Protections and Runner Governance
 
-This document explains how enterprise and organization administrators control who and what can start GitHub Actions workflows, how GitHub's safer defaults for untrusted triggers change workflow reviews, and how to keep self-hosted runners inside the supported version window. It covers workflow execution protections (generally available since 2026-09-17), the default `pull_request_target` policy that GitHub enforces from 2026-11-02, workflow runs that wait for approval, and the self-hosted runner version enforcement that began on GitHub Enterprise Cloud on 2026-09-29.
+This document explains how enterprise and organization administrators control who and what can start GitHub Actions workflows, how GitHub's safer defaults for untrusted triggers change workflow reviews, and how to keep self-hosted runners inside the supported version window. It covers workflow execution protections (generally available since 2026-09-17), the default `pull_request_target` policy that GitHub enforces from 2026-12-02 (first announced for 2026-11-02), workflow runs that wait for approval, and the self-hosted runner version enforcement that began on 2026-07-31 for GHE.com and on 2026-09-29 for GitHub.com.
 
 > **Last Updated:** October 2, 2026
 
@@ -44,10 +44,10 @@ The same months brought related changes that an Actions administrator has to pla
 | 2026-07-28 | Potentially malicious workflow runs held for approval in public repositories on github.com | Write-access approval in an authenticated web session |
 | 2026-07-31 | Self-hosted runner version enforcement on GitHub Enterprise Cloud with data residency | Outdated runners stop registering and taking jobs |
 | 2026-09-10 | `cache-mode` workflow key generally available | Least-privilege cache access declared in workflow YAML |
-| 2026-09-17 | Workflow execution protections GA; default `pull_request_target` policy for public repositories starts in evaluate mode | Review Policy insights before 2026-11-02 |
+| 2026-09-17 | Workflow execution protections GA; default `pull_request_target` policy for public repositories starts in evaluate mode | Review Policy insights before enforcement |
 | 2026-09-29 | Full self-hosted runner version enforcement on GitHub Enterprise Cloud | Runners below `2.329.0` can't register; runners that miss a release by more than 30 days stop receiving jobs |
 | 2026-10-01 | Checks, workflow runs and statuses follow the Actions retention setting | Run evidence expires with the retention period |
-| 2026-11-02 | Default policy blocking `pull_request_target` enforced for affected public repositories | Allow the event explicitly or move workflows to `pull_request` |
+| 2026-12-02 | Default policy blocking `pull_request_target` enforced for affected public repositories (moved from the originally announced 2026-11-02) | Allow the event explicitly or move workflows to `pull_request` |
 
 ## Where Actions Policies Live
 
@@ -131,7 +131,7 @@ From 2026-09-17, GitHub adds a default event policy that blocks `pull_request_ta
 - It applies to **public** repositories that don't already have an applicable Actions event policy. It doesn't apply to private or internal repositories.
 - It doesn't replace an event policy you have already configured.
 - It starts in **evaluate** mode: runs continue, and Policy insights shows the runs that would be blocked.
-- **From 2026-11-02, GitHub enforces it** for affected repositories that were using the default `pull_request_target` policy before GA.
+- **From 2026-12-02, GitHub enforces it** (the date was first announced as 2026-11-02) for affected repositories that were using the default `pull_request_target` policy before GA.
 
 For each workflow that Policy insights flags, choose one path:
 
@@ -334,7 +334,7 @@ macOS runners can also join runner groups, which restricts them to selected orga
 
 For GitHub-hosted runners on Azure private networking, a network configuration can include a failover network — a secondary Azure subnet, optionally in another region — in public preview since 2026-04-02. Switching to the failover network is manual, so add it to your outage runbook.
 
-Standard labels also change underneath you: from 2026-10-19 to 2026-11-19, `ubuntu-latest` moves gradually from Ubuntu 24.04 to Ubuntu 26.04. Pin critical workflows to `ubuntu-24.04` to defer the move.
+Standard labels also change underneath you: from 2026-10-19 to 2026-11-19, `ubuntu-latest` moved gradually from Ubuntu 24.04 to Ubuntu 26.04. Pin a specific label such as `ubuntu-24.04` in critical workflows, so that you decide when they move.
 
 ## Retention Scope for Run Evidence
 
@@ -361,13 +361,13 @@ flowchart LR
 | 1. Inventory | Search workflows for `pull_request_target`, `workflow_run`, `issue_comment` and `workflow_dispatch`; search for `allow-unsafe-pr-checkout` and write-capable `cache-mode`; list self-hosted runner versions | An owner is known for every privileged trigger |
 | 2. Evaluate | Create enterprise policies for non-negotiable rules (for example, no `pull_request_target` in public repositories) and organization policies for team-specific rules, all in **Evaluate** | Policies cover the target repositories and workflow files |
 | 3. Review Policy insights | Classify each would-be-blocked run; adjust actor lists, allowed events and workflow targeting | No unexplained would-be-blocked runs for an agreed period |
-| 4. Communicate | Tell repository owners what will be blocked and when; for public repositories, the default policy is enforced from 2026-11-02 | Owners have acknowledged the date |
+| 4. Communicate | Tell repository owners what will be blocked and when; for affected public repositories, the default policy is enforced from 2026-12-02 | Owners have acknowledged the date |
 | 5. Enforce | Switch policies to **Active** one at a time; keep a support channel open | Failed-run volume back to its baseline |
 | 6. Operate | Keep policy JSON in version control and apply it with the REST API; review Policy insights on a schedule | Every policy change goes through review |
 
 ## Admin Checklist
 
-- [ ] Before 2026-11-02, review Policy insights for public repositories and decide, per workflow, to keep the `pull_request_target` block, allow the event explicitly, or move to `pull_request`.
+- [ ] Review Policy insights (the default policy is enforced from 2026-12-02) for public repositories and decide, per workflow, to keep the `pull_request_target` block, allow the event explicitly, or move to `pull_request`.
 - [ ] Create at least one organization or enterprise policy in **Evaluate** that restricts who can start deployment workflows.
 - [ ] Confirm every self-hosted runner is auto-updated, or its image rebuilt, within 30 days of each runner release.
 - [ ] Check that workflows pinned to a commit SHA use `actions/checkout` v7.

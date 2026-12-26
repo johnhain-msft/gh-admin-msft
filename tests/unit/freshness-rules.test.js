@@ -295,6 +295,74 @@ const FIXTURES = {
       // The billing SKU name is not a feature claim
       '| `spark_ai_credits` | Spark AI Credits |'
     ]
+  },
+
+  // ── Stale claims from the 2026-12 upkeep reports: the positives are the lines those reports replaced ──
+  'pull-request-target-enforced-2026-11-02': {
+    severity: 'error',
+    positive: [
+      'From 2026-11-02, a default policy blocks `pull_request_target` in public repositories that have no event policy of their own.',
+      'And what to do about pull_request_target before November 2.',
+      'Workflow execution protections, which is the one to do before November 2.'
+    ],
+    negative: [
+      'It covers the default `pull_request_target` policy that GitHub enforces from 2026-12-02 (first announced for 2026-11-02).',
+      '| 2026-12-02 | Default policy blocking `pull_request_target` enforced (moved from the originally announced 2026-11-02) | Allow the event |',
+      'GitHub moved enforcement of the `pull_request_target` policy from November 2 to December 2.',
+      'The macOS 14 image retires on November 2.'
+    ]
+  },
+  'targeted-model-rules-retiring': {
+    severity: 'error',
+    positive: [
+      'Targeted model rules (public preview since 2026-05-26) allow specific models for selected organizations.',
+      '- Targeted model rules: allow specific models for selected organizations (public preview since 2026-05-26)',
+      // A later sentence on the same line about something else is no caveat
+      'Targeted model rules allow specific models for selected organizations. The old dashboard was removed on 2027-01-12.'
+    ],
+    negative: [
+      // The caveat may sit in a later clause of the same line
+      'Targeted model rules (public preview since 2026-05-26) allow specific models for selected organizations; they are removed on 2027-01-12.',
+      '- Targeted model rules: allow specific models for selected organizations (public preview since 2026-05-26; closing down)'
+    ]
+  },
+  'expiring-tokens-only-default-for-new-apps': {
+    severity: 'error',
+    positive: [
+      'Expiring tokens (since 2026-08-14: 8-hour access token plus a refresh token; on by default for new OAuth apps)',
+      'OAuth apps can issue eight-hour access tokens; on by default for new apps, opt-in for existing ones.',
+      'OAuth tokens stay valid unless the app uses expiring tokens (on by default for OAuth apps created since 2026-08-14).',
+      // An unrelated date further on in the line is no caveat
+      'Expiring tokens are on by default for new apps. Existing apps opt in. The next workshop is on 2027-01-05.'
+    ],
+    negative: [
+      '8-hour access token plus a refresh token; on by default for new OAuth apps, required for apps registered from 2027-01-05',
+      'On by default for new apps, opt-in for existing ones. From January 5, 2027, newly registered apps can no longer opt out.',
+      'On by default for new and existing rulesets.'
+    ]
+  },
+  'custom-pattern-dry-runs-ui-only': {
+    severity: 'error',
+    positive: [
+      'Dry runs and publishing still happen in the UI.',
+      'Dry runs and publishing a pattern still happen in the UI.',
+      'A dry run is UI-only.'
+    ],
+    negative: [
+      'Since 2026-12-08, the REST API can also run dry runs, and publishing a pattern still happens in the UI.',
+      'The REST API can start a dry run; publishing a pattern still happens in the UI.'
+    ]
+  },
+  'secret-scanning-skips-actions-logs': {
+    severity: 'error',
+    positive: [
+      'Secret scanning does not scan Actions workflow logs.',
+      "Secret scanning can't read GitHub Actions logs."
+    ],
+    negative: [
+      'Before 2026-12-08, secret scanning did not scan Actions workflow logs.',
+      'Secret scanning does not scan the logs of past Actions runs.'
+    ]
   }
 };
 

@@ -7,7 +7,7 @@
 
 GitHub Apps and GitHub Marketplace form a critical part of the GitHub Enterprise Cloud (GHEC) ecosystem, enabling organizations to extend GitHub's functionality through vetted integrations. For enterprise administrators, the primary concerns are governance and security: controlling which apps can be installed, who can install them, what permissions they receive, and auditing all app-related activity.
 
-GitHub Apps are the officially recommended integration type, replacing OAuth Apps with a more secure, fine-grained permissions model. They use short-lived installation tokens (1 hour) instead of user-bound OAuth tokens, which stay valid until revoked unless the OAuth app uses expiring tokens (on by default for OAuth apps created since 2026-08-14). GitHub Apps also support built-in centralized webhooks, and their bot accounts do not consume enterprise seats.
+GitHub Apps are the officially recommended integration type, replacing OAuth Apps with a more secure, fine-grained permissions model. They use short-lived installation tokens (1 hour) instead of user-bound OAuth tokens, which stay valid until revoked unless the OAuth app uses expiring tokens (on by default for OAuth apps created since 2026-08-14, and the only option for GitHub Apps and OAuth apps registered from 2027-01-05). GitHub Apps also support built-in centralized webhooks, and their bot accounts do not consume enterprise seats.
 
 AI extensibility runs through MCP (Model Context Protocol) servers, agent plugins that bundle skills with MCP servers (Agent Plugins 1.0, GA 2026-08-12) and partner agent apps, all of which enterprises govern with Copilot policies and enterprise managed settings.
 
@@ -23,7 +23,7 @@ GitHub Apps are the officially recommended way to integrate with GitHub. The doc
 |---------|------------|------------|
 | **Permission Model** | Fine-grained permissions (repository, organization, account levels) | Coarse OAuth scopes (e.g., `repo` grants full access) |
 | **Repository Access** | User chooses specific repositories during installation | Access to all repos user can see |
-| **Authentication** | Installation access tokens (1-hour expiry) + user access tokens | OAuth tokens stay long-lived unless the app uses expiring tokens (since 2026-08-14: 8-hour access token plus a refresh token valid for 6 months without use; on by default for new OAuth apps) |
+| **Authentication** | Installation access tokens (1-hour expiry) + user access tokens | OAuth tokens stay long-lived unless the app uses expiring tokens (since 2026-08-14: 8-hour access token plus a refresh token valid for 6 months without use; on by default for new OAuth apps, required for apps registered from 2027-01-05) |
 | **Acting As** | Can act independently (bot) OR on behalf of user | Always acts on behalf of a user |
 | **Webhooks** | Built-in, centralized webhook for all repos in installation | Must configure per-repository or per-organization |
 | **Rate Limits** | Scale with number of repos + org users | Fixed 5,000 requests/hour per user |
@@ -55,6 +55,7 @@ Since 2026-08-07, enterprise owners can install GitHub Apps, including public th
 - Managing enterprise custom repository properties
 - Enterprise billing: usage reports, budgets and cost centers (enterprise billing permission, since 2026-08-26)
 - Authorizing personal access tokens (classic) and SSH keys for SSO in selected organizations
+- Copilot APIs: usage metrics reports (**Enterprise Copilot metrics**), seat and license management (**Enterprise Copilot license management**) and Copilot usage records (**Copilot usage records**) accept installation access tokens, and organization metrics reports accept them through **Organization Copilot metrics**. A scheduled Copilot reporting job can run as a GitHub App instead of an enterprise owner's personal access token
 
 An OAuth App (or a personal access token with appropriate scopes) is still required for enterprise APIs that don't support GitHub Apps yet; for example, the docs list doesn't include the enterprise audit log API. Check [Permissions required for GitHub Apps](https://docs.github.com/en/enterprise-cloud@latest/rest/authentication/permissions-required-for-github-apps) and [Installing a GitHub App on your enterprise](https://docs.github.com/en/enterprise-cloud@latest/apps/using-github-apps/installing-a-github-app-on-your-enterprise) before you choose.
 
@@ -62,7 +63,7 @@ An OAuth App (or a personal access token with appropriate scopes) is still requi
 
 **Short-Lived Tokens:**
 
-GitHub App installation tokens expire after one hour, significantly reducing the blast radius of a token leak compared to OAuth tokens, which persist until explicitly revoked unless the OAuth app uses expiring tokens (an 8-hour access token plus a refresh token valid for 6 months; on by default for OAuth apps created since 2026-08-14).
+GitHub App installation tokens expire after one hour, significantly reducing the blast radius of a token leak compared to OAuth tokens, which persist until explicitly revoked unless the OAuth app uses expiring tokens (an 8-hour access token plus a refresh token valid for 6 months; on by default for OAuth apps created since 2026-08-14). Starting 2027-01-05, newly registered GitHub Apps and OAuth apps on GitHub.com only support expiring user access tokens; existing apps and their tokens are unaffected.
 
 **Installation Token Format:**
 
@@ -132,7 +133,7 @@ GitHub Apps benefit from dynamic rate limits that scale with installation size:
 | Personal account | 5,000 requests/hour | 5,000 requests/hour |
 | Organization (< 20 repos) | 5,000 requests/hour | 5,000 requests/hour |
 | Organization (20+ repos) | 5,000 + (50 × repos) | 5,000 requests/hour |
-| GitHub Enterprise Cloud org | Up to 12,500 requests/hour | 5,000 requests/hour |
+| GitHub Enterprise Cloud org | 15,000 requests/hour | 15,000 requests/hour for the organization's members, if it owns or approved the app |
 
 ## GitHub Marketplace
 

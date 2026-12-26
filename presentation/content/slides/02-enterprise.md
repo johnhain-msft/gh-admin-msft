@@ -119,7 +119,7 @@ OIDC works with Microsoft Entra ID only. That is what lets Entra Conditional Acc
 :::col Operating it
 - Keep it upgraded. GitHub rejects support bundles from appliances below 3.21.3, 3.20.5, 3.19.9, 3.18.12 or 3.17.18 (since 2026-08-18)
 - Enterprise teams are GA on 3.22
-- Migration paths: **Enterprise Live Migrations** to GHE.com; **GitHub Enterprise Importer** with GitHub-owned blob storage; GEI from GitLab (GA 2026-08-03)
+- Migration paths: **Enterprise Live Migrations** to GHE.com (from GHES; from Azure DevOps Services since 2026-11-19); **GitHub Enterprise Importer** with GitHub-owned blob storage; GEI from GitLab (GA 2026-08-03)
 :::
 
 :::callout tip When Server is still the answer
@@ -161,9 +161,9 @@ Each seat includes a monthly allowance, pooled across the enterprise. Usage beyo
 
 :::cards 4
 :::card Actions
-GitHub-hosted runners, standard and larger, beyond included minutes. Prices cut up to 39% on 2026-01-01. Cache beyond 10 GB per repository is billed.
+GitHub-hosted runners, standard and larger, beyond included compute. Prices cut up to 39% on 2026-01-01. Cache beyond 10 GB per repository is billed.
 :::card Copilot
-GitHub AI Credits beyond the included allowance. Code review on private repositories uses Actions minutes. Reviews for unlicensed contributors bill the organization.
+GitHub AI Credits beyond the included allowance. Code review on private repositories also uses Actions compute. From 2026-12-30, reviews bill the organization unless owners select Member.
 :::card Packages and Codespaces
 Packages storage and transfer. Codespaces compute while active and storage while it exists; prebuilds use Actions minutes. No free quota for organizations.
 :::card Marketplace, LFS, Sponsors

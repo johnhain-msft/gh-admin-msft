@@ -90,7 +90,7 @@ GitHub Copilot is not available for Server. Release 3.22 adds only a technical p
 
 Operating it. You keep it upgraded, and since August 18 GitHub refuses support bundles from appliances below the listed patch levels, so an old appliance also loses support tooling. The current release is 3.23, GA December 15; enterprise teams arrived with 3.22.
 
-Migration paths, if that is where you are headed. Enterprise Live Migrations from Server to GHE.com. GitHub Enterprise Importer with GitHub-owned blob storage, GA since November 2025, which removes the "bring your own storage bucket" step. And the Importer from GitLab, GA August 3.
+Migration paths, if that is where you are headed. Enterprise Live Migrations to GHE.com, from Server and, since November 19, from Azure DevOps Services. GitHub Enterprise Importer with GitHub-owned blob storage, GA since November 2025, which removes the "bring your own storage bucket" step. And the Importer from GitLab, GA August 3.
 
 When is Server still the right answer? Regulatory isolation that data residency cannot meet, or an air-gapped network. Otherwise the cloud is where the roadmap goes first.
 
@@ -130,9 +130,9 @@ https://github.blog/changelog/2026-09-03-reopening-copilot-business-and-enterpri
 
 Four cards, four meters.
 
-Actions. GitHub-hosted runners, standard and larger, beyond the included minutes, plus storage for custom images used with larger runners. Hosted-runner prices dropped by up to thirty-nine percent on January 1 this year. And since November 2025, Actions cache beyond ten gigabytes per repository is billed by usage.
+Actions. GitHub-hosted runners, standard and larger, beyond the included compute, plus storage for custom images used with larger runners. Hosted-runner prices dropped by up to thirty-nine percent on January 1 this year. And since November 2025, Actions cache beyond ten gigabytes per repository is billed by usage.
 
-Copilot. AI Credits beyond the included allowance, and Actions minutes for code review on private repositories, both since June 1. One more: code review on pull requests from contributors without a Copilot license is billed to the organization, since December 2025. That one surprises people when an open-source contributor's PR shows up on the invoice.
+Copilot. AI Credits beyond the included allowance, and Actions compute for code review on private repositories, both since June 1. One more: since December 2025 you can let organization members without a Copilot license use code review. It is off by default, and once it is on, the organization pays for those reviews. That one surprises people when it shows up on the invoice. And for licensed members, owners now choose who pays for code review: the member's entitlement or the organization that owns the repository. From December 30, if nobody has saved a choice, it's the organization, so select Member in the code review billing setting if you want reviews to draw on seat allowances.
 
 Packages and Codespaces. Packages bills storage and transfer. Codespaces bills compute while a codespace is active and storage while it exists, and prebuilds use Actions minutes. Organization and enterprise plans do not include a free Codespaces quota.
 

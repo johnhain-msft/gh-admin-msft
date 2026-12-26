@@ -179,7 +179,7 @@ GitHub Enterprise Cloud includes generous free-tier allowances for metered produ
 
 | Product | Usage Type | GHEC Included Amount |
 |---------|-----------|----------------------|
-| GitHub Actions | Minutes/month | 50,000 |
+| GitHub Actions | Compute/month | $300 (about 50,000 minutes on a standard Linux runner) |
 | GitHub Actions | Storage | 50 GB (shared with Packages) |
 | GitHub Packages | Storage | 50 GB (shared with Actions) |
 | GitHub Packages | Data transfer/month | 100 GB |
@@ -287,7 +287,7 @@ Key billing rules for Copilot in enterprise environments:
 | Cloud agent usage | Consumes both Actions minutes AND AI Credits |
 | Copilot cloud agent sessions started from Microsoft Teams (public preview since 2026-08-21) | Consume AI Credits under the organization's usage-based billing budgets; the cloud sandbox the session runs in is billed separately |
 | Cloud sandboxes (public preview; for example `copilot --cloud`) | Billed separately from AI Credits as the `sandbox` product (compute, memory and snapshot storage meters) to the account that owns the sandbox: the repository owner when started in a repository. Control spend with a product-level or SKU-level budget, because Bundled AI credits budgets don't cover sandboxes. Local sandboxing is included in the Copilot seat. See [Billing for cloud and local sandboxes](https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/product-billing/cloud-and-local-sandboxes) for meter prices |
-| Copilot code review (since 2026-06-01) | Consumes AI Credits AND, on private repositories, Actions minutes from the plan's included minutes (overage at standard Actions rates; public repositories stay free). Runs on a standard GitHub-hosted runner unless an organization admin sets a default runner |
+| Copilot code review (since 2026-06-01) | Consumes AI Credits AND, on private repositories, GitHub Actions compute from the plan's included compute usage (overage at standard Actions rates; on public repositories the Actions part is free on standard runners). Runs on a standard GitHub-hosted runner unless an organization admin sets a default runner. For paid-licensed members, owners choose whether reviews are billed to the member's entitlement (**Member**) or to the organization that owns the repository; from 2026-12-30, reviews with no saved choice are billed to the organization instead of the member (needs AI credits paid usage; accounts without it are set to **Member**). See [About Copilot code review](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agents/code-review) |
 | Seats paid by credit card or PayPal | Pay before access, then an upfront seat charge at the start of each billing cycle (existing customers from 2026-10-01); see [Mid-Cycle Change Behavior](#mid-cycle-change-behavior) |
 
 ### Copilot Seat Management
@@ -416,6 +416,8 @@ GitHub provides dedicated billing manager roles that do not consume licenses:
 
 > **Important:** Billing managers cannot access code, repositories, or organization settings beyond billing. This makes the role ideal for finance team members who need cost visibility without code access.
 
+**Billing contacts and verification:** Billing contacts receive payment, budget-threshold and included-usage emails. Enterprise owners and billing managers add them under the enterprise's **Billing** → **Billing contacts**; organization owners and billing managers use **Billing** → **Additional billing details** → "Email recipients". An address that matches a verified email of an owner is verified automatically; any other address, such as a shared finance mailbox, shows **Unverified** until someone with access to the mailbox, signed in as a member or billing manager, follows the emailed link and clicks **Verify billing email**. Verification applies to that one organization or enterprise only. See [Managing your payment and billing information](https://docs.github.com/en/enterprise-cloud@latest/billing/how-tos/set-up-payment/manage-payment-info#managing-billing-contacts).
+
 ### Spending Limits and Controls
 
 Enterprise administrators can set spending limits to control metered usage costs:
@@ -424,7 +426,7 @@ Enterprise administrators can set spending limits to control metered usage costs
 
 | Setting | Behavior |
 |---------|----------|
-| **$0 (default)** | Only included free minutes/storage used; workflows fail when exhausted |
+| **$0 (default)** | Only included compute and storage used; workflows fail when exhausted |
 | **Fixed amount** | Usage stops when spending limit is reached |
 | **Unlimited** | No cap on metered charges (requires Azure subscription or credit card) |
 
@@ -1034,6 +1036,8 @@ The GitHub REST API provides comprehensive billing usage data at user, organizat
 | `/enterprises/{enterprise}/settings/billing/reports` | GET | List usage report exports |
 | `/enterprises/{enterprise}/settings/billing/reports/{report_id}` | GET | Get an export's status and download URLs |
 
+The `usage/summary` and `ai_credit/usage` endpoints, and the older endpoints below, return only data from the past 24 months. From 2027-01-01 the detailed `settings/billing/usage` endpoints do too, so export anything older before then. For longer retention, export the reports regularly and keep them in your own storage.
+
 The `premium_request/usage` endpoints at the same levels are still documented. They report premium-request usage, which for Copilot Business and Enterprise means usage before 2026-06-01.
 
 #### Authentication Requirements
@@ -1168,8 +1172,10 @@ Three report types are available from the GitHub web UI, two on the **Metered us
 | Report | Max Period | Key Fields |
 |--------|-----------|------------|
 | **Summarized usage** | 1 year | date, sku, repository, cost_center_name, quantity, gross_amount, discount_amount, net_amount |
-| **Detailed usage** | 31 days | Adds username, workflow_path |
-| **AI usage** | 31 days | date, model, username, quantity (AI Credits), gross_amount, discount_amount, net_amount, plus per-model input, output, cache_read and cache_write tokens |
+| **Detailed usage** | 31 days | Adds username, user_id, workflow_path |
+| **AI usage** | 31 days | date, model, username, user_id, quantity (AI Credits), gross_amount, discount_amount, net_amount, plus per-model input, output, cache_read and cache_write tokens |
+
+> **Tip:** `user_id` is the numeric ID of the user or bot account. It stays the same when someone changes their username and is kept for deleted accounts, whose `username` is empty. Join usage rows to the audit log on the event's `actor_id` or `user_id` field rather than on login names. The summarized report doesn't include it. See [Usage reports](https://docs.github.com/en/enterprise-cloud@latest/billing/reference/usage-reports).
 
 > **Note:** Since 2026-06-04, enterprise admins and billing managers (or a GitHub App with read access to enterprise billing) can also create these CSV reports through the usage report export API, including the detailed report with `username` and `workflow_path`; the JSON `/usage` endpoints still return only summarized data. Create an export with a `report_type` of `detailed`, `summarized` or `ai_credit` (or `premium_request` for premium-request usage, which for Copilot Business and Enterprise means usage before 2026-06-01) and a `start_date` (`end_date` defaults to today, UTC). Then poll the export until its `status` is `completed` and download the files from `download_urls`. Completed and failed exports are kept for 31 days.
 
