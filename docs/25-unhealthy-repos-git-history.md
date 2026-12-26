@@ -132,7 +132,22 @@ done
 | Repository size (recommended) | < 1 GB | Soft guidance |
 | Repository size (strongly recommended) | < 5 GB | Soft guidance |
 | Repository size (excessive) | Varies | GitHub Support contacts owner |
-| Push size per operation | ~2 GB | Hard limit |
+| Push size per operation | 2 GB | Hard limit |
+
+GitHub's [Repository limits](https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/repository-limits) page adds recommended maximums for repository structure and activity. Exceeding them risks degraded repository health (slow Git operations and UI latency) and throttling:
+
+| Metric | Recommended maximum | Notes |
+|--------|---------------------|-------|
+| On-disk size (`.git` folder) | 10 GB | Use Git LFS for binaries and keep generated files out of Git |
+| Directory width | 3,000 entries per directory | Shallow, segmented directories keep tree objects small |
+| Directory depth | 50 levels | Deep trees slow history walking |
+| Branches | 5,000 | Extra refs inflate fetches |
+| Single object size | 1 MB (enforced at 100 MB) | Track larger files with Git LFS |
+| Git read operations (fetches, clones) | 15 per second per repository | Optimize CI clone strategy or use a cache server |
+| Push rate | 6 pushes per minute per repository | |
+| Open pull requests against one branch | 1,000 | Slows mergeability checks |
+| Pull request merge rate | 1 merged pull request per minute | With a merge queue, consider turning off "require this branch to be up to date before merging" |
+| Repositories per organization or account | 100,000 | A banner appears above 50,000 |
 
 ### Repository Health Assessment Flow
 
