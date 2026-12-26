@@ -5,7 +5,7 @@ This directory contains the automated validation suite for the VBD workshop cont
 ## Quick Start
 
 ```bash
-# Install dependencies (Node.js 22 or later)
+# Install dependencies (Node.js 22.12 or later)
 npm install
 
 # Run all tests (except link validation)

@@ -4,7 +4,7 @@
   "private": true,
   "description": "GitHub Enterprise Cloud administration workshop: labs, docs, teaching SPA and presenter script",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "test": "node tests/run-all.js",
