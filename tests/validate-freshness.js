@@ -356,6 +356,49 @@ const DEPRECATED_PATTERNS = [
     unless: /\bretir(?:ed|es|ing|ement)\b|\bdeprecat(?:ed|es|ing|ion)\b|\bdiscontinu(?:ed|es|ing|ation)\b|\bremov(?:ed|al)\b|\bshut(?:s|ting)?\s+down\b|\bshutdown\b|\bsunset\b|\bended\b|\bstopped\b/i,
     message: 'GitHub Spark on github.com stopped accepting new users on 2026-08-04 and access ended on 2026-08-31; don\'t present it as a current plan feature',
     severity: 'error'
+  },
+
+  // ── Stale claims from the 2026-12 upkeep reports ──
+  {
+    id: 'pull-request-target-enforced-2026-11-02',
+    since: '2026-12-02',
+    pattern: claim(
+      String.raw`(?:\bpull_request_target\b|\bworkflow\s+execution\s+protections?\b)${S}{0,200}?\b(?:2026-11-02|November\s+2)\b` +
+      String.raw`|\b(?:2026-11-02|November\s+2)\b${S}{0,200}?(?:\bpull_request_target\b|\bworkflow\s+execution\s+protections?\b)`),
+    unless: /\b(?:first|originally)\s+announced\b|\bmoved\b[^;|]{0,80}\bfrom\b/i,
+    message: 'GitHub moved enforcement of the default pull_request_target policy from 2026-11-02 to 2026-12-02',
+    severity: 'error'
+  },
+  {
+    id: 'targeted-model-rules-retiring',
+    since: '2026-12-01',
+    // The caveat may sit in a later clause, so the lookahead reads the rest of the line
+    pattern: claim(String.raw`\btargeted\s+model\s+rules?\b(?![^\n|]*(?:\bclos(?:e|es|ing)\s+down\b|\bremov(?:ed|al)\b|\bretir|2027-01-12|\bJanuary\s+12\b))`),
+    message: 'Targeted model rules are closing down and are removed on 2027-01-12; point to enterprise teams',
+    severity: 'error'
+  },
+  {
+    id: 'expiring-tokens-only-default-for-new-apps',
+    since: '2026-12-04',
+    pattern: claim(String.raw`\bon\s+by\s+default\s+for\s+(?:(?:new|newly\s+created)\s+(?:OAuth\s+)?apps|OAuth\s+apps\s+created)\b(?![^\n|]*(?:2027-01-05|\bJanuary\s+5\b))`),
+    message: 'From 2027-01-05, newly registered GitHub Apps and OAuth apps only support expiring user tokens; "on by default" needs that date',
+    severity: 'error'
+  },
+  {
+    id: 'custom-pattern-dry-runs-ui-only',
+    since: '2026-12-08',
+    pattern: claim(
+      String.raw`\bdry\s+runs\b${S}{0,40}?\b(?:happen|work|run|are)\s+(?:(?:only\s+)?in\s+the\s+UI|UI[-\s]only)\b` +
+      String.raw`|\bdry\s+run\b${S}{0,40}?\b(?:happens|works|runs|is)\s+(?:(?:only\s+)?in\s+the\s+UI|UI[-\s]only)\b`),
+    message: 'Custom pattern dry runs can be started through the REST API since 2026-12-08; only publishing is UI-only',
+    severity: 'error'
+  },
+  {
+    id: 'secret-scanning-skips-actions-logs',
+    since: '2026-12-08',
+    pattern: claim(String.raw`\bsecret\s+scanning\s+(?:does\s+not|doesn['’]t|cannot|can['’]t)\s+(?:scan|read|check|cover)\s+(?:GitHub\s+)?Actions\s+(?:workflow\s+)?(?:run\s+)?logs\b`),
+    message: 'Secret scanning can scan Actions workflow logs since 2026-12-08 (opt-in enterprise policy)',
+    severity: 'error'
   }
 ];
 
