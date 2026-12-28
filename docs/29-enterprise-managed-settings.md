@@ -2,7 +2,7 @@
 
 This document explains how enterprise owners use enterprise managed settings, a `managed-settings.json` file, to control how GitHub Copilot clients behave for everyone licensed through the enterprise: which plugins, marketplaces and MCP servers agents can use, whether users can bypass approval prompts, which operations need approval, the default model and where telemetry goes. It covers where the file lives, which clients enforce it, how it relates to AI Controls policies, how to give enterprise teams their own values, and how to roll changes out under change control.
 
-> **Last Updated:** October 2, 2026
+> **Last Updated:** December 28, 2026
 
 ---
 
@@ -132,31 +132,39 @@ An enterprise that exists only to assign Copilot Business licenses has no organi
 | Copilot CLI | 2026-05-06 (plugin preview); GA 2026-07-01 | See the fail-open note below |
 | VS Code | 2026-06-05 (VS Code 1.122); GA 2026-07-01 | The `model` key needs VS Code 1.126 or later |
 | GitHub Copilot app | 2026-07-27 | Picks up settings at the next sign-in or restart |
-| Copilot cloud agent | 2026-07-27 | Reads the `model`, plugin and marketplace keys on the next task assignment; bypass controls don't apply |
+| Copilot cloud agent | 2026-07-27 | Coverage depends on where the session runs. On GitHub Actions: the `model`, plugin and marketplace keys. In a cloud sandbox: the `model`, bypass, permission and MCP keys, but not the plugin and marketplace keys |
 | JetBrains IDEs | 2026-08-11 and 2026-08-18 posts | Plugin, MCP, telemetry and bypass keys |
 
 The server-managed configuration is fetched each time a user authenticates, held in memory and refreshed hourly. Users see changes within about an hour; restarting the client or signing in again applies them immediately. Users must run a supported client version for the settings to apply.
 
-> **⚠️ Fail-open risk in Copilot CLI:** if Copilot CLI can't fetch the server-managed settings and has no cached response, the server-managed policy is unavailable for that session. Deliver restrictions that must hold without a server response through MDM or file-based deployment.
+> **⚠️ Fail-open risk in Copilot CLI:** if Copilot CLI can't fetch the server-managed settings and has no cached response, the server-managed policy is unavailable for that session. Deliver restrictions that must hold without a server response through MDM or file-based deployment. To close the gap, set `forceRemoteSettingsRefresh` to `true`: Copilot CLI, VS Code and the Copilot app then need a fresh download at startup and restrict or block Copilot when it fails, so users need a network connection. Deliver that key through MDM or a file so that it applies from the first startup.
 
 ## Supported Keys
 
-The [enterprise managed settings reference](https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings) lists these keys and clients (read 2026-10-02). Client coverage changes often; check the reference before you rely on a key for a given client.
+The [enterprise managed settings reference](https://docs.github.com/en/enterprise-cloud@latest/copilot/reference/enterprise-administrators/enterprise-managed-settings) lists these keys and clients (read 2026-12-28). Client coverage changes often; check the reference before you rely on a key for a given client. Copilot in the cloud has two columns, because sessions run either in a cloud sandbox or on GitHub Actions.
 
-| Key | Controls | CLI | VS Code | Copilot app | Cloud agent | JetBrains |
-|---|---|---|---|---|---|---|
-| `permissions.disableBypassPermissionsMode` | Blocks bypass ("yolo", allow-all) mode | ✅ | ✅ | ✅ | ❌ | ✅ |
-| `permissions.deny`, `.ask`, `.allow` | Blocks, gates or allows specific shell, file and network operations | ✅ | ✅ | ✅ | ❌ | ❌ |
-| `enabledPlugins` | Plugins installed (`true`) or blocked (`false`) for everyone | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `extraKnownMarketplaces` | Plugin marketplaces users can install from, with optional `autoUpdate` | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `strictKnownMarketplaces` | Restricts plugin installs to the listed marketplaces | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `allowedMcpServers`, `deniedMcpServers` | MCP server allowlist and denylist | ✅ | ✅ | ✅ | ❌ | ✅ |
-| `model` | Default model for new conversations | ✅ | ✅ | ✅ | ✅ | ❌ |
-| `autoTier` | Default Auto routing tier for new conversations | ✅ | ✅ | ❌ | ❌ | ❌ |
-| `telemetry` | OpenTelemetry export to your collector | ✅ | ✅ | ❌ | ❌ | ✅ |
-| `remoteControl` | Whether sessions hosted on a device can be remotely controlled | ✅ | ✅ | ✅ | ❌ | ❌ |
-| `features.computerUse` | Whether users can turn on computer use | ✅ | ❌ | ✅ | ❌ | ❌ |
-| `sandbox` | Minimum local sandbox restrictions | ✅ | ❌ | ✅ | ❌ | ❌ |
+| Key | Controls | CLI | VS Code | Copilot app | Cloud (sandbox) | Cloud (Actions) | JetBrains |
+|---|---|---|---|---|---|---|---|
+| `permissions.disableBypassPermissionsMode` | Blocks bypass ("yolo", allow-all) mode | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| `permissions.deny`, `.ask`, `.allow` | Blocks, gates or allows specific shell, file and network operations | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| `permissions.disableAssistedPermissionsMode` | Blocks assisted permissions | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| `permissions.defaultMode` | Default permission mode for new sessions | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| `enabledPlugins` | Plugins installed (`true`) or blocked (`false`) for everyone | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| `extraKnownMarketplaces` | Plugin marketplaces users can install from, with optional `autoUpdate` | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| `strictKnownMarketplaces` | Restricts plugin installs to the listed marketplaces | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
+| `allowedMcpServers`, `deniedMcpServers` | MCP server allowlist and denylist | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| `model` | Default model for new conversations | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| `fusionTier` | Default effort level when the selected model is `fusion` | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
+| `autoTier` | Default Auto routing tier for new conversations | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| `telemetry` | OpenTelemetry export to your collector | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
+| `remoteControl` | Whether sessions hosted on a device can be remotely controlled | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| `forceRemoteSettingsRefresh` | Requires a fresh server-managed settings download at startup | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| `features.computerUse` | Whether users can turn on computer use | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
+| `features.browserUse` | Whether users can turn on browser use | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ |
+| `communication.support.url` | Link to your help page, shown where users are told to contact an administrator | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| `sandbox` | Minimum local sandbox restrictions | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+
+The reference also documents `strictPluginOnlyCustomization`, which requires selected customization categories to come from eligible plugins or managed settings; its client table doesn't list that key.
 
 ### Agent permissions
 
@@ -164,9 +172,11 @@ Setting `permissions.disableBypassPermissionsMode` to `"disable"` stops users fr
 
 - **Copilot CLI:** `--yolo`, `--allow-all`, `--allow-all-tools`, `--allow-all-paths` and `--allow-all-urls` can't grant elevated permissions, and the `/yolo` and `/allow-all` commands are blocked.
 - **VS Code:** the global auto-approve setting, `chat.tools.global.autoApprove`, is turned off and can't be turned back on.
-- **GitHub Copilot app:** the **Allow all** option for **Tool Permissions** is blocked.
-- **JetBrains IDEs:** the agent can't use **Bypass Approvals** or **Autopilot** (2026-08-18 post).
-- **Copilot cloud agent:** not applicable. The 2026-07-27 post says bypass-prompt controls apply only to the interactive clients.
+- **GitHub Copilot app:** the **Approve all** option for **Tool permissions** is blocked.
+- **JetBrains IDEs:** the agent can't use **Bypass Approvals** or **Autopilot** (2026-08-18 post). Since 2026-12-24, **Autopilot** is in the agent mode picker, and the permissions picker offers **Manual Approvals** and **Allow All**.
+- **Copilot in the cloud:** the reference lists the key as supported for sessions in cloud sandboxes and not supported for sessions on GitHub Actions.
+
+Blocking bypass mode doesn't block assisted permissions. To block those too, set `permissions.disableAssistedPermissionsMode` to `true`. To choose only the starting mode, set `permissions.defaultMode` to `"manual"`, `"assisted"` or `"allow-all"`; users can still pick another permitted mode.
 
 The reference nests this key under `permissions`; the June and July 2026 posts show `disableBypassPermissionsMode` at the top level. Use the nested form.
 
@@ -246,7 +256,7 @@ Since 2026-09-09 (GA), `permissions.deny`, `permissions.ask` and `permissions.al
 
 - Since 2026-07-08, `telemetry` routes Copilot OpenTelemetry data to your collector: `enabled`, `endpoint`, `protocol` (`http/json` or `http/protobuf`), `serviceName`, `resourceAttributes`, `headers` (for example a collector `Authorization` header), `captureContent` and `lockCaptureContent`.
 - Prompts, responses and tool arguments are excluded unless you set `captureContent: true`; treat that as a privacy decision. `lockCaptureContent: true` stops users changing it. Users can't override managed telemetry values.
-- The reference table lists Copilot CLI, VS Code and JetBrains IDEs. The 2026-09-22 post adds the GitHub Copilot app, which the reference table (read 2026-10-02) does not list; confirm in the reference before you rely on it for the app.
+- The reference table lists Copilot CLI, VS Code, the GitHub Copilot app (added by the 2026-09-22 post) and JetBrains IDEs. Support varies by sub-property, so check the reference's capture controls for each client.
 - The 2026-07-08 post names the protocols `otlp-http` and `otlp-grpc`. Use the reference values.
 
 ### Remote control
@@ -257,7 +267,9 @@ Since 2026-09-09 (GA), `permissions.deny`, `permissions.ask` and `permissions.al
 ### Computer use and local sandboxing
 
 - **`features.computerUse`** set to `false` stops users turning on computer use, which has been in public preview in Copilot CLI and the GitHub Copilot app on macOS and Windows since 2026-10-01 and is off by default. A local setting can't override it.
-- **`sandbox`** enforces minimum local sandbox restrictions in Copilot CLI and the Copilot app, such as `enabled: true`, `failIfUnavailable: true` and `allowBypass: false`, plus filesystem, network and credential limits. Managed sandbox settings impose restrictions, not defaults. With `enabled` and `failIfUnavailable` both `true`, Copilot blocks model and tool execution when it can't enforce the sandbox. Local sandboxing is in public preview (in the Copilot app since 2026-09-23).
+- **`sandbox`** enforces minimum local sandbox restrictions in Copilot CLI, the Copilot app and VS Code sessions that use Agent Host, such as `enabled: true`, `failIfUnavailable: true` and `allowBypass: false`, plus filesystem, network and credential limits. Managed sandbox settings impose restrictions, not defaults. With `enabled` and `failIfUnavailable` both `true`, Copilot blocks model and tool execution when it can't enforce the sandbox. Local sandboxing is in public preview (in the Copilot app since 2026-09-23).
+- **Minimum versions for `sandbox`:** Copilot CLI 1.0.93, VS Code 1.141.0 and the Copilot app 1.1.26. Once you add the key, connections from older clients are blocked, so update clients first.
+- **`sandbox` in JetBrains IDEs:** the 2026-12-24 post says that enabling `sandbox` in managed settings disables the local harness. The reference (read 2026-12-28) still lists the key as not supported there, so test with a pilot team before you roll it out to JetBrains users.
 
 ## Deployment Channels and Precedence
 
@@ -343,7 +355,7 @@ Since 2026-08-03, server-managed deployments can give enterprise teams their own
 
 How values resolve:
 
-- **Overridable keys:** `model`, `autoTier`, `permissions.disableBypassPermissionsMode`, `permissions.deny`, `permissions.ask`, `permissions.allow`, `allowedMcpServers`, `deniedMcpServers`, `extraKnownMarketplaces`, `strictKnownMarketplaces` and `sandbox`. Every other key, including `telemetry`, `remoteControl` and `features.computerUse`, stays an enterprise-wide decision.
+- **Overridable keys:** `model`, `fusionTier`, `autoTier`, `permissions.disableBypassPermissionsMode`, `permissions.deny`, `permissions.ask`, `permissions.allow`, `allowedMcpServers`, `deniedMcpServers`, `extraKnownMarketplaces`, `strictKnownMarketplaces`, `strictPluginOnlyCustomization` and `sandbox`. Every other key, including `telemetry`, `remoteControl` and `features.computerUse`, stays an enterprise-wide decision.
 - **Keys not marked overridable are a ceiling.** The 2026-08-03 post puts it as "enterprise decisions always win".
 - **An overridable key** uses the team's value when the team file sets it, and the enterprise default otherwise. `"unmanaged"` in a team file removes the managed value for that team.
 - **Users in several teams** get the team files combined using the least restrictive value for each key, applied beneath the enterprise settings.
@@ -429,7 +441,7 @@ If the validator finds no issues, the section isn't displayed. If validation is 
 | Symptom | Check |
 |---|---|
 | A user doesn't get the settings | Does the license come from your enterprise or one of its organizations? Is your enterprise selected under **Usage billed to**? Is the client a supported version? Ask the user to restart the client or sign in again |
-| Settings work in one client but not another | Check the client columns in [Supported Keys](#supported-keys). For example, `features.computerUse` isn't supported in VS Code, and Copilot cloud agent reads only the `model`, plugin and marketplace keys |
+| Settings work in one client but not another | Check the client columns in [Supported Keys](#supported-keys). For example, `features.computerUse` isn't supported in VS Code, and Copilot cloud agent sessions on GitHub Actions read only the `model`, plugin and marketplace keys |
 | Nothing applies after a change | Check the **Copilot settings validation** section and the **Configuration summary** on the **Agents** tab. Confirm the change is on the default branch |
 | Copilot CLI ignores server-managed settings for a session | The fetch failed and no cached response existed. Use MDM or file-based delivery for restrictions that must always hold |
 | File-based settings are ignored by Copilot CLI on macOS or Linux | The file must be a regular file owned by `root`, not group-writable or world-writable, and not a symbolic link |
@@ -504,3 +516,4 @@ If the validator finds no issues, the section isn't displayed. If validation is 
 - [Default Enablement of Copilot features for Copilot Business and Enterprise (2026-09-24)](https://github.blog/changelog/2026-09-24-default-enablement-of-copilot-features-for-copilot-business-and-enterprise)
 - [Enterprise managed settings in-product validator (2026-09-25)](https://github.blog/changelog/2026-09-25-enterprise-managed-settings-in-product-validator)
 - [GitHub Copilot can now interact with desktop apps with computer use (2026-10-01)](https://github.blog/changelog/2026-10-01-github-copilot-can-now-interact-with-desktop-apps)
+- [Automations cron trigger and more in Copilot for JetBrains (2026-12-24)](https://github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains)
