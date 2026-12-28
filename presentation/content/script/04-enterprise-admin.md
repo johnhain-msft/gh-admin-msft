@@ -85,7 +85,7 @@ https://github.blog/changelog/2025-11-03-delegate-ai-controls-management-to-memb
 
 Two defaults now govern everything you did not configure.
 
-The first is Default availability for released models, on since August 26. Eligible, unconfigured newly GA models, and eligible existing models you never touched, follow it. Explicit per-model settings take precedence. Open-weight models like Kimi, and models outside GitHub's data retention agreement, are excluded regardless.
+The first is Default availability for released models, on since August 26. Eligible, unconfigured newly GA models, and eligible existing models you never touched, follow it. Explicit per-model settings take precedence. Open-weight models like Kimi, and models outside GitHub's data retention agreement, are excluded regardless. Claude Opus 5.6, out since December 21, is a special case: Anthropic retains its prompts and outputs, so it stays off until an administrator accepts that and enables it. If your enterprise is approved for zero data retention, it follows the default instead.
 
 The second is the Default policy for new features, in effect since October 22. Eligible GA features left Unconfigured follow it, including Copilot code review and MCP servers, and the policy ships Enabled. If "unconfigured" must mean off in your enterprise, set this policy to Disabled, or configure each feature explicitly. Preview features stay opt-in.
 
@@ -98,6 +98,7 @@ The warning at the bottom is the distinction people miss. Policies decide who ge
 > Last part of this block: seats and money.
 
 SOURCE: https://github.blog/changelog/2026-07-29-default-model-enablement-for-copilot-business-and-enterprise
+https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot
 https://github.blog/changelog/2026-09-24-default-enablement-of-copilot-features-for-copilot-business-and-enterprise
 https://github.blog/changelog/2026-05-17-gpt-5-3-codex-is-now-the-base-model-for-copilot-business-and-enterprise
 https://github.blog/changelog/2026-04-22-bring-your-own-language-model-key-in-vs-code-now-available

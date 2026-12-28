@@ -14,7 +14,7 @@ What I want you to take away: you can say what Secret Protection, Code Security 
 
 Four cards. Three you pay for, one you do not.
 
-GitHub Secret Protection, nineteen dollars per active committer a month. Secret scanning with over two hundred partner patterns, push protection, custom patterns for your own token formats, validity checks, delegated bypass, and public monitoring, GA since October 28, which watches public github.com for secrets attributed to your enterprise through membership or verified domains. On GHE.com, only the verified domains count. And since December 8, secret scanning can also read the logs of new Actions workflow runs. It is opt-in: an enterprise policy, off by default, and it reports provider patterns only.
+GitHub Secret Protection, nineteen dollars per active committer a month. Secret scanning with over two hundred partner patterns, push protection, custom patterns for your own token formats, validity checks, delegated bypass, and public monitoring, GA since October 28, which watches public github.com for secrets attributed to your enterprise through membership or verified domains. On GHE.com, only the verified domains count. Since December 22 it also reports generic patterns, such as private keys and connection strings, including ones it detected earlier, so a jump in alerts is not necessarily a new leak. And since December 8, secret scanning can also read the logs of new Actions workflow runs. It is opt-in: an enterprise policy, off by default, and it reports provider patterns only.
 
 GitHub Code Security, thirty dollars. CodeQL code scanning, Copilot Autofix, which does not use AI Credits, dependency review on pull requests, security campaigns, and custom Dependabot auto-triage rules. Both products are sold separately, on GitHub Team and GitHub Enterprise, and there is no bundle discount: both together is forty-nine.
 
@@ -34,6 +34,7 @@ SOURCE: https://docs.github.com/en/enterprise-cloud@latest/get-started/learning-
 https://github.blog/changelog/2026-07-20-github-code-quality-is-now-generally-available
 https://github.blog/changelog/2026-07-10-clearer-names-for-secret-scanning-detector-types
 https://github.blog/changelog/2026-07-01-secret-scanning-public-monitoring-for-enterprises
+https://github.blog/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns
 https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
 https://github.blog/changelog/2026-09-09-github-advanced-security-expands-trial-availability
 https://github.blog/changelog/2026-09-30-github-advanced-security-trials-for-github-team

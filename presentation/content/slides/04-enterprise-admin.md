@@ -88,7 +88,7 @@ We start where you have concerns, then walk every tab. Nothing is changed during
 
 :::cols 1fr 1fr
 :::col Two defaults now govern what you did not configure
-- **Default availability for released models** · on since 2026-08-26 for eligible unconfigured GA models. Excludes open-weight models and models outside GitHub's retention agreement
+- **Default availability for released models** · on since 2026-08-26 for eligible unconfigured GA models. Excludes open-weight models and models outside GitHub's retention agreement; **Claude Opus 5.6** stays off without zero data retention approval
 - **Default policy for new features** · in effect since 2026-10-22. Set it to Disabled, or configure each feature explicitly, if "unconfigured" must mean off
 - Base model for organizations that approved nothing: **GPT-5.3-Codex**, LTS through 2027-02-04
 :::col Review before you enable

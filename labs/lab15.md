@@ -49,7 +49,7 @@ References:
    - **Agents**: this page includes agent-specific settings and policies for third-party agents (Anthropic Claude and OpenAI Codex, public preview). It also shows the organization that holds the enterprise managed settings (see [Lab 17](lab17.md)).
    - **MCP**: the **MCP servers in Copilot** policy.
 3. Enterprise-level policies cascade down to all organizations in the enterprise — an organization cannot enable a capability that the enterprise has disabled.
-4. An enterprise policy left **Unconfigured** is not simply **Disabled**. Since 2026-10-22, eligible generally available features left Unconfigured follow the enterprise's **Default policy for new features**, which ships **Enabled**; check what yours is set to. Unconfigured models follow **Default availability for released models** (shown as **Delegate to Default Policy**). Set every policy you care about explicitly.
+4. An enterprise policy left **Unconfigured** is not simply **Disabled**. Since 2026-10-22, eligible generally available features left Unconfigured follow the enterprise's **Default policy for new features**, which ships **Enabled**; check what yours is set to. Unconfigured models follow **Default availability for released models** (shown as **Delegate to Default Policy**). **Claude Opus 5.6** is an exception: it stays off until an administrator accepts Anthropic's data retention and enables it, unless the enterprise is approved for zero data retention. Set every policy you care about explicitly.
 
 </details>
 
